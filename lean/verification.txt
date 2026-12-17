@@ -1,0 +1,53 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+61e3e0a2aea1729c306995f575f1d256f79c1753ab04cfa98756aa5eb63256c2 Audit.lean
+41a9baf7816e45584b062c9abf29638f1eb7a9ccd3d9b316a45e8db140541265 CycleError.lean
+454df387aa7103a522b662fd96458c808faf51adadcde48bf4174c26d475d00f Epochs.lean
+91ddace6895d2546fe714978384efa8927174181e5027725f0744a864c70492e GridBound.lean
+e7a182e8486a7c60bc834e06091edf7d515ce1a13d235020e3018b3335287871 Harmonics.lean
+49766c72e4fd03d20deb8eef2e3b368a6479a898342e9afc3fb5ffd21919e9d5 Oscillation.lean
+1814733ff09121305f027a681eb49528ce42f10a967e40296448ce324c9ba23b OverlappingWindows.lean
+0999ef58a74f33ac58b12a3127b2e375f5f8c13e6f6820a150fb663a25cdd5f1 PrecisionTest.lean
+f617317ef3b46a020ddfdeda21084a99c4e79aa46e31f4471d5aaa43718d14b4 RotationCutoff.lean
+04cafde11f13ec584709c25af9c6ca3e55e7ec53e9dbef290a841fdee94d8241 Support.lean
+Running lean -j3 -DwarningAsError=true -o CycleError.olean CycleError.lean
+Running lean -j3 -DwarningAsError=true -o GridBound.olean GridBound.lean
+Running lean -j3 -DwarningAsError=true -o OverlappingWindows.olean OverlappingWindows.lean
+Running lean -j3 -DwarningAsError=true -o PrecisionTest.olean PrecisionTest.lean
+Completed CycleError.lean in 10.5 seconds
+Running lean -j3 -DwarningAsError=true -o RotationCutoff.olean RotationCutoff.lean
+Completed PrecisionTest.lean in 10.9 seconds
+Running lean -j3 -DwarningAsError=true -o Harmonics.olean Harmonics.lean
+Completed GridBound.lean in 11.6 seconds
+Running lean -j3 -DwarningAsError=true -o Oscillation.olean Oscillation.lean
+Completed OverlappingWindows.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o Epochs.olean Epochs.lean
+Completed RotationCutoff.lean in 10.5 seconds
+Running lean -j3 -DwarningAsError=true -o Support.olean Support.lean
+Completed Harmonics.lean in 11.2 seconds
+Completed Oscillation.lean in 11.0 seconds
+Completed Epochs.lean in 10.7 seconds
+Completed Support.lean in 9.9 seconds
+Running lean -j3 -DwarningAsError=true -o Audit.olean Audit.lean
+'Lacunary.overlapping_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.infinitely_many_epochs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.critical_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.windowMean_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.windowMean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.oscillatory_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.grid_gaussian_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.perturbed_grid_gaussian_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.harmonic_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.modulation_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.freeze_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.avoidance_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.rotation_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.posterior_ball_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.assigned_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.enlarged_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed Audit.lean in 9.5 seconds
+Axiom checks passed for 17 public theorems.
+Running leanchecker -v --fresh Audit
+replaying Audit with --fresh
+Completed Audit in 380.3 seconds
+Kernel replay passed.

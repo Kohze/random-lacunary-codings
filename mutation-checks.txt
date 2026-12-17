@@ -1,0 +1,8 @@
+Accepted unchanged CycleError
+Accepted unchanged RotationCutoff
+Accepted unchanged Support
+Rejected altered posterior_ball_bound inside the proof
+Rejected altered assigned_affinity inside the proof
+Rejected altered enlarged_contraction inside the proof
+Rejected altered avoidance_relative_error inside the proof
+Rejected altered rotation_cutoff inside the proof

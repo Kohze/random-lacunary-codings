@@ -1,0 +1,24 @@
+Unchanged modules compiled: 23
+Passed CutoffControl
+Passed QuadratureControl
+'BoundaryControls.missing_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryControls.extra_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryControls.fast_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryControls.unscaled_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryControls.initial_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryControls.delay_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed BoundaryControls
+replaying QuadratureControl
+replaying CutoffControl
+replaying BoundaryControls
+Control kernel replay passed.
+lemma18_conditional 54 including the root
+BarrierSegment.lipschitz BarrierSegment.sample_modulus BarrierSegment.slope_nonneg CycleExperiment.pass_product CycleExperiment.sandwich CycleWindow.cutoff_hazard CycleWindow.integer_net CycleWindow.outer_implies_walk CycleWindow.walk_implies_inner WalkTest.comparison WalkTest.event_eq WindowSchedule.bound_nonneg WindowSchedule.rel_nonneg WindowSchedule.site_range WindowSchedule.weight_bounds WindowSchedule.weight_sum accumulated_hazard avoidBoundary_measurable avoidance_relative_error centered_maximal_bound clock_charge cycle_clock_bound cycle_count_iff cycle_cutoff_bounds cycle_product_bounds dyadic_normalization dyadic_walk_bound dyadic_walk_tail embedded_walk_tail finite_walk_bounds halfway_scale hazard_quadrature hazard_quadrature_of_deriv initial_leg_bound lemma18_conditional moving_boundary_bounds moving_boundary_rate one_cycle_error one_cycle_upper ouBarrier_bound ouBarrier_lower ouMean_pos ouScale_bound ouScale_pos ouScale_reciprocal ouTail_bound path_charge small_cycle_squares total_charge two_cutoff_intensity walk_coupling_charge walk_transfer walk_window_estimate windowRate_zero
+Unique public declarations reached 54 of 63
+Outside main trace: BarrierSegment.oscillation CycleExperiment.walkEvent_measurable WalkTest.event_measurable conditional_moving_boundary ouPassage_equation ouPassage_sum ouScale_derivative ouScale_equation uniform_moving_rate
+Rejected ouScale_bound inside its proof
+Rejected cycle_count_iff inside its proof
+Rejected halfway_scale inside its proof
+Rejected avoidance_relative_error inside its proof
+Rejected cycle_clock_bound inside its proof
+Rejected outer_implies_walk inside its proof

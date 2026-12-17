@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the version of the verification materials you used."
+type: software
+title: "A tail dichotomy for random lacunary codings"
+authors:
+  - family-names: Gounder
+    given-names: Robin
+    affiliation: Vaionex Corporation
+  - family-names: Schmidt
+    given-names: Samuel
+    affiliation: Vaionex Corporation and Cornell University
+version: 1.0.0
+date-released: 2026-12-17
+repository-code: "https://github.com/Kohze/random-lacunary-codings"
+url: "https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "A tail dichotomy for random lacunary codings"
+  authors:
+    - family-names: Gounder
+      given-names: Robin
+    - family-names: Schmidt
+      given-names: Samuel
+  year: 2026
+  version: 1.0.0
+  url: "https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0"

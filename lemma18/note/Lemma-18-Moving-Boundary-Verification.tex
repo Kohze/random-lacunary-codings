@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Moving boundaries in random lacunary codings}\fancyhead[R]{\small Verification note for Lemma 18}\fancyfoot[C]{\thepage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A conditional verification of the moving-boundary estimate},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={moving boundary, first passage, relative error, Ornstein-Uhlenbeck process, Lean}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-32pt}A conditional verification of the moving-boundary estimate\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{17 December 2026\vspace{-7pt}}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+\maketitle
+\begin{center}\small Technical supplement to \emph{A tail dichotomy for random lacunary codings}, version 1.0.0\end{center}
+
+\begin{abstract}
+We isolate a quantitative implication in the proof of Lemma~18. Under a common realization of the walk, the continuous process and its regenerative cycles, explicit estimates on the input errors give a uniform relative error at most $8v$. This implication has a Lean proof. We give the parameter calculation that leads to $v=C(\log L)/\sqrt L$ under the stochastic estimates of the manuscript. Construction of the realization for the specified increments remains outside the formal proof.
+\end{abstract}
+
+\section{The probability to be estimated}
+
+Fix $K>0$ and $N>e$. Let $\nu$ be the law of the unnormalized centered walk $V$ and let $\tau>0$ be its one-step standard deviation. Set $T=\log N$, $L=\log T$, $a=r_1T$, $b=r_2T$. Fix $0<c\le 1/2$ and restrict attention to $r_1\ge c$, $r_2-r_1\ge c$, $r_2\le 1$. For a schedule $w$ as in Section~9 of the manuscript, define
+\[
+  C_*=2\log\frac{\log 2}{2\sqrt\pi},\quad
+  f(s)=\sqrt{2\log s+\log\log s-2\log w(\log s)+C_*},
+  \qquad
+  Q=\frac1{\log 2}\int_{\log a}^{\log b} w(v)\dd v.
+\]
+Write $P_N(e)$ for the probability under $\nu$ that
+\[
+  V_j\le\tau\sqrt j\,\big(f(\log j)+e_j\big)
+  \quad\text{for every integer }N^{r_1}\le j\le N^{r_2}.
+\]
+An additive error of size $o(1)$ could exceed the probability being estimated. The natural quantity is $P_N(e)/\exp(-Q)-1$.
+
+\begin{proposition}[Conditional comparison]
+Suppose the inputs on pages 2 and 3 hold for one test window, with the law of the embedded walk equal to $\nu$ after multiplication by $\tau$. For every deterministic sequence satisfying $|e_j|\le K/L$,
+\[
+  \left|\frac{P_N(e)}{\exp(-Q)}-1\right|\le 8v.
+\]
+In particular, if such inputs exist for every admissible pair at each sufficiently large $N$, with $v=C(\log L)/\sqrt L$ and fixed $C>0$, then the relative error tends to zero uniformly in both endpoints and in the perturbations.
+\end{proposition}
+
+The exact Lean statements are \code{walk\_window\_estimate} and \code{lemma18\_conditional}. The realization is chosen before $e$. Its existence is a hypothesis, including all the probability laws and numerical bounds it contains. Page~4 explains the remaining verification problem.
+
+\newpage
+\section{From paths to two finite products}
+
+\textbf{The clock.} Work on one probability space carrying a standardized walk $W$, a process $B$ and $X_s=B_{\exp s}/\sqrt{\exp s}$. The formal inputs require an embedding $W_j=B_{\theta_j}$ almost surely. The increments of $\theta$ are independent, with mean one and variance bounded by $V_0$. On the same space, the times $t_i$ of successive cycle starts have the representation
+\[
+  t_i=a+D_0+\sum_{j<i}U_j,\qquad
+  \mu=2\sqrt{2\pi}\,H(1),\qquad H(x)=\int_0^x\exp(z^2/2)\dd z.
+\]
+Here $D_0\ge0$ is integrable. The $U_i$ are independent with mean $\mu$ and variance at most $V_1$. The starts are nondecreasing almost surely. The cycle maxima $M_i$ on $[t_i,t_{i+1}]$ are independent across cycles and satisfy $\Prob(M_i>u)=H(1)/H(u)$ for $u>1$. The proof allows $M_i$ to depend on $U_i$.
+
+Take $\eta,\zeta\ge0$. Let $d\ge\mu$, $4d\le b-a$, $s_i=a+i\mu$. The numbers of grid sites through $b-4d$ and $b+4d$ are respectively $m$ and $n$, counting $s_0=a$ and including equality. A stopped second-moment argument and Markov's inequality give
+\[
+ \Prob\left(\max_{0\le i\le n}|t_i-s_i|>2d\right)
+ \le \frac{\E D_0}{d}+\frac{nV_1}{d^2}.
+\]
+On the complementary event, the first $m$ cycles lie inside the test window and the first $n$ cover it after the initial leg. A time inside a cycle is within $3d$ of its grid site.
+
+\textbf{The path approximation.} For each $k\ge k_0\ge2$ assume an exceptional event of probability at most $C_0'k^{-1/5}$. Outside it, for integers $k\le j\le2k$, require
+\[
+ |B_j|\le k^{0.6},\qquad |B_t-B_j|\le k^{0.36}
+ \quad\text{whenever } |t-j|\le k^{0.6}+1.
+\]
+Take $k_0\le\exp a$ and $4k_0^{-0.14}\le\eta/2$. Lean sums the centered clock bound and these exceptions over dyadic blocks. The resulting discrepancy between $W_j/\sqrt j$ and $X_s$ is at most $\eta/2$ whenever $|\exp s-j|\le1$ in the window, except for a probability at most
+\[
+ \alpha=\frac{(2V_0+C_0')k_0^{-1/5}}{1-2^{-1/5}}.
+\]
+Require that $\eta/2$ bounds $|f(\log j)-f(s)|$. Assume a bound $\zeta$ for the variation of $f$ between a cycle time in the interval and its site. Set $\Delta=K/L+\eta+\zeta$. A nearby in-window integer exists even at the endpoints when $\exp a+1\le\exp b$.
+
+\textbf{The initial leg.} Choose $u\ge4$ with $u\le f(s)-K/L-\eta$ throughout the window. Assume $\Prob(X_a\ge u/2)\le\exp(-u^2/8)$ and that the probability of starting below $u/2$ and crossing above $u$ before the first cycle in the window is at most $H(u/2)/H(u)$. Lean bounds $H(u/2)/H(u)$ by $8\exp(-3u^2/8)$. The combined cost is at most $\beta=9\exp(-u^2/8)$.
+
+\textbf{Why the first leg matters.} For a deterministic control take $a=0$, $b=6$, $t_i=2+i$, and a zero barrier. Let $X$ equal zero before time 2 and $-1$ thereafter. Take the walk samples to be 1 at $j=1$ and zero otherwise. The discrepancy for nearby times is at most 1, and all full cycles have maximum $-1$. With zero perturbation and a total comparison allowance of 1, the outer caps hold but the sample at $j=1$ fails. This control concerns the deterministic implication alone.
+
+\newpage
+\section{How the relative error is controlled}
+
+Let $\epsilon=\alpha+\beta+\E D_0/d+n V_1/d^2$ and $p_i^\pm=\Prob(M_i>f(s_i)\pm\Delta)$. On good paths, the lower test on the first $n$ cycles implies survival. In the other direction survival implies the upper test on the first $m$ cycles. Taking probabilities gives
+\[
+  \prod_{i<n}(1-p_i^-)-\epsilon\le P_N(e)
+           \le\prod_{i<m}(1-p_i^+)+\epsilon .
+\]
+Both product events have deterministic cutoffs. Conditioning on a clock event before multiplying would require additional independence.
+
+\textbf{Individual hazards.} Suppose $w$ is continuous, $|w(\log s)|\le M$ and $|w'(\log s)|\le D$ on $[a,b+5d]$, with $a>0$. Require $1\le w(\log s)\le\log s$ through $b+4d$. For a constant $A\ge4$ assume $(2A)^2\le\log a$, $|C_*|\le\sqrt{\log a}$ and $|\Delta|\le A/(4\log s)$ through $b+4d$. For the sample modulus in the embedded version take $(3+2D)/(a\sqrt{\log a})\le\eta/2$.
+
+For $u>0$ the scale calculation gives $|uH(u)\exp(-u^2/2)-1|\le4/u^2$. One way to see the constant is to bound the remainder
+$\int_0^u (u-x)\exp(x^2/2)\dd x$ by replacing $x^2$ with $ux$ on this interval. In fact,
+\[
+  uH(u)-\exp(u^2/2)+1
+  =\int_0^u(u-x)\exp(x^2/2)\dd x
+  \le \frac{4}{u^2}\big(\exp(u^2/2)-1-u^2/2\big).
+\]
+Applying the reciprocal bound for $u\ge2$ and evaluating the shifted level gives
+\[
+ z_i=\frac{\mu}{\log 2}\frac{w(\log s_i)}{s_i},\qquad
+ |p_i^\pm-z_i|\le r z_i,\qquad
+ r=\frac{10A}{\sqrt{\log a}},\qquad
+ p_i^\pm\le B_*=(1+r)\frac{\mu M}{a\log 2}.
+\]
+\textbf{Summation.} For either $k=m$ or $k=n$, the derivative bound on $w(\log s)/s$ and the endpoint displacement at most $5d$ give
+\[
+ \left|\sum_{i<k} z_i-Q\right|\le
+ q=\frac1{\log 2}\left(\frac{n(D+M)\mu^2}{a^2}+\frac{5Md}{a}\right).
+\]
+Thus $E=q+r(Q+q)$ bounds the absolute error of either summed hazard. The lower product has quadratic cost at most $B_*(Q+E)$. For $B_*\le1/2$, the inequalities for $\log(1-p)$ give
+\[
+ \exp\big(-E-2B_*(Q+E)\big)-\epsilon\exp Q
+ \le P_N(e)\exp Q\le \exp E+\epsilon\exp Q .
+\]
+
+\textbf{The finite budget.} The type \code{WalkRate} asks for $y\ge1$, $0\le v\le1/6$ and
+\[
+ Q\le y,\qquad q\le v,\qquad ry\le v,\qquad B_*y\le v,\qquad
+ \epsilon\le v\exp(-y).
+\]
+It follows that $E\le3v$, $B_*(Q+E)\le2v$ and $\epsilon\exp Q\le v$. Using $\exp(-7v)\ge1-7v$ and $\exp(3v)\le1+6v$ gives the asserted bound $8v$. This accounts for a loss of at most $7v$ in the lower product and a further $v$ for the discarded events.
+
+\newpage
+\section{Application to the manuscript and limits of the proof}
+
+\textbf{Parameter check in ordinary mathematics.} This page records how the inputs can be matched to the paper. These asymptotic substitutions have not been checked in Lean. Suppose that eventually
+\[
+  c_0\log x\le w(x)\le C_0\log x,\qquad |w'(x)|\le C_0 x^2 .
+\]
+Extend the schedule constantly to the left of a sufficiently late cutoff. Use $d=T^{3/4}$, $\eta=\zeta=1/L$, $k_0=\lfloor\exp a\rfloor$, $A=8(K+2)$ and $u=\sqrt L$. Throughout $[a,b+5d]$ we have $\log s=L+O_c(1)$ uniformly, so $M=2C_0\log L$ and $D=4C_0L^2$ suffice eventually. In particular $f(s)\sim\sqrt{2L}$, and the change in the level over a cycle is at most
+\[
+  3d\frac{3+2D}{a\sqrt{\log a}}=O_c(T^{-1/4}L^{3/2})=o(1/L).
+\]
+The same slope bound handles the distance to the nearest sample in log time. The bounds cover the enlarged intervals because the final grid site can be beyond $b$.
+
+Set $y=F\log L$ with fixed $F>2C_0\log(1/c)/\log 2$, and $v=C(\log L)/\sqrt L$ with $C>20AF$. The integration range has length at most $\log(1/c)$, so $Q\le y$. The count $n$ is $O(T)$. Consequently
+\[
+ \begin{aligned}
+ q&=O_c(L^2/T+T^{-1/4}\log L)=o(v),\\
+ ry&=(10AF+o(1))(\log L)/\sqrt L,\qquad
+ B_*y=O_c((\log L)^2/T)=o(v).
+ \end{aligned}
+\]
+If $V_0,V_1,C_0'$ and $\E D_0$ are bounded uniformly in the test window, then
+\[
+  \epsilon=O_c\big(N^{-c/5}+T^{-1/8}+T^{-3/4}+T^{-1/2}\big)
+     =o\big(v\exp(-y)\big).
+\]
+The last comparison uses $T=\exp L$ and $\exp(-y)=L^{-F}$. This verifies the scale of the budgets conditional on the stochastic inputs.
+
+\textbf{What remains to be formalized.} One must construct the joint law of the specified walk and its Brownian embedding, including the block path estimates. One must then derive the initial exit estimate, independent regenerative cycles, the exact maximum law, and the duration moments for that same process. Lean verifies the differential equations for the scale and candidate mean passage functions, and the identity for the sum of the mean passage integrals. Applying optional stopping to identify those functions with the actual hitting laws remains a separate step. Finally one must assemble these inputs uniformly into \code{WindowRealization}.
+
+\textbf{Reading the certificate.} Start with \code{Lemma18.lean} for the original walk law, then \code{RelativeRate.lean} for the finite inequality. The stochastic hypotheses are specified in \code{WalkEmbedding.lean} and \code{CycleInputs.lean}. The supporting mean-passage calculation is in \code{ScalePassage.lean}. It is checked separately from the principal implication.
+
+\medskip
+{\small\textbf{Verification scope.} This supplement accompanies Section~9.1 of R.~Gounder and S.~Schmidt, \emph{A tail dichotomy for random lacunary codings}, version~1.0.0, 17 December 2026.  AI assisted with proof development, review and drafting. \href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0}{Verification files and source, release v1.0.0.}}
+
+\end{document}

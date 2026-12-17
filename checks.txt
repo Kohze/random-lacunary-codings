@@ -1,0 +1,11 @@
+Cut control reproduced. Assigned affinity 0, closed-neighborhood maximum 1.
+Exact likelihood checks passed on 4368 words across channels and caps.
+Unweighted restoration failed as expected in 18 horizon tests.
+Exact grid permutations and 8000 floating-point Gaussian bounds passed.
+Moving-average quadrature passed on 27 combinations.
+Explicit counterexamples passed for all five altered Lean statements.
+Dependence and one-bin controls passed.
+Weighted cutoff checks passed on 320 cases.
+Of 80 consecutive golden-ratio denominator intervals, 42 were empty.
+Direct rotation sums fell inside the bounds for 27 retained blocks and parameter choices.
+Cycle-intensity quadrature passed on 48 cases at four logarithmic scales.

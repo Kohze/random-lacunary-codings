@@ -1,0 +1,1354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A tail dichotomy for random lacunary codings},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={entropy, lacunary sequences, reconstruction, exact dimension, first passage, continued fractions}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-32pt}A tail dichotomy for random lacunary codings\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{17 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint \enspace$\cdot$\enspace \href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0}{Version 1.0.0 and verification materials}\end{center}
+\begin{abstract}
+We observe one point through a fixed interval partition of the circle at successive products of independent random scales with a bounded density on a compact positive interval. Write $\chi>0$ for mean logarithmic growth and $h$ for the entropy of the interval lengths. For a $d$-regular source and known scales, if $h<d\chi$ the output tails approach the independent product law exponentially in total variation and typical fibers have dimension $d-h/\chi$. If $h\ge d\chi$, every tail identifies almost every input uniquely among all points of the support. At equality the transition after skipping $n$ symbols occurs on the scale $n^2$, with a Brownian first-passage limit in distribution over the scales at each fixed rescaled time. A finite memoryless channel replaces $h$ by mutual information $I$ in the recovery test. Reporting the $j$th multiplier in $\lceil\exp(\gamma j)\rceil$ equal bins gives a second transition. For $\gamma>0$ the tail identifies a multiplicatively corrected point precisely when $\min(I,\gamma)\ge\chi$ and $\max(I,\gamma)>\chi$. Otherwise the tail is trivial. At $I=\gamma=\chi$ we give an integral test for subexponential corrections to the bin count. For two incommensurable frequencies we obtain a continued fraction test. With both amplitudes fixed, the phases allowing recovery can form a dense null set of any prescribed Hausdorff dimension in $[0,1)$. The original point retains conditional dimension $d$ even given the full rounded record.
+\end{abstract}
+{\small\textbf{Keywords}\quad Lacunary sequences, entropy, symbolic coding, reconstruction, continued fractions, Hausdorff dimension.}
+
+\section{Can an infinite tail identify the point?}
+Choose $x$ once. At time $j$ record in which half of the unit interval the fractional part of $R_jx$ lies. Suppose $x$ is uniform on $[1,2]$ and $R_j$ is a product of $j$ independent copies of $2\exp(U)$, with $U$ uniform on $[-1/2,1/2]$. An observer who knows all the scales can recover almost every $x$ even after losing an arbitrary finite prefix. Multiplying each factor by $1.01$ makes the tail sigma-field trivial. Even without this increase, reporting multiplier $j$ in $2^j$ equal bins makes the tail trivial. Section~\ref{sec:ouprecision} quantifies the extra precision needed to identify a corrected point. Section~\ref{sec:phase} shows how changing only the phase of a precision schedule can decide recovery.
+
+\subsection{Model and statements}
+Let $\sigma$ be a probability on a compact support $K\subset(0,\infty)$. For $0<d\le1$ assume, with constants uniform in $x\in K$,
+\[
+ C^{-1}r^d\le \sigma(B(x,r))\le Cr^d\qquad (0<r\le1).
+\]
+Let $A_j$ be iid with a bounded probability density $\rho$ supported on $[a,b]$, where $0<a<b<\infty$. Write $\Prob$ for the environment law and put
+\[
+ R_0=1,\quad R_j=A_1\cdots A_j,\quad S_j=\log R_j,\quad
+ \chi=\E\log A_1>0,\quad \tau^2=\var(\log A_1)>0,\quad c=d\chi.
+\]
+We allow individual contractions. All logarithms are natural. Partition $\T=\R/\Z$ into $m\ge2$ half-open intervals $J_i$ of positive lengths $p_i$, with distinct labels $i\in\A=\{1,\ldots,m\}$. Write $L(u)=i$ on $J_i$. Extend $L$ periodically and define
+\[
+ X_j(x)=L(R_jx),\qquad \Pi=p^{\otimes\N},\qquad
+ I_j(y)=-\sum_{i=1}^j\log p_{y_i},\quad I_0=0,\qquad
+ h=\E_\Pi I_1,\quad v=\var_\Pi I_1 .
+\]
+For a fixed environment $\omega$, let $Q^\omega$ be the law of $X=(X_j)_{j\ge1}$ under $\sigma$. Use $Q_{n,k}^\omega$ for its block starting at $n+1$ of length $k$, allowing $k=\infty$. Define
+\[
+ V_{n,k}=\|Q_{n,k}^\omega-\Pi_k\|_{\TV},\qquad
+ \|\mu-\nu\|_{\TV}=\sup_E|\mu(E)-\nu(E)|
+\]
+where $\Pi_k$ is the corresponding product law. The supremum is taken after the scales are revealed. All almost sure statements concern a fixed source, scale law and partition. The point is drawn independently of the environment. Channel randomness, when present, is also independent of both before applying the channel. The infinite record and suffix laws are on the product Borel space. We use regular conditional probabilities there and identify sigma-fields modulo null sets only under the indicated law.
+
+\begin{theorem}[Tail dichotomy]\label{th:main}
+For $\Prob$-almost every environment the following hold.
+\begin{enumerate}
+\item If $h<c$, then $Q^\omega\ll\Pi$ and $V_{n,\infty}=O_\omega(\exp(-\eta n))$ for some deterministic $\eta>0$. For $Q^\omega$-almost every $y$, the conditional law of $x$ given $X=y$ is exact dimensional of dimension $d-h/\chi$. The fiber $\{z\in K:X(z)=y\}$ has this same Hausdorff and upper box dimension.
+\item If $h\ge c$, every $Q_{n,\infty}^\omega$ is singular to $\Pi$. For $\sigma$-almost every $x$ there is no $z\in K\setminus\{x\}$ such that $X_j(z)=X_j(x)$ for all sufficiently large $j$.
+\end{enumerate}
+Consequently $\bigcap_{n\ge0}\sigma(X_j:j>n)$, completed under $\sigma$, is trivial in the first case and equals the completed Borel sigma-field of $K$ in the second.
+\end{theorem}
+
+Here exact dimension $s$ means that the logarithm of the mass of a radius $r$ ball divided by $\log r$ tends to $s$ at almost every center for the measure in question. The uniqueness assertion in part 2 tests every competitor in $K$, including those in exceptional sets of source measure zero.
+
+\begin{theorem}[Separation of codes]\label{th:robust}
+Write $H_N(x,z)=\#\{j\le N:X_j(x)\ne X_j(z)\}$. If $h>c$, there is $\alpha>0$ such that almost surely, for $\sigma$-almost every $x$, every distinct $z\in K$ satisfies
+$\liminf_N H_N(x,z)/N\ge\alpha$.
+At $h=c$, with the same quantifiers,
+\[
+ \limsup_{N\to\infty}\frac{H_N(x,z)\log N}{\sqrt{N\log\log N}}\ \ge\ 2\sqrt{2(v+d^2\tau^2)} .
+\]
+\end{theorem}
+
+Theorem~\ref{th:channel} treats finite observation channels, including erasures and bit flips. The second conclusion of Theorem~\ref{th:robust} gives separation along a subsequence. It gives no positive error rate at equality. Neither result asserts a computationally efficient decoder.
+
+\subsection{Related results and the role of randomness}
+The probabilistic theory of lacunary sums is surveyed in \cite{abt}. Arithmetic relations can affect even large deviations of a single trigonometric sum \cite{agkpr}. Our observable is an entire symbolic sequence. The discrepancy estimate below is also related to the use of typical probabilities in random binning \cite{yag}. Here one fresh real variable acts on all previous cylinders at once. There is no independent assignment of bins.
+
+Periodic quantization for random measurements appears in \cite{bof}. Almost sure injectivity and the role of dimension in observation maps are studied in \cite{bgs}. Exact dimensionality for projections and sections of random cascade measures is treated in \cite{fj}. The problem here concerns a fixed discontinuous quantizer, correlated frequencies, and the same point at every step. The arithmetic part of the proof is needed even after a dimension calculation gives zero. These comparisons describe the scope of the statements and do not establish priority.
+
+For deterministic doubling and uniform $x$ on $[1,2]$, the binary labels are iid by the binary expansion. Thus equality alone cannot imply reconstruction without assumptions on the scales. For tripling the probability of two successive first-half labels is $1/3$, at every starting time. The corresponding iid probability is $1/4$. Even the subcritical conclusion can fail for deterministic scales.
+
+\section{Two estimates for random dilation}
+In inequalities, constants may depend on the fixed model. Write $\F_j=\sigma(A_1,\ldots,A_j)$, $T_j=\max_{0\le i\le j}S_i$ and $e(t)=\exp(2\pi i t)$. For small $u>0$, $\E A_1^{-u}<1$. Summing the exponential bounds for the reversed suffixes gives
+\begin{equation}\label{eq:draw}
+ \Prob(T_j-S_j>z)\le C\exp(-uz)\quad(z\ge0),\qquad
+ T_j-S_j=O_\omega(\log(j+1))\quad\text{a.s.}
+\end{equation}
+The coefficient of $\log(j+1)$ can be chosen deterministic for all sufficiently large $j$. Also, covering $K$ by $O(\exp(dT_j))$ intervals of length $\exp(-T_j)$ shows that the number of different length $j$ prefixes realized on $K$ is at most
+\begin{equation}\label{eq:count}
+ C(j+1)\exp(dT_j).
+\end{equation}
+Indeed, each phase contributes only a bounded number of cuts per interval. This argument counts endpoints as well. For a block of length $j$ starting at $n+1$ the same bound holds with $T_{n+j}$.
+
+\begin{lemma}[Averaging a restriction]\label{lem:op}
+For a centered periodic step function $g$ with finitely many jumps and $f\in L^2(\sigma)$, uniformly in $r>0$,
+\[
+ \int\left|\int f(x)g(rtx)\dd\sigma(x)\right|^2\rho(t)\dd t
+ \ \le C_g r^{-d}\int |f|^2\dd\sigma.
+\]
+\end{lemma}
+\begin{proof}
+With Fourier transform defined using $e(-\xi x)$,
+\[
+ \int_{-U}^U |\widehat{f\sigma}(\xi)|^2\dd\xi
+ \le C U^{1-d}\|f\|_{L^2(\sigma)}^2.
+\]
+To see this, majorize the cutoff by a constant times a Gaussian at scale $U$. Its transformed kernel is bounded by $C_M U(1+U|x-y|)^{-M}$. Integration in either variable costs at most $CU^{1-d}$ by the upper ball bound and dyadic annuli, for $M>d$. Apply $2|f(x)f(y)|\le |f(x)|^2+|f(y)|^2$. For a nonzero mode $\ell$, a change of variable gives an $L^2(\rho)$ norm at most $C(r|\ell|)^{-d/2}\|f\|_2$. Sum the modes of the Fejér means using $|\widehat g(\ell)|\le C_g/|\ell|$. Bounded convergence applies since for each $x>0$ the exceptional $t$ at discontinuities have measure zero.
+\end{proof}
+
+\begin{lemma}[One fixed input]\label{lem:fixed}
+For every fixed $x\in K$ one can couple the scales and labels to iid pairs $(A'_j,Y_j)$ of law $\rho(t)\dd t\otimes p$ so that
+\[
+ \sum_j\Prob\{X_j(x)\ne Y_j\}<\infty,\qquad
+ \sum_j|\log A_j-\log A'_j|<\infty\quad\text{a.s.}
+\]
+The label mismatch probabilities are $O(\exp(-\eta j))$ uniformly in $x\in K$ for some $\eta>0$.
+\end{lemma}
+\begin{proof}
+At time $j$ divide $[\log a,\log b]$ into $O(j^2)$ bins of width at most $j^{-2}$. Compare the conditional law of (bin of $\log A_j$, label) with the product of its bin marginal and $p$. For a bin with restricted density $\rho_D$ on the original scale, a discrepancy for label $i$ is
+\[
+ \int \rho_D(t)(\ind_{J_i}(R_{j-1}xt)-p_i)\dd t .
+\]
+For $j\ge2$ first average its absolute value over $A_{j-1}$ given $\F_{j-2}$. By Cauchy--Schwarz and Plancherel, for $\xi\ne0$ and $r>0$,
+\begin{equation}\label{eq:smooth}
+ \int \rho(s)|\widehat{\rho_D}(rs\xi)|\dd s
+ \le \|\rho\|_2\|\rho_D\|_2(r|\xi|)^{-1/2}.
+\end{equation}
+Use Fejér means as above with $\xi=\ell x$ and $r=R_{j-2}$. Summing $O(|\ell|^{-3/2})$ and then the bins gives at most $C j R_{j-2}^{-1/2}$ since $\sum_D\|\rho_D\|_2^2=\|\rho\|_2^2$. The total variation is also at most one. The probability of $S_{j-2}<\chi j/2$ decays exponentially by bounded independent increments, proving the asserted mean estimate.
+
+At each step maximally couple the finite pairs and sample the two multipliers according to their respective conditional laws inside the chosen pairs. Given the full past of this construction the second pair has the prescribed product law. The first multiplier still has law $\rho$. Only finitely many bin or label mismatches occur almost surely, and the matched logarithmic errors sum to a finite number.
+\end{proof}
+
+In particular the law of the output after averaging out the scales satisfies
+\begin{equation}\label{eq:hidden}
+ \|\E Q_{n,\infty}^\omega-\Pi\|_{\TV}\le C\exp(-\eta n)
+\end{equation}
+in \emph{every} regime, by first fixing $x$ and summing the mismatch probabilities. A second consequence for each fixed $x$ is
+\begin{align}
+ I_N(X(x))/N&\longrightarrow h \quad\text{a.s.},\nonumber\\
+ \limsup_N\frac{I_N(X(x))-dS_N}{\sqrt{2N\log\log N}}
+ &=\sqrt{v+d^2\tau^2}\quad\text{a.s. if }h=c .\label{eq:lil}
+\end{align}
+These follow from the iid strong law and law of the iterated logarithm because the coupled sums differ by a bounded random amount. The variance in \eqref{eq:lil} stays positive even for equal intervals.
+
+\section{Reconstruction, including equality}\label{sec:recovery}
+Fix $x\in K$. At horizon $N$ we reserve the first $J-1$ observations for points whose phases have an approximate integer relation with the phases of $x$. Other competitors have nearly independent phase averages after that time. The length $J$ will grow with $N$. This allows a single argument for near rational ratios of every approximation quality.
+
+\subsection{The cost of a match}
+Let $J_i^{+\delta}$ denote the closed $\delta$-neighborhood in $\T$. For $2\le J\le N$ define
+\[
+ K_{N,J}(x)=\{z\in K:|\ell x+qz|\ge\exp(-\chi J/4)
+ \text{ whenever }0<\max(|\ell|,|q|)\le N^6,\quad \ell,q\in\Z\}.
+\]
+Let $G_j=\{S_{j-1}\ge\chi j/2\}$, which occurs for every sufficiently large $j$ almost surely. For a finite set of exceptional indices $D$ and $z\in K_{N,J}(x)$ put
+\[
+ U_j=\frac{\ind_{G_j}}{p_{X_j(x)}}\begin{cases}
+  \ind_{\{R_jz\bmod1\in J_{X_j(x)}^{+j^{-2}}\}},&j\notin D,\\
+  1,&j\in D.
+ \end{cases}
+\]
+\begin{lemma}\label{lem:prod}
+Uniformly over $J,N,x,z,D$ as above,
+\[
+ \E\prod_{j=J}^N U_j\le C\,p_*^{-|D\cap[J,N]|},
+ \qquad p_*=\min_i p_i.
+\]
+\end{lemma}
+\begin{proof}
+Multiply the factors at exceptional times by $p_*$ and call the resulting factors $W_j$. At those times $W_j\le1$. Write $B_j=\E\prod_{i=J}^j W_i$, $B_{J-1}=1$. At an ordinary step we majorize each of the two interval indicators by a nonnegative trigonometric polynomial of degree at most $j^6$, with integral exceeding the interval length by at most $Cj^{-2}$ and bounded coefficients. Indeed convolve the indicator of its further $j^{-2}$ enlargement with the Fejér kernel of order $j^6$. The kernel mass outside distance $j^{-2}$ is $O(j^{-4})$ by the bound $C/(j^6 t^2)$ for $|t|\le1/2$. Divide by the remaining mass. Finitely many small $j$ are handled by constants.
+
+In the sum over labels the joint constant term is at most
+$\sum_i(p_i+O(j^{-2}))^2/p_i=1+O(j^{-2})$.
+Conditioning on $\F_{j-1}$ leaves at most $Cj^{12}$ other terms, each bounded in modulus by
+$C|\widehat\rho(R_{j-1}(\ell x+qz))|$.
+For $j>J$ retain $\ind_{G_{j-1}}$ from $W_{j-1}$, bound the rest of that factor by $1/p_*$ and average over $A_{j-1}$. By \eqref{eq:smooth} with the full density, the frequency lower bound costs at most $\exp(\chi J/8)$, while $R_{j-2}^{-1/2}\le\exp(-\chi(j-1)/4)$ on $G_{j-1}$. Consequently
+\[
+ B_j\le(1+Cj^{-2})B_{j-1}+C\exp(-\gamma j)B_{j-2}
+\]
+for some $\gamma>0$. The inequality also holds at exceptional steps. Since $B_J\le1/p_*$, bounding the running maximum by the product of the sums of these coefficients proves the claim. Keeping the preceding growth indicator is what permits a merely bounded scale density.
+\end{proof}
+
+\subsection{Counting competitors}
+For each $N$ and integer $0\le l\le\lceil N\log b\rceil$ take a deterministic net in $K_{N,J}(x)$ of radius $N^{-2}\exp(-l)$ with at most $CN^{2d}\exp(dl)$ centers. This follows by packing disjoint balls using lower regularity. On $\lceil T_N\rceil=l$, replacing a competitor by its net point moves every phase through time $N$ by at most $N^{-2}$. Let $r_N\le N/2$ be a nonnegative integer and write
+\[
+ F_N=\sum_{s=0}^{r_N}\binom Ns p_*^{-s}.
+\]
+On $\bigcap_{j=J}^N G_j$, existence of a competitor in this set with $H_N\le r_N$ implies that some net point passes the enlarged tests outside some $D$ of size at most $r_N$. For that choice $\prod_{j=J}^N U_j=\exp(I_N(X(x))-I_{J-1}(X(x)))$. Lemma~\ref{lem:prod}, Markov's inequality and the union bound show that the probability of this event together with
+\begin{equation}\label{eq:cost}
+ I_N(X(x))-d\lceil T_N\rceil>(J-1)\log(1/p_*)+\log F_N+(2d+4)\log N
+\end{equation}
+is at most $CN^{-3}$, after summing over $l$. The initial segment costs at most $p_*^{1-J}$. Thus for any deterministic choices $J=J_N\to\infty$ and $r_N$, almost surely whenever \eqref{eq:cost} holds at a sufficiently large $N$, every competitor in $K_{N,J}(x)$ has more than $r_N$ mismatches.
+
+\subsection{Excluding exceptional ratios}
+For each $\delta>0$ we claim there are constants $\eps,\kappa>0$ independent of $\delta$ and $r_0(\delta)$ such that for $x,z\in K$ with $|x-z|\ge\delta$ and $r\ge r_0(\delta)$,
+\begin{equation}\label{eq:miss}
+ \Prob\{r A_1 z\bmod1\notin J_{L(r A_1 x)}^{+\eps}\}\ge\kappa .
+\end{equation}
+To see this take $g=\ind_{J_1}$, whose first Fourier coefficient has modulus $\beta>0$. Put $u=\min(x,z)$ and $w=\max(x,z)$. As $r\to\infty$,
+\[
+ \E[(g(ruA_1)-g(rwA_1))e(-ruA_1)]\longrightarrow\widehat g(1)
+\]
+uniformly over these pairs. The density modulo one of $rsA_1$ is uniformly bounded for $s\in K$, $r\ge1$, by summing rescaled copies of $\rho$. Thus one can approximate $g$ in $L^1(\T)$ by a fixed trigonometric polynomial. For the slower phase only the first harmonic survives. For the faster phase $|\ell w-u|\ge\min(\delta,\min K)$ for every integer $\ell$, so uniform decay follows from the Riemann--Lebesgue lemma. Different values of $g$ force different labels. Enlarging the allowed interval can rescue a mismatch only if the $z$-phase is within $\eps$ of a boundary, at cost $O(\eps)$. This proves \eqref{eq:miss}.
+
+Temporarily use a fixed starting time $J_0$ and require $R_{j-1}\ge r_0(\delta)$ at every step $j\ge J_0$. For a fixed separated $z$, let $M_j$ indicate failure of the enlarged test at time $j$. On the required past the conditional mean of $\exp(-M_j)$ is at most $1-\kappa(1-\exp(-1))$. Iteration with the past indicators retained shows
+\[
+ \Prob\{R_{j-1}\ge r_0(\delta)\ (J_0\le j\le N),\ 
+ \textstyle\sum_{j=J_0}^N M_j\le\alpha_0 N\}\le C_{J_0}\exp(-\gamma N)
+\]
+for some universal $\alpha_0,\gamma>0$ within the fixed model.
+
+Now take a separation $\delta>0$ from $x$. For $J=J_N$ large, points $z\in K\setminus K_{N,J}(x)$ with $|z-x|\ge\delta$ lie in $O(N^{12})$ intervals of length at most $2\exp(-\chi J/4)$ around rational multiples of $x$. Indeed $q=0$ cannot be responsible. Choose one point of the separated set in each nonempty piece, deterministically. Through time
+\[
+ m_N=\left\lfloor\frac{\chi J}{8\log b}\right\rfloor
+\]
+its phases are within $2 b^{m_N}\exp(-\chi J/4)<\eps$ of those of any point of the piece, for large $J$. A competitor with $H_N\le r_N\le\alpha_0 m_N$ forces the enlarged test to fail at most $\alpha_0m_N$ times for this representative through $m_N$. With the stated growth restriction the probability is at most $C_{J_0} N^{12}\exp(-\gamma m_N)$ by the preceding estimate. This is summable for $J_N\ge\lfloor\sqrt N\rfloor$. Use the countable union over $J_0$ to remove the restriction and take $\delta$ through a sequence tending to zero.
+
+\begin{proof}[Proof of Theorem~\ref{th:robust}]
+If $h>c$, take $J_N=\lceil\zeta N\rceil$ with $\zeta>0$ small enough that $\zeta\log(1/p_*)<(h-c)/4$. Take $r_N=\lfloor\alpha N\rfloor$ with $\alpha>0$ small enough that $r_N\le\alpha_0m_N$ eventually and
+\[
+ \log F_N\le N[-\alpha\log\alpha-(1-\alpha)\log(1-\alpha)+\alpha\log(1/p_*)]<(h-c)N/2 .
+\]
+This uses the usual binomial sum bound for $\alpha<1/2$. By the strong law \eqref{eq:cost} is eventual. At equality take $J_N=\lceil\sqrt N\rceil$ and for large $N$
+\[
+ r_N=\left\lfloor\alpha\frac{\sqrt{N\log\log N}}{\log N}\right\rfloor .
+\]
+Here $r_N=o(m_N)$ and the bound $\binom Ns\le(\e N/s)^s$ gives
+\[
+ \log F_N\le\log(N+1)+r_N\log\frac{\e N}{p_* r_N}
+ =(\alpha/2+o(1))\sqrt{N\log\log N}.
+\]
+The cost of skipping the first $J_N-1$ tests is $O(\sqrt N)$. By \eqref{eq:draw} and \eqref{eq:lil}, \eqref{eq:cost} holds infinitely often for each $0<\alpha<2\sqrt{2(v+d^2\tau^2)}$. Take a countable sequence increasing to this bound. At these horizons both classes of competitors are excluded simultaneously at each fixed separation. In particular the critical limsup bound even holds for the minimum over $|z-x|\ge\delta$ in a nonempty separated set.
+
+The argument so far fixes $x$. Events asserting existence of a competitor violating either conclusion are projections of Borel sets in standard Borel spaces and hence universally measurable. Fubini after completion gives the asserted order of quantifiers.
+\end{proof}
+
+For almost every environment take a conull Borel set $G\subset K$ of inputs with no distinct eventually agreeing competitor anywhere in $K$. Write $F_n$ for the Borel map giving the suffix after time $n$. For every Borel $B\subset G$, the restriction of $F_n$ to $B$ is injective. Its image is Borel by the Lusin--Souslin theorem, and $F_n^{-1}(F_n(B))=B$ even on all of $K$. Thus every such $B$, including $G$, belongs to the raw tail sigma-field. Its completion therefore contains the completed Borel sigma-field, proving the recovery assertion of Theorem~\ref{th:main}.
+
+\section{A first-passage bound for total variation}
+The next comparison uses an independent test sequence $Y$ with law $\Pi$. The probabilities on its two sides are computed with the scales held fixed. Write
+\[
+ D_{n,j}(Y)=I_j(Y)-dS_{n+j}.
+\]
+\begin{theorem}\label{th:pass}
+For every $L>0$ there is $C>0$ such that almost surely, uniformly in $1\le k\le\infty$ as $n\to\infty$,
+\begin{align*}
+ \Pi\{\exists j\le k:D_{n,j}> C\log(n+j)\}-O_\omega(n^{-L})
+ &\le V_{n,k}\\
+ &\le\Pi\{\exists j\le k:D_{n,j}>-C\log(n+j)\}+O_\omega(n^{-L}).
+\end{align*}
+The indices $j$ in these events start at one.
+\end{theorem}
+
+\begin{proof}
+A word crossing the upper barrier at time $j$ has product mass less than $\exp(-dS_{n+j})(n+j)^{-C}$. By \eqref{eq:count} and \eqref{eq:draw}, the total product mass of such words realized on $K$ is at most $C_\omega(j+1)(n+j)^{C_0-C}$ for a deterministic $C_0$. Summing over all $j\ge1$ costs $O_\omega(n^{-L})$ for $C>C_0+L+2$. Crossing on an unrealized prefix is a test of zero probability under $Q_{n,k}^\omega$, giving the lower bound.
+
+For the other direction let $w$ be a word of length $j-1$ after time $n$, with source cylinder $E_w$ and mass $q_w=\sigma(E_w)$. Put $r=R_{n+j-1}$ and set
+\[
+ \Delta_{wi}=q_{wi}-p_i q_w
+ =\int_{E_w}(\ind_{J_i}(r A_{n+j}x)-p_i)\dd\sigma(x).
+\]
+Call a parent active if $\Pi[w]\ge(n+j)^B r^{-d}$ for a constant $B>0$. This decision is $\F_{n+j-1}$-measurable, and there are at most $r^d(n+j)^{-B}$ active parents. Lemma~\ref{lem:op} gives
+$\E(|\Delta_{wi}|^2\mid\F_{n+j-1})\le C r^{-d}q_w$.
+Cauchy--Schwarz and $\sum_w q_w=1$ imply
+\[
+ \E\left(\sum_{w\ {\rm active},\,i}|\Delta_{wi}|\ \bigg|\ \F_{n+j-1}\right)
+ \le C(n+j)^{-B/2}.
+\]
+Choose $B/2>L+2$ and let $H_n$ be the sum of these absolute defects over all levels. Then $\E H_n=O(n^{1-B/2})$, so $\Prob(H_n>n^{-L})=O(n^{L+1-B/2})$ is summable. The resulting almost sure bound controls all horizons at once.
+
+For a finite word $y$ of length $k$,
+\[
+ q_y-\Pi[y]=\sum_{j=1}^k\Delta_{y_1\cdots y_j}\prod_{\ell=j+1}^k p_{y_\ell}.
+\]
+Sum $(\Pi[y]-q_y)_+$ first on words with all parents active. Each absolute defect is charged at most once after summing the suffixes. On the other words use their product probability. An inactive parent gives $D_{n,j-1}>-B\log(n+j)$, hence $D_{n,j}>-B\log(n+j)-d\log b$. This includes the empty parent. Increasing $C$ gives both bounds at once. Finite-prefix total variations increase to the infinite one. Indeed every Borel event can be approximated in symmetric difference under $Q_{n,\infty}^\omega+\Pi$ by events in the cylinder algebra, by the monotone class theorem. The crossing events increase to their infinite-horizon versions.
+\end{proof}
+
+\subsection{Exponential estimates off the transition}
+We record the exponential form of the same proof, including an observation about extra information needed for the dimension assertion. Suppose that a finite partition $\mathcal P$ of $K$ into $M$ cells is known by time $n$. Let $U$ denote the cell of the sampled point. To compare the joint law of $(U,X_{n+1},\ldots)$ with $\mathcal L_\sigma(U)\otimes\Pi$, work with parents $(U,w)$ and set the active condition to
+\begin{equation}\label{eq:active}
+ \Pi[w]\ge M\exp(b_j) R_{n+j-1}^{-d}.
+\end{equation}
+Here $b_j$ is a deterministic slack, unrelated to the upper endpoint $b$. There are at most $R_{n+j-1}^d\exp(-b_j)$ active pairs. Their defects have expected absolute sum at most $C\exp(-b_j/2)$ at level $j$, since the cells subdivide the same partition of mass one. The initial cell weights coincide in the two laws, so the discarded product probability is bounded by
+\begin{equation}\label{eq:inactive}
+ \Pi\{\exists j\le k:I_{j-1}+\log M+b_j>dS_{n+j-1}\}.
+\end{equation}
+These arguments also apply when the partition is random and $\F_n$-measurable.
+
+\begin{corollary}\label{cor:strict}
+Almost surely the following bounds hold for some $\eta>0$ depending on the fixed parameters and, where used, $\eps>0$.
+\begin{enumerate}
+\item For $h<c$, $V_{n,\infty}=O_\omega(\exp(-\eta n))$.
+\item For $h>c$ put $\lambda=c/(h-c)$. Uniformly for $k\le(\lambda-\eps)n$ we have $V_{n,k}=O_\omega(\exp(-\eta n))$. Uniformly for $k\ge(\lambda+\eps)n$ we have $1-V_{n,k}=O_\omega(\exp(-\eta n))$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Take $M=1$. In the first two small-distance ranges, $c(n+j-1)-h(j-1)\ge\gamma(n+j)$ for some $\gamma>0$ and all large $n$. Take $b_j=\gamma(n+j)/4$. The strong law makes the environmental error smaller than $\gamma(n+j)/4$ eventually, uniformly in $j$. Hoeffding's inequality for bounded independent symbol information bounds \eqref{eq:inactive} by a sum of $C\exp(-\gamma'(n+j))$. Summing the expected defects and using Markov and Borel--Cantelli gives an almost sure exponential bound, with possibly smaller exponent. For the last range use monotonicity and $k=\lceil(\lambda+\eps)n\rceil$. Here $hk-dT_{n+k}\ge\gamma n$ eventually. Except for exponentially small product probability, $I_k\ge hk-\gamma n/2$. By \eqref{eq:count} the realized words satisfying this inequality have total product mass at most $C(k+1)\exp(-\gamma n/2)$. The bounds hold simultaneously for all positive rational $\eps$ by countable intersection. For any other $\eps>0$ use a smaller positive rational value.
+\end{proof}
+
+If $Q^\omega$ charges a $\Pi$-null Borel set, deleting the first $n$ coordinates projects this set to a finite union of null sections since all prefix probabilities are positive. Its positive mass would persist in every tail. Thus the first assertion gives $Q^\omega\ll\Pi$. Every event in the tail sigma-field on $K$ agrees modulo $\sigma$ with the pullback of a product-space tail event. Indeed choose a representative depending on coordinates after $n$ for each $n$ and take their limsup. Kolmogorov's zero-one law gives triviality. Absolute continuity need not be mutual, since a small support can force the first label.
+
+For $h\ge c$ fix any $n\ge0$. Under $\Prob\otimes\Pi$ the difference $I_j(Y)-dS_{n+j}$ is a random walk started at $-dS_n$, with drift $h-c$ and variance per step $v+d^2\tau^2>0$. It exceeds $C\log(n+j+1)$ infinitely often by the strong law or the iterated logarithm law. For almost every environment the same is true $\Pi$-almost surely. The count in \eqref{eq:count} and drawdown in \eqref{eq:draw} bound the product mass of realized crossing prefixes by $O_\omega((n+j+1)^{1+C_0-C})$ for each fixed $n$, including zero. For large $C$ this is summable in $j$, so almost no product path can have every prefix realized. The output is supported on that null set. Intersect over $n$.
+
+\section{Information and the dimension of fibers}
+A related estimate holds along the actual output. Use $q_j=Q^\omega[X_1\cdots X_j]$, $q_0=1$, and $Z_j=I_j(X)-dS_j$.
+\begin{proposition}\label{prop:info}
+For $\Prob\otimes\sigma$-almost every $(\omega,x)$,
+\[
+ \log q_N+I_N(X)=\max_{0\le j\le N} Z_j+O_{\omega,x}(\log(N+1)),
+ \qquad
+ -\frac{\log q_N}{N}\longrightarrow\min(h,c).
+\]
+\end{proposition}
+\begin{proof}
+Temporarily use the independent product sequence $Y$, and let $L_j=Q^\omega[Y_1\cdots Y_j]/\Pi[Y_1\cdots Y_j]$, $L_0=1$. Write $M_j=\max_{0\le i\le j}(I_i(Y)-dS_i)$. Conditional on the scales and symbols through $j$, the mean of $L_{j+1}$ equals $L_j$ by summing over the fresh symbol. Lemma~\ref{lem:op} applied to its parent gives
+\[
+ \E_{\Prob\otimes\Pi}(L_{j+1}^2\mid\F_j,Y_1,\ldots,Y_j)
+ \le L_j^2+C\exp(I_j(Y)-dS_j)L_j.
+\]
+Indeed for a parent $w=Y_1\cdots Y_j$ the conditional variance is at most $C R_j^{-d}Q^\omega[w]/\Pi[w]^2$. Since $M_{j+1}\ge M_j$, iteration gives $\E_{\Prob\otimes\Pi}[\exp(-M_N)L_N^2]\le1+CN$. Changing from $\Pi$ to the actual prefix law multiplies by $L_N$. Markov and Borel--Cantelli therefore give the upper bound with an error $4\log N$ eventually.
+
+For the lower bound, \eqref{eq:count} implies $q_j\ge(j+1)^{-4}\exp(-dT_j)$ eventually at a typical output by summing the masses of smaller cylinders. Hence $\log L_j(X)\ge Z_j-O_\omega(\log(j+1))$ eventually by \eqref{eq:draw}. At fixed scales $\E_{Q^\omega}(L_j/L_N)\le1$ for $j\le N$, by cancellation on positive-mass cylinders. A union bound and Borel--Cantelli give $L_N(X)\ge N^{-4}\max_{j\le N}L_j(X)$ eventually. This proves the claimed formula. The strong laws give $Z_j/j\to h-c$, so its running maximum divided by $N$ tends to $(h-c)_+$.
+\end{proof}
+
+\subsection{Typical fibers}
+Work at almost every fixed environment. By Fubini, Proposition~\ref{prop:info} and the strong law $I_N(X)/N\to h$ hold for $\sigma$-almost every input. Write $\nu_y$ for the conditional source law given the whole sequence. For $Q^\omega$-almost every $y$, this law gives mass one to the fiber of $y$, by disintegration on each of the countably many prefix cylinders. Put $s=d-\min(h,c)/\chi$. For a cover of $K$ by $C\exp(dT_N)$ intervals of length $\exp(-T_N)$ let $C_N(w)$ count the intervals meeting the cylinder of word $w$. Counting cuts as in \eqref{eq:count} gives
+\[
+ \sum_{|w|=N} C_N(w)\le C(N+1)\exp(dT_N).
+\]
+Thus $\E_{Q^\omega}(C_N(X_1\cdots X_N)/q_N)$ is bounded by the same quantity, and eventually $C_N(X_1\cdots X_N)\le (N+1)^4\exp(dT_N)q_N$ almost surely. By Proposition~\ref{prop:info} the upper box dimension of the entire typical fiber is at most $s$. Indeed $T_N/N\to\chi$ and the nondecreasing $T_N$ has bounded increments. For $h\ge c$ we have already proved more.
+
+Suppose $h<c$. We prove a lower local dimension bound for $\nu_y$. Fix $\eps>0$ and a small $\xi>0$. At time $N$ use the deterministic grid of intervals of length $r_N=\exp(-(\chi+\xi)N)$ meeting $K$, with cells of the form $K\cap [u,u+r_N)$. The number $M_N$ of cells is at most $C\exp(d(\chi+\xi)N)$ by regularity, and each has mass at most $Cr_N^d$. Take $n=N+\lceil\eps N\rceil$ in \eqref{eq:active}. For $d\xi<c\eps/2$ one has
+\[
+ c(n+j-1)-h(j-1)-\log M_N \ge\gamma(N+j)
+\]
+for some $\gamma>0$ and all sufficiently large $N$. The proof of Corollary~\ref{cor:strict} with $b_j=\gamma(N+j)/4$ shows that the joint law of the cell and the infinite suffix after $n$ differs from its independent reference law by $O_\omega(\exp(-\eta N))$ in total variation.
+
+For precision, let $f=dQ^\omega/d\Pi$, and let $g_C$ be the density relative to $\Pi$ of the subprobability of the full code with $x$ in cell $C$. Its suffix density $u_C$ relative to $\Pi$ satisfies
+\[
+ u_C(z)=\sum_{|w|=n}\Pi[w]g_C(wz).
+\]
+These densities exist by absolute continuity. For every Borel set $A$ of codes, disintegration gives $\int_A g_C\,\dd\Pi=\int_A \nu_y(C)f(y)\dd\Pi(y)$. Thus $g_C(y)=f(y)\nu_y(C)$ for $\Pi$-almost every $y$. Under the joint true law of cell and suffix, the event $u_C(z)>2\sigma(C)$ has probability at most twice the preceding total variation, since on this event the reference mass is at most half the true mass. The exponential bounds are summable at almost every fixed environment. Borel--Cantelli and the nonnegativity of the summands in $u_C$ give, eventually for the sampled cell and sampled code $y=wz$,
+\[
+ \nu_y(C)=g_C(wz)/f(wz)\le 2\sigma(C)\exp(I_n(y))/f(y).
+\]
+Here $0<f(y)<\infty$ almost surely, and all identities can be imposed simultaneously over the countably many grids and words.
+
+A point within $r_N\exp(-\xi N)$ of its grid boundary has source probability at most $C M_N(r_N\exp(-\xi N))^d$, summable over $N$. Thus the sampled cell eventually contains $K\cap B(x,r_N\exp(-\xi N))$. Since $\nu_y(K)=1$, this bounds the posterior mass of the full ball by that of the cell, even at a boundary of the support. By the strong law, $I_n(y)=h(1+\eps)N+o(N)$. The logarithm of the conditional mass of this ball is at most $[-d(\chi+\xi)+h(1+\eps)]N+o(N)$. The logarithms of successive radii differ by the constant $\chi+2\xi$, so monotonicity of ball masses gives
+\[
+ \liminf_{r\downarrow0}\frac{\log\nu_y(B(x,r))}{\log r}
+ \ge \frac{d(\chi+\xi)-h(1+\eps)}{\chi+2\xi}.
+\]
+Let $\eps,\xi$ decrease to zero along a countable admissible sequence. This gives the lower bound $s$ at almost every conditional point.
+
+For the reverse local bound, a set of upper box dimension at most $s$ can be covered at dyadic scale $2^{-l}$ by at most $2^{l(s+\delta)}$ balls for all large $l$. Balls with conditional mass below $2^{-l(s+2\delta)}$ have summable total mass over $l$. Almost every conditional point therefore sees mass at least this large at doubled radii eventually. Letting $\delta\downarrow0$ gives upper local dimension at most $s$. The lower local bound gives Hausdorff dimension at least $s$ by the mass distribution principle, applied on subsets with a uniform small-radius bound. This completes Theorem~\ref{th:main}.
+
+\section{Transition profiles with observed scales}
+Let $\Phi$ be the standard normal distribution function. In this section convergence in law is over the environments. In expressions such as $\Prob_B(\cdot\mid W)$ only the independent Brownian motion $B$ is integrated out. All Brownian motions start at zero.
+
+\begin{theorem}\label{th:profiles}
+Suppose $h=c$ and $t>0$. With independent standard Brownian motions $B,W$,
+\begin{align}
+ V_{n,\lfloor tn^2\rfloor}&\ \Longrightarrow\
+ \Prob_B\left\{\sup_{0\le s\le t}\big(\sqrt v B(s)-d\tau W(s)\big)>c\ \bigg|\ W\right\},
+ \label{eq:brown}\\
+ \lim_n\E V_{n,\lfloor tn^2\rfloor}
+ &=2\left[1-\Phi\left(\frac{c}{\sqrt{t(v+d^2\tau^2)}}\right)\right].\label{eq:refl}
+\end{align}
+If $k_n/n^2$ tends to zero or infinity, then $V_{n,k_n}$ tends in probability to zero or one, respectively. Almost surely, simultaneously for every $t>0$,
+\[
+ \liminf_n V_{n,\lfloor tn^2\rfloor}=0,\qquad
+ \limsup_n V_{n,\lfloor tn^2\rfloor}=1 .
+\]
+
+If $h>c$, let $\lambda=c/(h-c)$ and $k_n=\lfloor\lambda n+y\sqrt n\rfloor$ for $y\in\R$. With independent standard normals $Z,G$,
+\begin{align*}
+ V_{n,k_n}&\ \Longrightarrow\
+ \Prob_Z\{(h-c)y+\sqrt{\lambda v}\,Z-d\tau\sqrt{1+\lambda}\,G>0\mid G\},\\
+ \lim_n\E V_{n,k_n}
+ &=\Phi\left(\frac{(h-c)y}{\sqrt{\lambda v+d^2\tau^2(1+\lambda)}}\right).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+At equality,
+\[
+ D_{n,j}=-cn+(I_j-hj)-d(S_{n+j}-\chi(n+j)).
+\]
+For $j=\lfloor sn^2\rfloor$ divide by $n$. The centered environment through time $n$ contributes $o(1)$ in probability. For any positive integer $l$, take $l$ independent product sequences and the same scales. The iid functional central limit theorem gives joint convergence on $[0,t]$ to $l$ processes
+$-c+\sqrt v B_i(s)-d\tau W(s)$, where only $W$ is shared. One may linearly interpolate. The log margins of Theorem~\ref{th:pass} divided by $n$ vanish uniformly. Including time zero does not change the limiting crossing test because $c>0$. By reflection, the maximum of each process $\sqrt v B_i-d\tau W$ has no atom at $c$. Thus the probability that all $l$ copies cross tends to the $l$th moment of the right side of \eqref{eq:brown}, for either choice of margin. These probabilities are exactly the moments of the conditional crossing probabilities. Let $P_n^+$ and $P_n^-$ denote the conditional crossing probabilities for the positive and negative margins. The maximum of $0$, $P_n^+-V_{n,k}$ and $V_{n,k}-P_n^-$ tends to zero almost surely and is bounded by one. Its expectation therefore tends to zero. Since $x\mapsto x^l$ is $l$-Lipschitz on $[0,1]$, the moments of $V_{n,k}$ have the same limits, with $k=\lfloor tn^2\rfloor$. Polynomial approximation on $[0,1]$ now gives convergence in distribution. Reflection yields \eqref{eq:refl}. If $k_n/n^2\to0$, bound $\E V_{n,k_n}$ from above using any fixed $t>0$ and then let $t\downarrow0$. If $k_n/n^2\to\infty$, bound $\E(1-V_{n,k_n})$ in the same way and let $t\to\infty$. Markov's inequality gives both limits in probability.
+
+For the almost sure assertion fix $t$. Write
+\[
+ W_n(s)=d(S_{n+\lfloor sn^2\rfloor}-\chi(n+\lfloor sn^2\rfloor))/n,\qquad 0\le s\le t,
+\]
+with linear interpolation at the mesh, extending the last value constantly to $t$. Almost surely $W_n$ visits arbitrarily small uniform neighborhoods of each line $s\mapsto as$, $a\in\Z$, infinitely often. Indeed take $n_i=2^{3^i}$. For large $i$ the increment blocks from $n_i+1$ to $n_i+\lfloor t n_i^2\rfloor$ are disjoint. The initial centered value divided by $n_i$ tends to zero by the strong law. Each block has probability bounded below of lying in any given open tube by the functional central limit theorem and Brownian full support. Independence and a countable intersection prove the assertion.
+
+On a subsequence converging uniformly to such a line the two product probabilities in Theorem~\ref{th:pass} both tend to
+$\Prob\{\sup_{s\le t}(\sqrt v B(s)-as)>c\}$, provided the limiting maximum has no atom at $c$. If $v>0$ this follows from absolute continuity of Brownian motion with a constant drift over finite time. If $v=0$ simply avoid $a$ with $-at=c$. As $a\to+\infty$ the probability tends to zero by continuity at the origin and boundedness on $[0,t]$. As $a\to-\infty$ it tends to one by testing the endpoint. Intersect the resulting full-measure events over positive rational times. For each real $t>0$, monotonicity gives the limsup from a smaller positive rational time and the liminf from a larger one.
+
+When $h>c$, $D_{n,j}-D_{n,j-1}$ are bounded iid increments of positive mean under $\Prob\otimes\Pi$. By reversing the final increments and applying a negative exponential moment as in \eqref{eq:draw}, the excess of the running maximum over the terminal value is tight, uniformly in $n,k$. This holds jointly for every fixed number of copies by a union bound. The margins are $o(\sqrt n)$ and the ordinary multivariate central limit theorem gives terminal values divided by $\sqrt n$ with limits
+$(h-c)y+\sqrt{\lambda v}Z_i-d\tau\sqrt{1+\lambda}G$.
+There are no atoms at zero. The same moment argument gives the asserted law and mean.
+\end{proof}
+
+In the opening example $v=0$, $c=\log 2$ and $\tau^2=1/12$. At a fixed $t$ the limiting conditional distance is a Bernoulli variable of mean $2[1-\Phi(\sqrt{12}\log(2)/\sqrt t)]$. By \eqref{eq:hidden}, integrating out the scales \emph{before} computing total variation gives a distance tending to zero even for the infinite tail. This distinction is essential for interpreting the transition.
+
+\section{Observation through a noisy channel}\label{sec:channel}
+Suppose that, conditional on the point and the environment, the observations $Y_j$ are independent with law $W_{X_j(x)}$, where the $W_i$ are probability vectors on a finite alphabet $\mathcal B$. We use $Y$ here for the channel output. Remove unused letters and put
+\[
+ r_a=\sum_i p_i W_i(a)>0,\qquad P=r^{\otimes\N},\qquad
+ I=\sum_{i,a}p_iW_i(a)\log\frac{W_i(a)}{r_a}.
+\]
+A zero-weight term is zero. Thus $I$ is the mutual information for input law $p$. No optimization over input laws is involved. Write $Q_W$ for the output law at fixed scales, and $\nu^W_y$ for the conditional law of the point given the output. The theorem concerns a given sequence of random queries, a setting related to the design problem in noisy search \cite{zhou}. The approximation of a product output law is related to soft covering \cite{cuff}, with all input codewords here generated by a common sequence of scales.
+
+\begin{theorem}[Mutual information threshold]\label{th:channel}
+For each fixed finite channel, almost surely in the scales, the following statements hold.
+\begin{enumerate}
+\item If $I<c$, then $Q_W\ll P$. Its infinite tails after $n$ approach $P$ exponentially in total variation. The posterior $\nu^W_y$ is exact dimensional of dimension $d-I/\chi$ for $Q_W$-almost every $y$.
+\item If $I\ge c$, every infinite suffix law is singular to $P$. The point $x$ is measurable modulo null sets from every infinite suffix of the noisy observations. The tail sigma-field of the noisy record equals the sigma-field generated by $x$ modulo null sets.
+\end{enumerate}
+\end{theorem}
+
+For independent erasure with retention probability $\theta$, the test is $\theta h\ge d\chi$. For equiprobable binary inputs with independent flip probability $u$, it is
+$\log 2+u\log u+(1-u)\log(1-u)\ge d\chi$.
+At equality the assertion concerns recovery from an infinite record. It supplies no prescribed finite delay.
+
+\subsection{Likelihood along the sampled point}
+For a candidate $z$ and the observed sequence define
+\[
+ L_{n,j}(z)=\prod_{\ell=n+1}^{n+j}\frac{W_{X_\ell(z)}(Y_\ell)}{r_{Y_\ell}},
+ \qquad L_N(z)=L_{0,N}(z),\qquad D_N=\int L_N(z)\dd\sigma(z).
+\]
+An empty product equals one. We allow zero entries in $W$ and put $\log0=-\infty$ for a candidate. At the sampled point a zero numerator has probability zero at each time. All information increments on the positive support are uniformly bounded because the alphabets are finite.
+
+For fixed $x$, use Lemma~\ref{lem:fixed} and an independent sequence of uniform random variables, using the same uniform variable for the true and copied channel draws at each time. The copied information increments are iid with values $\log(W_i(a)/r_a)$ of weights $p_iW_i(a)$ on the positive support, independent of the copied log scales. When the input labels match, the draws and the information increments agree. The probability of any disagreement after $n$ is exponentially small, uniformly in $x$. Thus the information sums and the log-scale sums each differ from their copied sums by bounded random amounts. It follows that $\log L_N(x)/N\to I$ almost surely. When $I=c$, the iterated logarithm law gives
+\begin{equation}\label{eq:noiselil}
+ \limsup_N\frac{\log L_N(x)-dS_N}{\sqrt{2N\log\log N}}
+ =\sqrt{\var_{p_iW_i(a)}(\log(W_i(a)/r_a))+d^2\tau^2}>0 .
+\end{equation}
+
+We will use the pointwise lower bound
+\begin{equation}\label{eq:den}
+ D_N\ge C^{-1}N^{-C} \exp(-dT_N)L_N(x)\qquad\text{eventually a.s.}
+\end{equation}
+For fixed scales, cover $K$ by $O(\exp(dT_N))$ intervals of length $\exp(-T_N)$ and enlarge each by one such length on each side. Each enlarged interval contains $O(N)$ total cuts from the first $N$ labels. The $\sigma$-mass within $s_N=N^{-B}\exp(-T_N)$ of any cut is $O(N^{1-Bd})$ by upper regularity. Choose $Bd>2$. Eventually the sampled point lies outside this set, so every label through $N$ is constant on its $s_N$-ball. Lower regularity gives \eqref{eq:den}.
+
+\subsection{Small mutual information}
+Suppose $I<c$. For a cell variable $U$ as in Section 4 we compare the joint law of $U$ and the suffix after $n$ at fixed scales with the product of the cell marginal and $P$. For the plain tail set $n=N$ and $M=1$. For the joint estimate let $n=N+\lceil\eps N\rceil$ and use a grid of $M\le C\exp(d(\chi+\xi)N)$ cells at width $\exp(-(\chi+\xi)N)$ with $0<d\xi<c\eps/2$. In either case
+\[
+ d\chi(n+j)-Ij-\log M\ge 3\gamma(N+j)
+\]
+for some $\gamma>0$ and all $j\ge0$, once $N$ is large. At each $j\ge0$, discard points at their first violation of
+\begin{equation}\label{eq:cap}
+ M L_{n,j}(z)\le R_{n+j}^{d}\exp(-\gamma(N+j)).
+\end{equation}
+Under the true joint law the probability of any discard is exponentially small in $N$. Indeed the chance of any coupling error after $n$ is exponentially small. For the copied increments, Hoeffding's inequality bounds the probability of exceeding $Ij+\gamma(N+j)$ at some $j$ by a sum of exponentials in $N+j$. The same argument bounds negative deviations of $dS_{n+j}$ from its mean. This includes the test at $j=0$.
+
+Independently of the scales draw a reference suffix with law $P$. For a fixed prefix of this suffix of length $j$, put $f_C=\ind_C L_{n,j}$ restricted to points still kept at time $j$. Before the next discard the change in its integrated mass upon seeing letter $a$ is
+\[
+ \Delta_{C,a}=\int f_C(z)\big(W_{X_{n+j+1}(z)}(a)/r_a-1\big)\dd\sigma(z).
+\]
+The multiplier in parentheses is a centered step function of the new phase. Conditional on the past and the reference prefix, Lemma~\ref{lem:op} and \eqref{eq:cap} give
+\[
+ \E_{A_{n+j+1}}|\Delta_{C,a}|^2
+ \le C_W R_{n+j}^{-d}\int f_C^2\dd\sigma
+ \le \frac{C_W\exp(-\gamma(N+j))}{M}\int f_C\dd\sigma.
+\]
+Integrate over the independent reference word and sum over cells. The integrated sum of the kept masses is at most one since each uncut product averages to one. Cauchy--Schwarz over the $M$ cells and the reference probability thus bounds the expected sum of absolute changes, averaged over the next letter as well, by $C_W'\exp(-\gamma(N+j)/2)$.
+
+For clarity fix the scales and a reference suffix. Let $K_{C,j}=\int f_C\dd\sigma$, $F_{C,j}=\int_C L_{n,j}\dd\sigma$, and let $T(z)$ be the first index of a failed test in \eqref{eq:cap}, possibly zero or infinity. We have $K_{C,0}\le\sigma(C)$ and
+\[
+ K_{C,j+1}\le K_{C,j}+|\Delta_{C,Y_{n+j+1}}|,\qquad
+ F_{C,k}-K_{C,k}=\int_C L_{n,k}(z)\ind_{\{T(z)\le k\}}\dd\sigma(z).
+\]
+Here $Y_{n+j+1}$ denotes the next reference letter. The quantity $F_{C,k}$ is the density relative to the reference word law of the subprobability with point in $C$. Thus the joint distance through $k$ equals $\sum_C\E_P(F_{C,k}-\sigma(C))_+$. Summing the second identity over $C$ and integrating under $P$ gives exactly the true probability of a discard through $k$ at these scales. This change of measure uses only the forward likelihood and holds even when it vanishes. The first inequality bounds the remaining excess by the sum of absolute changes. Both bounds are uniform over finite horizons after summing all levels and allowing any discard. Their expectations over the scales are exponentially small. The cylinder limit, Markov's inequality and Borel--Cantelli give exponential decay almost surely for both distances. As before this implies $Q_W\ll P$.
+
+\subsection{Posterior dimension below the threshold}
+Use the preceding grid and $n=N+\lceil\eps N\rceil$. For the sampled cell $C$, eventually all first $N$ labels are constant on $C$ by the cut argument for \eqref{eq:den}, since its width is $o(s_N)$. Grid boundary avoidance as in Section 5 gives
+\[
+ B(x,\exp(-(\chi+2\xi)N))\cap K\subset C,\qquad
+ C_1\exp(-d(\chi+2\xi)N)\le\sigma(C)\le C_2\exp(-d(\chi+\xi)N).
+\]
+Write $f=dQ_W/dP$ and let $u_C$ be the cell and suffix density over $P$. At fixed scales, under the true cell and suffix law the event $u_C>2\sigma(C)$ has probability at most twice its total variation distance from the independent reference, by integrating the excess on that event. Thus $u_C\le2\sigma(C)$ eventually at the sampled pair almost surely. Conditional independence given $z$ gives, with $r_*=\min_a r_a$,
+\begin{equation}\label{eq:post}
+ \nu^W_Y(C) f(Y)\le L_N(x) r_*^{-(n-N)}u_C(Y_{n+1},Y_{n+2},\ldots).
+\end{equation}
+Indeed, for each fixed prefix of length $n$, the full joint cell measure as a function of the suffix is the integral of the suffix kernel over $C$, weighted by the prefix likelihood relative to $P$. That likelihood is bounded on $C$ by the displayed factor. The bound is a measure inequality, so it requires no density for the suffix kernel of an individual point. All inequalities of densities can be imposed simultaneously over the countably many grids, cells and finite prefixes. Their exceptional sets are also null under $Q_W$ by absolute continuity.
+
+In the opposite direction, at a sampled cell the full posterior is eventually at least $N^{-2}$ times the posterior given the first $N$ observations. Conditional on the entire record the sum of the full masses of cells failing this test is at most $N^{-2}$, so Borel--Cantelli applies. The finite posterior of this cell equals $\sigma(C)L_N(x)/D_N$. The densities $D_N$ converge to $f(Y)\in(0,\infty)$ almost surely under $Q_W$ by conditional expectation under $P$ and absolute continuity. Consequently the lower and upper local dimensions are bounded respectively from below and above by
+\[
+ \frac{d(\chi+\xi)-I-\eps\log(1/r_*)}{\chi+2\xi}
+ \qquad\text{and}\qquad
+ \frac{d(\chi+2\xi)-I}{\chi+\xi}.
+\]
+For the latter bound use the inclusion of $C$ in a ball of twice the grid width. In both bounds the tested radii decrease geometrically, so monotonicity between consecutive radii gives the same bounds over all radii. Let $\eps,\xi$ decrease to zero along a countable admissible sequence. Disintegrating the resulting full-measure statement over $Y$ proves part 1.
+
+\subsection{Identification at and above the threshold}
+A candidate $z$ is called typical for the observed record if
+\begin{equation}\label{eq:cand}
+ N^{-1}\log L_N(z)\longrightarrow I,\qquad
+ \limsup_N\frac{\log L_N(z)-dT_N}{\sqrt N}=+\infty .
+\end{equation}
+Use $\log0=-\infty$. By \eqref{eq:draw}, \eqref{eq:noiselil} and the strong laws the sampled point is typical almost surely when $I\ge c$. We show that almost surely it is the only typical candidate. Fix the true $x$ and take $J=\lceil\sqrt N\rceil$ in Section~\ref{sec:recovery}.
+
+For candidates in $K_{N,J}(x)$ use the same nets of mesh $N^{-2}\exp(-l)$ on $\lceil T_N\rceil=l$. At a net center $z$ replace $U_j$ in Lemma~\ref{lem:prod} by
+\[
+ \ind_{G_j}\max_{i:\,R_jz\bmod1\in J_i^{+j^{-2}}}\frac{W_i(Y_j)}{r_{Y_j}} .
+\]
+Its product from $J$ to $N$ has bounded expectation uniformly in the center and $N$. To check this, condition on the scales, replace each maximum by a sum and average over the independent observations. The resulting two-phase step functions have coefficients
+\[
+ H_{ki}=\sum_a\frac{W_k(a)W_i(a)}{r_a},\qquad \sum_{k,i}p_k p_i H_{ki}=1,
+\]
+multiplying $\ind_{J_k}$ in the true phase and the enlarged $\ind_{J_i^{+j^{-2}}}$ in the candidate phase. They are nonnegative and uniformly bounded. The majorants in Lemma~\ref{lem:prod} give constant term at most $1+Cj^{-2}$, and the same two-step estimate bounds every other term. Thus its recurrence applies. The net union bound of \eqref{eq:cost}, now with initial cost $r_*^{1-J}$ and no error sets, gives almost surely, eventually for every $z\in K_{N,J}(x)$,
+\[
+ \log L_N(z)\le d\lceil T_N\rceil+(J-1)\log(1/r_*)+(2d+4)\log N.
+\]
+
+For the remaining candidates at fixed separation $\delta>0$ take the $O(N^{12})$ representatives of Section~\ref{sec:recovery} through time $m_N$. We need a mismatch between channel rows. There are at least two different rows since $I\ge c>0$. Take $g$ to indicate the union of intervals giving one fixed row. In the proof of \eqref{eq:miss} replace the first harmonic by the least positive $k$ with $\widehat g(k)\ne0$. Use Fejér means, which preserve the vanished lower harmonics. For a faster-phase frequency $\ell\ge k$ one has $\ell w-ku\ge k\delta$ in the notation of that proof. Thus two separated points have probability bounded below of different rows at each sufficiently large scale.
+
+For different rows $W_i,W_l$ the affinity $\sum_a\sqrt{W_i(a)W_l(a)}$ is strictly less than one by Cauchy--Schwarz. If $z_0$ is a representative, it follows that for some $\kappa'>0$ and small fixed $\eps'>0$ the conditional expectation of
+\[
+ B_j=\max_{l:\,R_j z_0\bmod1\in J_l^{+\eps'}}
+ \sqrt{\frac{W_l(Y_j)}{W_{X_j(x)}(Y_j)}}
+\]
+given the previous scales and observations is at most $1-\kappa'$ whenever $R_{j-1}$ is sufficiently large. Set $B_j=0$ on the null event of a zero denominator. First use only the assigned label $l=X_j(z_0)$ in place of the maximum. Given also $A_j$, the mean over $Y_j$ is then the affinity of the two rows. If $\lambda<1$ is the largest affinity of unequal rows and $\eta>0$ the preceding lower bound for a row mismatch, averaging over $A_j$ gives at most $1-\eta(1-\lambda)$. Taking the maximum can increase this mean by at most $C\eps'$. Indeed the phase of $z_0$ must lie within $\eps'$ of a cut, an event of conditional probability $O(\eps')$ by the bounded phase density, and the ratios on the true support are uniformly bounded. More explicitly, let $D$ be the row mismatch and $C_0$ the cut-neighborhood event. Conditional on the past, for a constant $M$ bounding the square-root ratios on the true support,
+\[
+ \E(B_j\mid \text{past},A_j)\le 1-(1-\lambda)\ind_D+M\ind_{C_0}.
+\]
+This pointwise inequality allows $D$ and $C_0$ to overlap. Choose $\eps'$ so that $M\Prob(C_0\mid\text{past})\le\eta(1-\lambda)/2$.
+
+Keep the growth indicators from a fixed sufficiently late starting index as in \eqref{eq:miss}. Iteration and Markov's inequality show that the probability on these growth events of $\prod_{j=1}^{m_N} B_j>\exp(-\gamma m_N)$ is $O(\exp(-\gamma m_N))$ for some $\gamma>0$, absorbing the fixed initial factors. The union over representatives is summable. Since the phase error through $m_N$ is eventually below $\eps'$, we get
+\[
+ \log L_{m_N}(z)\le\log L_{m_N}(x)-2\gamma m_N
+\]
+eventually for every separated candidate in the remaining class. Remove the growth restriction by a countable union. Such a candidate cannot lie in this class infinitely often and satisfy the first condition of \eqref{eq:cand}. A candidate eventually in $K_{N,J}(x)$ fails the second. Taking countably many separations proves uniqueness. As in Section~\ref{sec:recovery} the exceptional projections are universally measurable. The posterior gives mass one to typical points by disintegration, so it is a point mass almost surely.
+
+Finally \eqref{eq:den} and \eqref{eq:cand} imply $\limsup_N D_N=\infty$ almost surely under the actual output. Under $P$ these densities form a nonnegative martingale of mean one and hence converge to a finite limit almost surely. This proves singularity. For each fixed deletion of $n$ initial letters condition on the first $n$ scales and repeat the proof on the dilated source $R_n K$ with its transported measure. Its regularity exponent is unchanged and the remaining scales are independent. Intersect over $n$ and use reverse martingale convergence to recover the point from the tail. Conversely, for a tail event the conditional probability given $x$ is zero or one by conditional independence and Kolmogorov's law. Its indicator therefore agrees almost surely with that conditional probability. This proves part 2 of Theorem~\ref{th:channel}.
+
+\subsection{Finite noisy records}
+Taking the variance on the positive support, put $v_W=\var_{p_iW_i(a)}(\log(W_i(a)/r_a))$ and let $V^W_{n,k}$ be the block distance to $r^{\otimes k}$ at fixed scales.
+\begin{corollary}\label{cor:noisewindow}
+All conclusions of Theorem~\ref{th:profiles}, including the almost sure oscillations, hold for $V^W$ with $h,v$ replaced everywhere by $I,v_W$, respectively. In the case $I>c$ use $\lambda=c/(I-c)$.
+\end{corollary}
+\begin{proof}
+First compare $V^W_{n,k}$ to crossing probabilities under the \emph{actual} joint law of point and noisy observations given the scales. Replace $D_{n,j}$ in Theorem~\ref{th:pass} by $\log L_{n,j}(x)-dS_{n+j}$. For the lower bound use as a test the existence of any realized input word of length $j\le k$ starting at time $n+1$ whose likelihood crosses the positive barrier on the given output prefix. Under the reference law each fixed input word has mean likelihood one. Markov's inequality and \eqref{eq:count} give the same summable error as before. Under the true law any crossing by the sampled point passes the test.
+
+For the upper bound apply the discard argument of \eqref{eq:cap} with $M=1$ and cap $R_{n+j}^d(n+j)^{-B}$ for $j\ge0$. The starting test is satisfied eventually by the strong law. Expected absolute changes sum to $O(n^{1-B/2})$, giving an almost sure $O_\omega(n^{-L})$ error for sufficiently large $B$. The cost of restoration is at most the true probability of crossing the negative barrier. This proves the claimed comparison for both signs.
+
+For each positive integer $l$ take $l$ point and channel samples independently conditional on the same environment. The $l$th moment over scales of either conditional crossing probability is the joint probability that all $l$ samples cross the corresponding barrier. For $\sigma^{\otimes l}$-almost every tuple $\mathbf x$ there exist $b_0,B_0>0$ such that
+\[
+ |q\cdot\mathbf x|\ge b_0\|q\|_\infty^{-B_0}\qquad(0\ne q\in\Z^l).
+\]
+Indeed condition on all coordinates except one of maximal coefficient. The probability of $|q\cdot\mathbf x|<\|q\|_\infty^{-B_0}$ is at most $C\|q\|_\infty^{-d(B_0+1)}$ by the upper ball bound. Take $d(B_0+1)>l$, use Borel--Cantelli and exclude the countably many exact relations, each null.
+
+For such a fixed tuple the coupling in Lemma~\ref{lem:fixed} extends to the vector of labels with reference law $p^{\otimes l}$ independent of the copied scale. Here are details of the approximation. For each label rectangle replace its indicator by the product of the degree $j^6$ Fejér means in each coordinate. The one-dimensional $L^1$ error is $O(j^{-2})$ by splitting the kernel at distance $j^{-2}$ and using the interval translation bound. The factors lie in $[0,1]$. After summing the errors over disjoint log-scale bins, the conditional integrated error is $O_{\mathbf x}(j^{-2})$ when $R_{j-1}\ge1$, by the bounded marginal phase densities. The complementary event has exponentially small probability for large $j$. The constant term is exact. For a nonzero frequency $q$ of this polynomial, $\|q\|_\infty\le j^6$. Apply \eqref{eq:smooth} with $\xi=q\cdot\mathbf x$ and $r=R_{j-2}$. The coefficients have modulus at most one. After averaging over $A_{j-1}$ given $\F_{j-2}$ and summing over bins and nonzero modes, the total bound on $S_{j-2}\ge\chi j/2$ is
+\[
+ C_{\mathbf x,l}\,j^{1+6l+3B_0}\exp(-\chi j/4),
+\]
+since $\sum_D\|\rho_D\|_2=O(j)$ and $|q\cdot\mathbf x|^{-1/2}\le b_0^{-1/2} j^{3B_0}$. Off this past event use the trivial bound one for the original variation. The expected discrepancies are summable for each such tuple. Sequential coupling gives eventual agreement of all labels and summable log-scale errors. Supply independent channel uniforms across samples and times, sharing each with its copy.
+
+Thus the $l$ information sums and the common log-scale sum differ from their independent iid counterparts by bounded random errors uniformly over all prefixes. Differences of prefixes satisfy the same conclusion. For fixed $l$ the joint functional and ordinary central limit arguments of Theorem~\ref{th:profiles} now apply, first for almost every tuple and then by bounded convergence. The shared scale variance remains $d^2\tau^2$. In particular the limiting maximum at equality and the limiting terminal value above equality have no atom at the tested level even when $v_W=0$. Both margins give the same limiting moments as claimed. Monotonicity gives the off-window limits in probability.
+
+To transfer the almost sure oscillations at $I=c$, fix $t>0$. For either margin let $a_n$ denote the actual conditional crossing probability through $\lfloor tn^2\rfloor$. Let $b_n$ be its analogue with independent iid information increments distributed as $\log(W_i(a)/r_a)$ under $p_iW_i(a)$, still tested against the actual scales. The moments $\E a_n^2$, $\E a_n b_n$ and $\E b_n^2$ represent joint crossings with two actual records, one actual and one independent record, or two independent records. In the mixed case append the independent information sequence independently of the entire one-point coupling. In each case the two limiting information processes are independent and both use the same environmental Brownian motion. Hence all three moments have the same limit. In particular $\E(a_n-b_n)^2\to0$. Choose deterministic indices $n_i$ with $n_{i+1}>n_i+tn_i^2$ and with the second moments of the differences summable for both signs. The differences vanish almost surely along these indices. The centered scale increments on the indicated blocks are independent. The open-tube argument of Theorem~\ref{th:profiles} therefore applies to both independent-record probabilities on this same subsequence. It gives the two extremes for the actual distances. Pass from rational $t$ to all $t>0$ by monotonicity.
+\end{proof}
+
+\section{How precisely must the scales be observed?}
+The tail behavior above assumes exact knowledge of the scales. In the opposite direction even an exponentially increasing number of bins for each multiplier can leave the record asymptotically independent.
+
+\begin{proposition}\label{prop:bins}
+For each $j$ let $C_j$ record the cell of a deterministic measurable partition of $[a,b]$ containing $A_j$. Suppose the number of cells is at most $C\exp(\gamma j)$ with $0\le\gamma<\chi$. For any fixed finite channel, almost surely in the entire bin sequence the conditional law of the noisy suffix after $n$ tends to $P$ exponentially in total variation, in every regime of Theorem~\ref{th:channel}.
+\end{proposition}
+\begin{proof}
+Fix $x$ first. In the bin computation of Lemma~\ref{lem:fixed} use the given cells, with no restriction on their diameters. Conditional on the exact past, the variation between (new bin, new label) and the product of the bin law and $p$ equals the mean over the bin of the variation of its conditional label law from $p$. Averaging over the preceding multiplier bounds this by
+$C\exp(\gamma j/2)R_{j-2}^{-1/2}$ by \eqref{eq:smooth} and Cauchy--Schwarz over the cells. Restrict to $S_{j-2}\ge\gamma' j$ with $\gamma<\gamma'<\chi$. The exceptional probability is exponentially small.
+
+At a fresh step sample the actual bin first and then maximally couple the conditional label to a reference label of law $p$. Sample the actual multiplier given its bin and label. Conditional on the full past the new bin and reference label have the product of their fixed laws. Hence the entire reference sequence is independent of the entire bin sequence. Use shared channel randomness independent of this construction. The probability of any suffix mismatch is exponentially small, uniformly in $x$. Integrate over $x$ and condition on the bins. Markov's inequality and Borel--Cantelli give the claimed almost sure bound with a smaller exponent.
+\end{proof}
+
+\begin{theorem}[Fine rounding]\label{th:round}
+Suppose instead each partition is finite or countable with interval cells of length at most $C\exp(-\gamma j)$, where $\gamma>\chi$. Choose one deterministic representative in each nonempty cell and denote the representative of the observed cell by $b_j$. With the entire bin sequence fixed as side information define
+\[
+ Z=x\prod_{j\ge1} A_j/b_j .
+\]
+For almost every bin sequence the following hold under the conditional law.
+\begin{enumerate}
+\item If $I<\chi$, the output law is absolutely continuous with respect to $P$ and its tail is trivial. If $I\ge\chi$, the output law is singular to $P$ and its tail sigma-field equals the sigma-field generated by $Z$, modulo null sets.
+\item Even given the \emph{whole} noisy record, the posterior of the original point $x$ is absolutely continuous with respect to $\sigma$ and has exact dimension $d$ almost surely.
+\end{enumerate}
+The second assertion and the absolute continuity for $I<\chi$ hold for arbitrary countable deterministic measurable partitions at each time, without a mesh bound.
+\end{theorem}
+
+\begin{proof}
+Conditioning on the bins leaves independent multipliers with their respective restricted laws. The variable $U=xA_1$ has a density even given $x$, since the first cell has positive probability almost surely. Consequently the joint law of $(x,U)$ is absolutely continuous with respect to $\sigma\otimes\mathrm{Leb}$. Given $U$ and the bins the record has no further dependence on $x$, since $R_jx=U A_2\cdots A_j$. More explicitly, let $\pi_u$ be the conditional law of $x$ given $U=u$ at these bins. A joint density with respect to $\sigma\otimes\mathrm{Leb}$ gives one set of full $U$-law on which $\pi_u\ll\sigma$. For almost every output $y$ the posterior of $U$ gives this set mass one by disintegration. Conditional independence gives the posterior of $x$ as $\int\pi_u\,\mathcal L(\dd u\mid y)$, hence it is absolutely continuous relative to $\sigma$. This argument allows the posterior of $U$ itself to be singular. The differentiation theorem for measures on the line gives exact dimension $d$ for these absolutely continuous posteriors.
+
+For the claim when $I<\chi$, reveal also all scales from time two onward. For almost every such sequence the suffix after the first observation has law absolutely continuous relative to $P$ by Theorem~\ref{th:channel} applied to a uniform source on a fixed positive interval containing the range of $U$. Indeed absolute continuity of the input law passes through any probability kernel. The almost sure property of the scale sequence persists for almost every bin sequence and conditionally almost every remaining sequence, by disintegration. Restoring one letter preserves absolute continuity by positivity of the $r_a$. Integrating over the remaining scales proves the claim. The zero-one law gives tail triviality.
+
+Now assume the fine mesh bound and $I\ge\chi$. Put $B_j=\prod_{i=1}^j b_i$. The sum of the absolute logarithmic corrections converges with remainder $O(\exp(-\gamma j))$, uniformly over compatible scales. Thus $Z$ is bounded above and away from zero and has a conditional density by the first multiplier. Almost surely $\log B_j/j\to\chi$. For any $0<\delta<\gamma-\chi$,
+\[
+ |R_jx-B_j Z|=O(\exp(-\delta j))
+\]
+eventually, with the implied constant allowed to depend on the bins. On any bounded interval, the Lebesgue measure of $z$ for which $B_jz$ is within $\exp(-\delta j/2)$ of a label boundary modulo one is $O(\exp(-\delta j/2))$ for large $j$. Hence the two label sequences eventually agree almost surely by Borel--Cantelli and absolute continuity.
+
+For almost every bin sequence choose a compatible scale sequence $A'_i$ typical for Theorem~\ref{th:channel} with a uniform source on each positive compact interval with rational endpoints. Such sequences have conditional probability one by disintegration. Work with this choice fixed. This is a statement under the law at each of almost all bin sequences. The proof does not require the comparison sequence to be selected measurably across bins. Let $R'_j=\prod_{i=1}^j A'_i$ and $Z'=Z\prod_{i\ge1} b_i/A'_i$. Then $|R'_j Z'-B_j Z|=O(\exp(-\delta j))$ as well. The comparison record generated from $Z'$ and these fixed scales agrees eventually with the true record when both use the same independent channel randomness. The law of $Z'$ has a density on a bounded positive interval. Since its law is dominated in the sense of absolute continuity by the uniform law there, the comparison record is singular to $P$ and recovers $Z'$ from its tail. Here one may choose the containing interval with rational endpoints.
+
+A Borel $P$-null set remains null after saturation under finite changes, by taking a countable union of null sections with finite prefixes restored. Thus singularity passes to the true record. Tail events are invariant under finite changes, so recovery of $Z'$ transfers as well, and the known proportionality gives $Z$. Conversely each tail event agrees almost surely with the same event for the comparison record, whose coordinates are independent given $Z$. Conditional zero-one therefore gives the reverse inclusion.
+\end{proof}
+
+The first multiplier is special because its error multiplies every later phase. In particular, when $d<1$ and $d\chi\le I<\chi$, exact scales allow recovery while every finite rounding of the first multiplier leaves a posterior of full source dimension, even if later scales are exact.
+
+\begin{proposition}[Rounding at the growth rate]\label{prop:edge}
+Suppose the interval mesh is at most $C\exp(-\chi j)$, with finite or countable partitions as in Theorem~\ref{th:round}. If $I>\chi$, then for almost every bin sequence the record is singular to $P$ and its tail equals the sigma-field generated by $Z$, modulo null sets.
+\end{proposition}
+\begin{proof}
+First, even at this mesh the logarithmic corrections are summable. At fixed bins the joint law of $Z$ and $(A_i)_{i\ge2}$ is absolutely continuous relative to Lebesgue measure times the conditional product law of these multipliers. This follows by conditioning on the latter and $x$, leaving $A_1$ diffuse with a density. Since
+\[
+ R_j x=B_j Z\Big/\prod_{i>j}(A_i/b_i),
+\]
+at fixed $Z$ a record tail event depends only on the tail of the remaining multipliers and the independent uniforms used to sample the channel. To handle completions, represent the event modulo null sets by a Borel suffix event for each starting index and take their limsup. This is one Borel tail representative. Disintegration of the joint density above gives domination by the independent product law for almost every fixed $Z$, including the channel uniforms. Under their product law this has probability zero or one. Conditional absolute continuity preserves this conclusion, so the tail is contained in the sigma-field of $Z$ modulo null sets.
+
+For the converse we use long blocks on which rounding produces very small phase errors. Use the comparison scales $A'_i$ and point $Z'$ from Theorem~\ref{th:round}, writing $S'_j=\log R'_j$. Choose $0<\zeta<1$ so that $(1-\zeta)I>\chi$, and put
+\[
+ J=\lceil\zeta N\rceil,\qquad m_N=\left\lfloor\frac{\chi J}{8\log b}\right\rfloor,
+ \qquad D=\lceil\delta N\rceil,\qquad 0<\delta<\frac{\chi\zeta}{16\log b}.
+\]
+Almost surely in the comparison scales infinitely many $N$ satisfy
+\begin{equation}\label{eq:tube}
+ S'_j-\chi j<-3\log j\qquad (D\le j\le N).
+\end{equation}
+Indeed use $N_i=2^{3^i}$ and the disjoint increments after $N_{i-1}$ through $N_i$. The initial centered sum is $O(N_{i-1})=o(\sqrt{N_i})$. Start the new block at time zero and divide space by $\sqrt{N_i}$ and time by $N_i$, extending the last value constantly to time one. The omitted time is $N_{i-1}/N_i=o(1)$, so the functional central limit theorem gives a probability bounded away from zero of staying below a fixed negative level throughout $[\delta/2,1]$. All indices from $D$ to $N_i$ lie in this rescaled range for large $i$. Independence gives infinitely many such blocks. This full-measure property can be included when choosing the compatible comparison scales.
+
+For $j$ in these blocks the phase error $|R_jx-R'_j Z'|$ is $O(R'_j\exp(-\chi j))=O(j^{-3})$. At fixed comparison scales, the Lebesgue measures on a bounded interval of the events that $R'_j z$ lies within $j^{-2}$ of a label boundary are summable. Since $Z'$ has a density, the actual record agrees with the comparison record throughout every sufficiently late block satisfying \eqref{eq:tube}, using common channel randomness.
+
+Here is the required identification property of the comparison sequence. Use a fixed compact positive interval with rational endpoints containing the range of $Z'$. A candidate in this interval must have average log likelihood relative to $P$ tending to $I$ on both $[J,N]$ and $[D,m_N]$ along the blocks \eqref{eq:tube}. Use the comparison phases to compute these likelihoods. The true comparison point passes by the strong law, since both lengths are proportional to $N$. Almost surely no distinct point passes. To verify this last assertion, first work with iid scales and a uniform input on that interval, imposing estimates at \emph{all} large $N$ before selecting the blocks.
+\begin{itemize}
+\item On $K_{N,J}(x)$ the product argument of Section 7.4 and the net union bound give log likelihood on $[J,N]$ at most $\lceil T_N\rceil+6\log N$ eventually, simultaneously for all these candidates. Here the source dimension is one and there is no initial cost since the test starts at $J$. This bound divided by $N$ tends to $\chi$, whereas a passing likelihood divided on the log scale by $N$ tends to $(1-\zeta)I>\chi$.
+\item In the complementary class, at any fixed positive separation, apply the affinity bound of Section 7.4 on $[D,m_N]$. The same representatives shadow the candidates, since the last index is still $m_N$. With the growth indicators retained, the probability of failing to obtain a log likelihood deficit of at least $\eta(m_N-D+1)$ relative to the true point is at most $C N^{12}\exp(-\eta'(m_N-D+1))$ for some $\eta,\eta'>0$. This is summable. The growth indicators are eventually one. A candidate in this class infinitely often along the selected blocks therefore fails the second test.
+\end{itemize}
+Take countably many separations and apply Fubini. These properties hold for almost every scale sequence and almost every uniform input, so we may require them of the chosen comparison scales and transfer them to $Z'$ by absolute continuity. The tests define a Borel relation between candidates and records, since they use countably many limits and all the interval tests are Borel. For every fixed deletion only finitely many tested blocks reach the deleted coordinates. Removing these blocks preserves the relation. Disintegrating the joint law of $Z'$ and the surviving record puts posterior mass one on the section of passing candidates for almost every record. Almost surely this section is a singleton by the preceding uniqueness argument. For every rational interval the conditional probability of membership of $Z'$ thus equals its indicator after each finite deletion. Reverse martingale convergence on this countable determining class gives tail recovery, including after completion.
+
+Finally under $P$ the probability of any candidate having log likelihood on $[J,N]$ above $(\chi+\epsilon)N$ is at most $C(N+1)\exp(T'_N-(\chi+\epsilon)N)$, by the prefix count and the unit reference expectation for each word, where $T'_N=\max_{j\le N}S'_j$. This is summable for $0<\epsilon<(1-\zeta)I-\chi$. Under the actual law the test succeeds infinitely often. This proves singularity.
+\end{proof}
+
+\subsection{When information, growth and precision coincide}
+At $I=\chi$ the exact-scale problem with a uniform source admits recovery. At the same rate of growth in the number of bins the conclusion reverses. We use the fact that revealing a product of two successive scales leaves uncertainty about the intermediate phase.
+
+\begin{theorem}\label{th:corner}
+Suppose $I=\chi$ and the deterministic partitions of $[a,b]$ consist of at most $C\exp(\chi j)$ intervals at time $j$. For almost every bin sequence the record law is absolutely continuous with respect to $P$. In particular its tail is trivial and the infinite suffix laws tend to $P$ in total variation.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{th:round}, condition on the first bin, discard the first output and replace $xA_1$ by a uniform point $U$ on a fixed compact positive interval containing its range. This suffices by domination of the joint law of the later bins and outputs. Restoring one letter preserves absolute continuity. Relabel the independent remaining scales starting at one, keeping $R_j,S_j$ for their products and logarithms. Shifting the bin indices changes the constant in the count bound.
+
+\emph{Step 1. Randomize a predictable set of observations.}
+Group the scales in pairs $(A_j,A_{j+1})$ for odd $j$. In addition to both bins reveal each product $A_j A_{j+1}$. Write $\mathcal E$ for all this information. For odd $j$ the preceding product $R_{j-1}$ is known. Mark the odd indices satisfying
+\[
+ S_{j-1}-\chi(j-1)>10\log(j+1).
+\]
+In the modified experiment keep the exact-scale channel at unmarked indices and use a fresh independent letter of law $r$ at each marked index. We claim that, conditionally on $\mathcal E$ and $U$, the two records can be coupled to agree eventually almost surely.
+
+Given $\mathcal E$ the pairs remain independent. All even phases are known given also $U$. For an odd $j$ let $f_j$ be the conditional density of $A_j$ given its pair data. Then
+\begin{equation}\label{eq:slice}
+ \E\|f_j\|_2^2\le C\exp(\chi j).
+\end{equation}
+Indeed, for respective bins $D,E$ and product $t$, the unnormalized density in $s$ is
+\[
+ g_{D,E,t}(s)=\ind_D(s)\ind_E(t/s)\rho(s)\rho(t/s)/s .
+\]
+It is uniformly bounded, and $a_{D,E}(t)=\int g_{D,E,t}(s)\dd s$ is the joint density of the two bins and the product relative to counting measure and Lebesgue measure. In the expectation in \eqref{eq:slice}, the contribution per $D,E,t$ is $\int g_{D,E,t}^2/a_{D,E}(t)$, taken as zero when the denominator vanishes. This is bounded by a constant and vanishes off the product interval $DE$, whose length is at most $b(|D|+|E|)$. Summing these lengths gives \eqref{eq:slice}.
+
+For fixed pair data, integrate the variation between the conditional odd letter law given $U$ and $r$ over the uniform $U$. For each centered step function $W_{L(\cdot)}(a)-r_a$, the Fourier mode $\ell\ne0$ contributes at most
+$C|\ell|^{-1}(|\ell|R_{j-1})^{-1/2}\|f_j\|_2$
+by Cauchy--Schwarz and Plancherel in $U$, using Fejér means as in Lemma~\ref{lem:fixed}. Summing the modes and letters, then taking expectation on marked indices, gives an error bounded by
+\[
+ C\exp(-\chi(j-1)/2)(j+1)^{-5}\E\|f_j\|_2
+ \le C'(j+1)^{-5}.
+\]
+The odd-letter kernels here have already integrated over the hidden splits within the pairs. Given $\mathcal E,U$ the marked kernels can therefore be maximally coupled independently, while every unmarked letter can be shared. Integrating the mismatch probabilities gives a summable sequence, so the two records differ only finitely often almost surely. This uses the conditional independence of the intermediate phases and the fact that changing their unseen multipliers within a pair leaves all later pair products fixed.
+
+\emph{Step 2. Count the marks.}
+Let $H_t$ be the number of marked indices through $t$. Almost surely $H_t\ge c_0 t^{3/4}$ eventually for a constant $c_0>0$. To see this, for dyadic $n$ stop the centered walk $S_k-\chi k$ when it leaves $(-n^{0.47},n^{0.44})$. The expected exit time is $O(n^{0.94})$ by optional stopping for the square minus $k\tau^2$, first stopping also at a deterministic time and using bounded overshoot. Stopping the centered walk itself bounds the probability of exiting below by $O(n^{-0.03})$. The probability of no exit by $n/2$ is $O(n^{-0.06})$. After an upper exit the probability of falling below $n^{0.44}/2$ within the next $\lfloor n^{3/4}\rfloor$ steps is at most $C n^{3/4}\exp(-c_1 n^{0.13})$ by Hoeffding's inequality and independence of future increments. All three bounds are summable over dyadic $n$. Eventually the whole indicated run lies before $n$ and above $10\log(n+1)$. Counting the even walk times and interpolating by monotonicity proves the assertion.
+
+\emph{Step 3. Prove absolute continuity of the modified record.}
+We now analyze the modified marginal law separately, with the original iid scales and independent channel uniforms. In this experiment a marked letter has law $r$ given the point and all exact scales, so it contributes the factor one to the likelihood. The preceding coupling used the law given pair data. It need not preserve conditional independence given an additional revelation of the hidden splits. Let $F_t$ denote the log likelihood at the true uniform point for the modified record through $t$. Under the joint law,
+\[
+ F_t=\chi(t-H_t)+O(t^{0.6}),\qquad S_t=\chi t+O(t^{0.6})\quad\text{eventually a.s.}
+\]
+For the first estimate use the coupling of Lemma~\ref{lem:fixed} with independent channel randomness. Each copied information increment has conditional mean $I=\chi$ given the full coupled past. The unmarked indicator is predictable in this past. The centered retained increments are therefore bounded martingale differences. Azuma's inequality and Borel--Cantelli give the stated error, since only finitely many copied labels differ. The second estimate follows from Hoeffding's inequality.
+
+For $t\ge N$,
+\[
+ S_t-(F_t-F_N)=\chi(N-H_N+H_t)+O(t^{0.6})\ge\chi H_t-O(t^{0.6}).
+\]
+Thus at the sampled point the suffix likelihood after $N$ stays below $R_t\exp(-t^{0.65})$ simultaneously for $t\ge N$ once $N$ is large. For almost every exact environment the true conditional probability of ever violating this cap tends to zero by dominated convergence. Apply the discard argument of Section 7.2 with $M=1$, dimension one and this cap. At a marked step the increment is zero. At an unmarked step the fresh scale still has its original law given the past, since the decision precedes the step. The expected sum of absolute changes for this suffix is bounded by $C\sum_{t\ge N}\exp(-t^{0.65}/2)$. These bounds are summable in $N$, so the changes tend to zero in total almost surely. The modified tail distances tend to zero, proving absolute continuity of the modified record at almost every exact environment.
+
+Finally mix the modified laws over the exact scales conditional on $\mathcal E$. Absolute continuity persists, and the eventual agreement in Step 1 transfers it to the original law by finite-change saturation. Mix again to retain just the bins and restore the original input as at the start. For any record density with respect to $P$, its conditional expectations on the decreasing suffix fields tend in $L^1(P)$ to one by reverse martingale convergence and tail triviality. This gives the last assertion.
+\end{proof}
+
+For equal-width interval partitions with $\lceil\exp(\gamma j)\rceil$ cells, $\gamma>0$, the conclusions can be summarized as follows. In the table $0$ denotes a trivial tail and $Z$ denotes the sigma-field generated by the corrected point, modulo null sets and at fixed bins.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & $I<\chi$ & $I=\chi$ & $I>\chi$ \\ \hline
+$\gamma<\chi$ & $0$ & $0$ & $0$ \\
+$\gamma=\chi$ & $0$ & $0$ & $Z$ \\
+$\gamma>\chi$ & $0$ & $Z$ & $Z$ \\ \hline
+\end{tabular}
+\end{center}
+The two axes have different meanings. One describes the information delivered by the channel, the other the precision with which the individual scales are reported. At the point of simultaneous equality, the loss from the intermediate phases exceeds the fluctuations in accumulated information.
+
+\section{A sharp precision threshold at critical mutual information}\label{sec:ouprecision}
+
+Suppose $I=\chi$. Theorem~\ref{th:corner} gives a trivial tail for $\lceil\exp(\chi j)\rceil$ bins, whereas Theorem~\ref{th:round} gives recovery of $Z$ from equal bins at every larger exponential rate. We now determine the transition in a family of subexponential corrections. The relevant walk statistic is the length of the gaps between high excursions.
+
+Let $w$ be positive and continuously differentiable for all sufficiently large $L$, with
+\begin{equation}\label{eq:classw}
+ c_0\log L\le w(L)\le C_0\log L,\qquad |w'(L)|\le C_0 L^2
+\end{equation}
+for some positive constants. In particular $w$ can oscillate on intervals of fixed length. Write
+\[
+ \bar w(L)=\frac{1}{\log 2}\int_{L-\log 2}^{L}w(v)\dd v.
+\]
+The difference of the endpoint values gives $|\bar w'(L)|=O(\log L)$ even when $w'$ is much larger. Put
+\begin{equation}\label{eq:ouconstant}
+ C_* = 2\log\left(\frac{\log 2}{2\sqrt\pi}\right).
+\end{equation}
+For large real $j$ define
+\[
+ \ell_j=\log\log j,\quad
+ g_w(j)=\tau\sqrt{j\big(2\ell_j+\log\ell_j-2\log w(\ell_j)+C_*\big)},\quad
+ M_w(j)=\exp\big(\chi j+g_w(j)\big).
+\]
+For $B(L)=2L+\log L-2\log w(L)+C_*$ we have $B(L)\sim 2L$ and $B'(L)=O(L^2)$ by \eqref{eq:classw}. The derivative of $jB(\ell_j)$ is $B(\ell_j)+B'(\ell_j)/\log j\sim2\ell_j$. Hence $g_w$ is eventually increasing and $g_w'(j)=O(\sqrt{\ell_j/j})$. In particular $M_w(j+1)/M_w(j)\to\exp(\chi)$, as required when shifting the bin index.
+
+\newpage
+\begin{theorem}[Integral test for precision]\label{th:ouprecision}
+Let $I=\chi$ and let $w$ satisfy \eqref{eq:classw}. Use deterministic finite or countable interval partitions at each time and retain all bin labels as side information. Set
+\[
+ \mathcal J(w)=\int^{\infty} (\log L)\exp(-\bar w(L))\dd L
+\]
+with any sufficiently large lower limit. The following conclusions hold for almost every bin sequence.
+\begin{enumerate}
+\item If $\mathcal J(w)<\infty$ and the number of bins at time $j$ is $O(M_w(j))$, the record law is absolutely continuous relative to $P$. The tail is trivial and the infinite suffix laws tend to $P$ in total variation.
+\item If $\mathcal J(w)=\infty$ and the mesh at time $j$ is $O(1/M_w(j))$, the record law is singular to $P$. Its tail sigma-field is generated modulo null sets by the corrected point $Z$ of Theorem~\ref{th:round}.
+\end{enumerate}
+For $\lceil M_w(j)\rceil$ equal bins both size hypotheses hold. For these equal bins the corrected point is defined also on the convergence side, since $\sum_j1/M_w(j)<\infty$. Its conditional law has a density by the first multiplier, so a trivial tail cannot recover it. Thus the tail recovers $Z$ precisely when $\mathcal J(w)$ diverges. In both cases the original point has posterior dimension $d$ given the whole record.
+\end{theorem}
+
+The count condition in part 1 alone gives no convergence of the correction product. For example, take one bin $[a,b]$ at every step with representative $a$. The logarithm of the partial correction product through $j$, divided by $j$, then tends to $\chi-\log a>0$ almost surely.
+
+\begin{corollary}[Two boundary cases]\label{cor:ouconstant}
+Use equal bins as in the theorem.
+\begin{enumerate}
+\item Replacing $-2\log w(\ell_j)+C_*$ by $-2\log\log\ell_j+C$ gives recovery exactly for $C\ge C_*$.
+\item For $|\delta|<1$ and any $\beta\in\R$ put
+\[
+ w(L)=\big(1+\delta\sin(2\pi L/\log 2)\big)\log L+\beta\log\log L .
+\]
+There is recovery exactly for $\beta\le2$, independently of $\delta$. When $\delta=0$, the constant $C_*$ in the first part has changed by only $o(1)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first case $w(L)=a\log L$ with $a=\exp((C_*-C)/2)$, so $\bar w(L)=a\log L+O(1/L)$. In the second case the averaging interval covers one period of the sine. Replacing $\log v$ by $\log L$ throughout it costs $O(1/L)$, and
+\[
+ \bar w(L)=\log L+\beta\log\log L+O(1/L).
+\]
+The two integrands are thus asymptotic to $(\log L)L^{-a}$ and $1/(L(\log L)^{\beta-1})$, respectively. Integration gives the assertions including equality.
+\end{proof}
+
+The averaging in the theorem matters. For $\delta\ne0$ the pointwise substitute $(\log L)\exp(-w(L))$ has divergent integral for every $\beta$. Indeed on a fixed positive fraction of every period the multiplier of $\log L$ is at most $1-|\delta|/2$. When $\beta>2$ this substitution would give the wrong prediction for the tail.
+
+Information fluctuations on the scale $\sqrt N$ lead us to study windows from about $\sqrt N$ to $N$. The ratio of the endpoints on logarithmic time tends to two, accounting for the $\log 2$ in \eqref{eq:ouconstant}. The window $[\sqrt N,N]$ avoids large positive excursions with probability comparable to $\exp(-\bar w(L))$, where $L=\log\log N$. Moving the window through a bounded range of $L$ gives order $\log L$ opportunities. The proof below estimates their overlap. Testing only one window per unit range of $L$ would miss the second boundary case.
+
+There is a close precedent for the coefficient $2$ in this corollary. Khoshnevisan and Levin \cite[Remark 3.2, equation (3.6)]{kl} study lower envelopes of the running Ornstein--Uhlenbeck maximum and obtain the same numerical correction in their normalization. Here the left endpoint also moves, the barrier varies within the window, and a successful window must support identification through a noisy channel. We prove the window estimate and the coding implications separately.
+
+\subsection{The probability of avoiding a moving boundary}
+
+Write $V_j=S_j-\chi j$. For $N$ large set $T=\log N$ and $L=\log T$ in this section. We use $T_j$ as before for the running maximum of $S_j$.
+
+\begin{lemma}\label{lem:ougap}
+Let $0<r_1<r_2\le1$ with $r_1$ and $r_2-r_1$ bounded below by a fixed positive number. For fixed $w$ satisfying \eqref{eq:classw} and $K>0$, uniformly over these endpoints and deterministic $|\eps_j|\le K/L$,
+\begin{align}
+ &\Prob\left\{ V_j\le g_w(j)+\tau\sqrt j\,\eps_j
+       \text{ for every integer }N^{r_1}\le j\le N^{r_2}\right\}
+    =(1+o(1))\exp(-Q),\label{eq:ougap}\\
+ & Q=Q(r_1,r_2;L)=\frac{1}{\log 2}\int_{L+\log r_1}^{L+\log r_2} w(v)\dd v.\nonumber
+\end{align}
+\end{lemma}
+
+The use of independent excursion maxima for the Ornstein--Uhlenbeck process follows Khoshnevisan, Levin and Shi \cite{kls} and Khoshnevisan and Levin \cite{kl}. Their work uses inverse local time and a coupling of running maxima. We give the moving-boundary calculation with cycles between two fixed levels. We need relative accuracy for probabilities tending to zero, including when $r_1$ varies with $N$.
+
+\begin{proof}
+\emph{Embedding the walk.}
+We record the error bound needed to pass to Brownian motion. Let $\mu_-$ and $\mu_+$ be the subprobability laws of the negative magnitude and positive value of one standardized increment $(\log A-\chi)/\tau$, restricted respectively to negative and positive increments. There is no atom at zero. Put $m=\int l\dd\mu_-(l)=\int u\dd\mu_+(u)>0$. Draw a pair $(l,u)$ with law
+\[
+ \frac{l+u}{m}\dd\mu_-(l)\dd\mu_+(u)
+\]
+independently of a standard Brownian motion $B$, and stop $B$ on exit from $(-l,u)$. The exit point is $-l$ with probability $u/(l+u)$ and $u$ with probability $l/(l+u)$. Integrating gives the prescribed increment law. The duration has bounded second moment by domination by the exit time from a fixed bounded interval, whose tail on integer times is bounded by a geometric sequence by independent unit increments. Its mean is one by the stopped square martingale and the variance normalization.
+
+Iterate with fresh pairs and Brownian increments. This realizes $V_j/\tau=B_{\theta_j}$ with iid durations $\theta_j-\theta_{j-1}$ of mean one and finite second moment. For dyadic $n_0$, Kolmogorov's maximal inequality gives
+\[
+ \Prob\{\max_{j\le2n_0}|\theta_j-j|>n_0^{0.6}\}=O(n_0^{-0.2}).
+\]
+For integer $j\in[n_0,2n_0]$, the oscillations $|B_t-B_j|$ over $|t-j|\le n_0^{0.6}+1$ are at most $n_0^{0.36}$ simultaneously except with probability $O(n_0\exp(-c_1n_0^{0.12}))$, by reflection and a union bound in both time directions. Also $|B_j|\le n_0^{0.6}$ throughout the same range except with exponentially small probability in $n_0^{0.2}$. These bounds give
+\[
+ \left|\frac{V_j}{\tau\sqrt j}-\frac{B_t}{\sqrt t}\right|
+     =O(n_0^{-0.14})\qquad (|t-j|\le1)
+\]
+on the good event. Summing from the dyadic range containing the least sample gives failure probability $O(N^{-c_2})$ for some $c_2>0$ uniformly in the endpoints.
+
+Put
+\[
+ X_s=\exp(-s/2)B_{\exp s},\qquad
+ f(s)=\sqrt{2\log s+\log\log s-2\log w(\log s)+C_*}.
+\]
+Thus $f(\log j)=g_w(j)/(\tau\sqrt j)$. On $s\asymp T$ one has $|f'(s)|=O(L^{3/2}/T)$. Every real time in $[N^{r_1},N^{r_2}]$ is within one of an integer in that interval once $N$ is large. It suffices to bound the probabilities that $X_s$ stays below $f(s)\pm(K+1)/L$ throughout $[r_1T,r_2T]$. They bound the probability in \eqref{eq:ougap} from the two sides up to the stated coupling error.
+
+\emph{Cycles.}
+The process $X$ is stationary Gaussian with variance one and covariance $\exp(-|s-t|/2)$. It is the Ornstein--Uhlenbeck diffusion with generator $\mathcal L=(\partial_{xx}-x\partial_x)/2$. At time $r_1T$ wait for the first hit of zero, with delay $D_0$. Starting at zero, run a cycle to the first hit of one and then the next hit of zero. Repeat. The pairs of duration $U$ and maximum $M$ are iid across cycles by the strong Markov property. Write $H(y)=\int_0^y\exp(z^2/2)\dd z$. We have
+\begin{equation}\label{eq:oucycle}
+ \Prob(M\ge u)=\frac{H(1)}{H(u)}\quad (u>1),\qquad
+ \mu=\E U=2\sqrt{2\pi}\,H(1),\qquad \E U^2<\infty .
+\end{equation}
+The first identity follows by stopping $H(X)$ on exit from $(0,u)$ on the return leg, since $\mathcal LH=0$. The tail is continuous for $u>1$.
+
+For completeness the mean time from $x\le y$ to $y$ equals
+\[
+ m_y(x)=2\int_x^y \exp(v^2/2)\int_{-\infty}^v\exp(-w^2/2)\dd w\dd v .
+\]
+Indeed $m_y(y)=0$, $\mathcal Lm_y=-1$, and $m_y(x)=O_y(1+\log(2+|x|))$ for $x\le y$ by the Gaussian tail bound. Stop at exit from $(-R,y)$. This exit time has finite mean by a uniform positive probability of exit in a unit time for fixed $R,y$. The probability of exiting through $-R$ equals $(H(y)-H(x))/(H(y)-H(-R))$. Thus the boundary term at $-R$ tends to zero as $R\to\infty$. Dynkin's formula and monotone convergence give the mean time as stated. Reflection handles downward passages, and adding $m_1(0)$ and $m_0(-1)$ gives $\mu$ in \eqref{eq:oucycle}. Also $\E D_0<\infty$ by stationarity and the logarithmic growth of $m_0(x)$.
+
+If $\tau_y$ is the upward hitting time, Tonelli and the Markov property give
+$\E_x\tau_y^2=2\E_x\int_0^{\tau_y}m_y(X_s)\dd s$. The last expected integral is bounded by the same double integral defining $m_y(x)$ with the inner integrand multiplied by $m_y(w)$. Indeed the resulting nonnegative function has generator equal to $-m_y$. Stop again on $(-R,y)$ and drop the nonnegative exit term. The double integral is finite by logarithmic growth. Reflection and the square bound for a sum now give the finite second moment in \eqref{eq:oucycle}.
+
+\emph{Replacing cycle times by a deterministic grid.}
+For large $u$,
+\[
+ H(u)=\exp(u^2/2)u^{-1}\big(1+O(u^{-2})\big).
+\]
+This follows by integration by parts on $[1,u]$, splitting the remainder integral of $\exp(v^2/2)/v^2$ at $u/2$ and absorbing the bound $4H(u)/u^2$ for the upper piece. For $u=\min_{[r_1T,r_2T]}f-(K+2)/L$, the probability of reaching $u$ on the initial leg before hitting zero is at most
+\[
+ \Prob(X_{r_1T}\ge u/2)+H(u/2)/H(u)=O(T^{-c_3})
+\]
+for some $c_3>0$, by the same exit probability formula and the Gaussian tail bound.
+
+Index cycles by $i\ge0$ and let $s_i=r_1T+i\mu$. With probability at least $1-O(T^{-1/2})$, for every $i\le\lceil2T/\mu\rceil+2$ the starting time of cycle $i$ differs from $s_i$ by at most $2T^{3/4}$. Indeed $\Prob(D_0>T^{3/4})=O(T^{-3/4})$, and the maximal inequality for the centered durations bounds the probability of displacement more than $T^{3/4}$ by $O(T^{-1/2})$. Every time in a relevant cycle then lies within $3T^{3/4}$ of its grid point, changing the barrier by $O(T^{-1/4}L^{3/2})=o(1/L)$.
+
+For an upper bound on the probability of avoiding the boundary, require $M_i\le f(s_i)+(K+2)/L$ at all indices with $s_i\le r_2T-4T^{3/4}$. These cycles are wholly inside the interval on the good event. For a lower bound require $M_i\le f(s_i)-(K+2)/L$ for all indices with $s_i\le r_2T+4T^{3/4}$, and exclude the initial-leg exceedance. These cycles and the initial leg cover the interval on the good event. Add or subtract the probabilities of the exceptional events, respectively. Both sets of indices are deterministic. We take products of probabilities for independent cycle maxima without conditioning on the durations, since the duration and maximum of a given cycle can be dependent.
+
+\emph{Evaluating the products.}
+For $s\asymp T$ we have
+\[
+ \exp(-f(s)^2/2)=s^{-1}(\log s)^{-1/2}w(\log s)\exp(-C_*/2).
+\]
+Here $\log s=L+O(1)$ and $w(\log s)\asymp\log L$. Changing the level by $(K+2)/L$ perturbs its square by $O(L^{-1/2})$. Thus uniformly over the grid,
+\[
+ p_i^\pm=\Prob\{M_i>f(s_i)\pm(K+2)/L\}
+ =H(1)\sqrt2\,\exp(-C_*/2)\frac{w(\log s_i)}{s_i}\big(1+O(L^{-1/2})\big).
+\]
+The derivative of $w(\log s)/s$ is $O(L^2/T^2)$ here. Thus, for either cutoff,
+\[
+ \sum_i\frac{w(\log s_i)}{s_i}
+ =\frac{1}{\mu}\int_{r_1 T}^{r_2 T}w(\log s)\frac{\dd s}{s}
+   +O(L^2/T+T^{-1/4}\log L).
+\]
+The change of variable $v=\log s$ gives the moving average, with
+$H(1)\sqrt2\exp(-C_*/2)/\mu=1/\log 2$.
+It follows that
+\[
+ \sum_i p_i^\pm=Q+o(1),\qquad
+ \sum_i(p_i^\pm)^2=O((\log L)^2/T).
+\]
+To track relative error, let $E$ bound $|\sum_i p_i^\pm-Q|$ for both deterministic cutoffs. The estimates above allow
+\[
+ E=O\left(\frac{\log L}{\sqrt L}+\frac{L^2}T+T^{-1/4}\log L\right)=o(1).
+\]
+For $0\le p\le1/2$ we have $-p-2p^2\le\log(1-p)\le-p$ by integrating $-1/(1-p)$. Use $p_i^-$ for the lower survival bound and $p_i^+$ for the upper. If $P_N$ is the probability in \eqref{eq:ougap} and $\epsilon$ bounds the sum of the exceptional probabilities, then
+\[
+ \exp\big(-E-2\textstyle\sum_i(p_i^-)^2\big)-\epsilon e^Q
+ \ \le\ e^Q P_N\ \le\ \exp(E)+\epsilon e^Q .
+\]
+Here $\epsilon=O(T^{-\kappa})$ for some $\kappa>0$, whereas $e^Q=L^{O(1)}$. Both bounds tend to one uniformly, proving \eqref{eq:ougap}.
+\end{proof}
+
+\subsection{Absolute continuity when the integral converges}
+
+\begin{proof}[Proof of Theorem~\ref{th:ouprecision}, part 1]
+Use the uniform replacement and relabeling of Theorem~\ref{th:corner}. A bounded shift of index changes the bin count bound by only a constant factor since $g_w(j+1)-g_w(j)=o(1)$. Now use $V_j$ for the centered walk of the relabeled scales. Mark odd indices $j$ sufficiently large for which
+\begin{equation}\label{eq:oumark}
+ V_{j-1}>g_w(j)+10\log(j+1).
+\end{equation}
+We claim that their count $H_t$ through time $t$ satisfies
+\[
+ H_t\ge\sqrt t\,(\log t)^3\qquad\text{eventually almost surely}.
+\]
+For each large integer $i$ set $u=\log i$, and partition $[i,i+1]$ into $\lceil u\rceil$ equal pieces. For each left endpoint $L$ take $N=\exp(\exp L)$ and put
+\[
+ r_1=\tfrac12+3/u,\qquad r_2=1-1/u,\qquad h_0=\tfrac12+2/u .
+\]
+The integration endpoints for $Q$ differ from those for $\bar w(L)$ by $O(1/u)$. Since $w$ is of order $u$ on both intervals, we have $Q(r_1,r_2;L)=\bar w(L)+O(1)$. By \eqref{eq:ougap} the probability that there is no integer $j\in[N^{r_1},N^{r_2}]$ with
+\[
+ V_j>g_w(j)+3\tau\sqrt j/L
+\]
+is $O(\exp(-\bar w(L)))$. This is summable over the entire grid. Indeed $\bar w$ varies by $O(1)$ within the piece by its derivative bound, so the integral of $(\log v)\exp(-\bar w(v))$ over the piece is comparable to $\exp(-\bar w(L))$. Now use convergence of $\mathcal J(w)$.
+
+By Hoeffding's inequality and a union bound, the probability of any $|V_{j+l}-V_j|>\tau\sqrt j/L$ over all $j$ in this window and integers $0\le l\le N^{h_0}$ is at most
+$C_1N^2\exp(-c_4N^{1/u}/L^2)$, summable over the grid since $\log N\ge\exp i$ and $u=\log i$. On this range $g_w'(y)=O(\sqrt{L/j})$ for $j\le y\le j+N^{h_0}+1$. Its change plus the logarithmic margin is $o(\sqrt j/L)$ since $N^{h_0}/j\le N^{-1/u}$. Thus eventually in every window all odd indices from $j+1$ to $j+1+\lfloor N^{h_0}\rfloor$ satisfy \eqref{eq:oumark}. The run ends before $N$.
+
+For $t$ with $\log\log t$ in the piece starting at $L$ we have $N\le t\le N^{\exp(1/u)}$. For large $u$,
+$h_0-\frac12\exp(1/u)\ge 1/u$.
+Consequently $H_t\ge c_5 N^{h_0}\ge\sqrt t\,(\log t)^3$ for all sufficiently large $t$, as claimed.
+
+Reveal the same pair products as in Theorem~\ref{th:corner}. Ignore finitely many initial pairs in the marking rule. For all later pairs the proof of \eqref{eq:slice} gives $\E\|f_j\|_2^2\le C_2 M_w(j)$ since the total product-interval length costs at most a constant times the sum of the two bin counts. At a marked step the Plancherel factor $R_{j-1}^{-1/2}$ is at most
+\[
+ \exp\big(-(\chi(j-1)+g_w(j))/2\big)(j+1)^{-5}.
+\]
+Cauchy--Schwarz again makes the expected variation cost of replacing this letter by an independent draw from $(r_a)_{a\in\mathcal B}$ at most a constant times $(j+1)^{-5}$. Couple after averaging over the within-pair splits given the products, bins and the uniform point. This gives eventual agreement.
+
+For the modified experiment considered separately, the decision to mark precedes the fresh multiplier. The argument in Step 3 of Theorem~\ref{th:corner} with Azuma's and Hoeffding's inequalities gives, for the log likelihood $F_t$ at the sampled point,
+\[
+ S_t-(F_t-F_n)=\chi(n-H_n+H_t)+O(\sqrt t\log t)
+       \ge\chi H_t-O(\sqrt t\log t)
+       \qquad(t\ge n,\ n\text{ sufficiently large})
+\]
+almost surely. Indeed the centered copied information increments retained by the predictable mask are bounded martingale differences, and the copy differs at only finitely many indices. The deviation probabilities at scale $\sqrt t\log t$ are summable. With the cap $R_t\exp(-\sqrt t\,(\log t)^2)$ the sampled point therefore survives every test once $n$ is large. The conditional probability of ever failing tends to zero for almost every exact environment. As in that step, the absolute changes before discards have expected sum at most $C_3\sum_{t\ge n}\exp(-\sqrt t\,(\log t)^2/2)$, summable in $n$. Thus the modified record is absolutely continuous relative to $P$ at almost every exact environment. Mix over the hidden splits, use eventual agreement and finite-change saturation, then integrate over the pair products. This gives the claimed absolute continuity at fixed bins. Tail triviality and convergence in total variation follow as in Theorem~\ref{th:corner}.
+\end{proof}
+
+\subsection{Overlapping windows when the integral diverges}
+
+Assume throughout this subsection that $\mathcal J(w)=\infty$ and $I=\chi$. First use the exact iid scales and a uniform input on a nondegenerate compact subinterval of $(0,\infty)$ with rational endpoints. For each large integer $i$ define an epoch by
+\[
+ L_i=i/5,\quad u=\log L_i,\quad k=\lfloor\exp(\exp(L_i)/16)\rfloor .
+\]
+Use the deterministic grid
+\[
+ N_l=\left\lfloor\exp\big(\exp(L_i+l/u)\big)\right\rfloor,\quad
+ 0\le l<\lfloor u/5\rfloor,\qquad
+ b_l^*=\exp\big(-\bar w(\log\log N_l)\big).
+\]
+For each horizon $N=N_l$ put
+\[
+ L=\log\log N,\quad a_i=\tfrac12-1/u,\quad
+ D=\lceil N^{a_i}\rceil,\qquad J=\left\lceil\frac{\sqrt N}{\log N}\right\rceil .
+\]
+We have $a_i\in[1/4,1/2)$ eventually, $k=O(N^{1/16})=o(\sqrt D/L)$, $D=o(J)$ and $J=o(\sqrt N)$. Call $N$ good for the scales if
+\begin{equation}\label{eq:ougood}
+ V_j\le g_w(j)-\tau\sqrt j/L\qquad (D\le j\le N).
+\end{equation}
+
+Consider the event $B_l$ on increments in $(k,N]$ given by
+\begin{equation}\label{eq:oublock}
+ V_j-V_k\le g_w(j)-2\tau\sqrt j/L\qquad (D\le j\le N).
+\end{equation}
+Its probability is at least $c_6 b_l^*$. Indeed the corresponding full-walk event with $3\tau\sqrt j/L$ subtracted implies \eqref{eq:oublock} since $|V_k|=O(k)$ deterministically. Lemma~\ref{lem:ougap} applies with $Q(a_i,1;L)=\bar w(L)+O(1)$ uniformly, since the extra interval of integration has length $O(1/u)$ and $w$ is $O(u)$ there.
+Both $B_l$ and the event $V_N-V_k\le-4\sqrt N$ are decreasing in the independent increments of this epoch. The second event has probability bounded away from zero by the central limit theorem. Harris's inequality for product measures bounds their intersection probability below by the product of their probabilities, hence by a positive constant times $b_l^*$.
+
+We also need the upper bound
+\begin{equation}\label{eq:ouoverlap}
+ \Prob(B_l\cap B_{l'})\le C_7 b_l^*\exp\big(-c_9(l'-l)\big)
+ \qquad(l\le l').
+\end{equation}
+On both events, restoring $V_k$ gives $V_j\le g_w(j)$ throughout the union of the two windows. They overlap since $a_i\exp(1/5)<1$. Write $N'=N_{l'}$ and
+$r=a_i\log N_l/\log N'$. Their union is exactly the integer range from $(N')^r$ to $N'$. Both $r$ and $1-r$ are bounded away from zero. Writing $L'=\log\log N'$, the lower endpoint in $Q(r,1;L')$ is exactly $L+\log a_i$. Thus
+\[
+ Q(r,1;L')=Q(a_i,1;L)+\frac{1}{\log 2}\int_L^{L'} w(v)\dd v
+ \ge \bar w(L)+c_9(l'-l)-O(1)
+\]
+for a constant $c_9>0$, since $w(v)\ge c_0 u/2$ on the range and $L'-L=(l'-l)/u+o(1/u)$ uniformly after rounding.
+Lemma~\ref{lem:ougap} gives \eqref{eq:ouoverlap}, including for $l=l'$. The spacing $1/u$ gives order $u$ windows with overlap bounded by a summable function of the index difference times the single-window bound.
+
+For observations on an integer interval $[s,t]$ abbreviate
+\[
+ \Lambda_{s,t}(z)=\log L_{s-1,t-s+1}(z),\qquad
+ m_N=\left\lfloor\frac{\chi J}{8\log b}\right\rfloor ,
+\]
+where $b$ is the upper multiplier endpoint. Test candidates $z$ in the input interval by both conditions
+\begin{align}
+ \frac{\Lambda_{D,m_N}(z)}{m_N-D+1}&\longrightarrow\chi
+       \quad\text{along good }N,\label{eq:outest1}\\
+ \Lambda_{J,N}(z)&>S_N+\sqrt N
+       \quad\text{for infinitely many good }N.\label{eq:outest2}
+\end{align}
+
+\begin{lemma}\label{lem:ouidentify}
+If $I=\chi$ and $\mathcal J(w)=\infty$, then almost surely in the exact-scale experiment the true point alone passes both tests \eqref{eq:outest1}--\eqref{eq:outest2} among all points of the input interval.
+\end{lemma}
+\begin{proof}
+The true point satisfies \eqref{eq:outest1} by the strong law for the information sum, since $D=o(m_N)$. For \eqref{eq:outest2} the good scales must occur together with favorable information fluctuations. Fix $x$ and use the coupling of Lemma~\ref{lem:fixed} and Section 7.1. The copied centered walk $V'_j$ is independent of the copied iid information increments $\xi'_j$ with mean $\chi$. Almost surely $\sup_j|V_j-V'_j|<\infty$ and all but finitely many of the true and copied information increments agree. Apply \eqref{eq:oublock} and the low endpoint condition to the copied walk, and on the same block require
+\[
+ \sum_{j=J}^N \xi'_j\ge \chi(N-J+1)-\sqrt N.
+\]
+The extra event has probability bounded away from zero by the central limit theorem, or probability one for zero information variance. For each $l$ let $E_l$ be the intersection of this event with $B_l$ and the low endpoint event for the copied walk. In epoch $i$ put $\mathcal N_i=\sum_l\mathbf{1}_{E_l}$. By independence of the copied walks, the single-window lower bound and \eqref{eq:ouoverlap},
+\[
+ \E \mathcal N_i\ge c_7\sum_l b_l^*,\qquad
+ \E \mathcal N_i^2\le C_8 \Big(\sum_l b_l^*\Big)\sum_{h\ge0}\exp(-c_9h).
+\]
+Here the information tests may overlap arbitrarily, since we dropped them in the upper bound. Cauchy--Schwarz gives $\Prob(\mathcal N_i>0)\ge c_8\sum_l b_l^*$. Every point of $[L_i,L_{i+1}]$ is within $3/u$ of some $\log\log N_l$. As $|\bar w'|=O(u)$ there, integration over the cells of the grid gives
+\[
+ \int_{L_i}^{L_{i+1}}(\log v)\exp(-\bar w(v))\dd v\le C_9\sum_l b_l^* .
+\]
+Thus $\sum_i\Prob(\mathcal N_i>0)=\infty$.
+
+The epochs can overlap. At least one of the sixteen residue classes of $i$ has a divergent subseries. Within that class the latest horizon of epoch $i-16$ is at most $\lfloor\exp(\exp(L_i-3))\rfloor\le k$ since $\exp(-3)<1/16$. Because $k<D<J$, the events in this class use disjoint increments of the copied pairs. Infinitely many epochs therefore succeed almost surely.
+
+The omitted initial sum $|V'_k|=O(k)$ and the bounded coupling error are $o(\sqrt D/L)$. Thus \eqref{eq:ougood} and $V_N\le-3\sqrt N$ hold on all sufficiently late successes. Since $J=o(\sqrt N)$, the information bound then implies \eqref{eq:outest2} for the actual observations. This conclusion about the original process follows by taking the marginal of the coupling.
+
+To exclude competitors, apply the estimates of Section 7.4 and Proposition~\ref{prop:edge} first at the deterministic horizons, before restricting to good ones. In $K_{N,J}(x)$ the product argument on $[J,N]$ uses no initial factors. For each deterministic integer $0\le l\le\lceil N\log b\rceil$ use the event $\lceil T_N\rceil=l$. The corresponding net has $O(N^2\exp l)$ points. The uniform expectation bound and Markov's inequality at level $\exp(l)N^6$ cost $O(N^{-4})$ for each $l$, hence $O(N^{-3})$ in total, on the growth events which hold eventually. Thus almost surely
+\[
+ \Lambda_{J,N}(z)\le\lceil T_N\rceil+6\log N
+ \quad\text{for every }z\in K_{N,J}(x)\text{ eventually}.
+\]
+By \eqref{eq:draw} this rules out a success in \eqref{eq:outest2} in this class. For the other class at fixed positive separation, the same $O(N^{12})$ representatives as in Section~\ref{sec:recovery} shadow all phases through $m_N$. On $[D,m_N]$ the affinity argument gives, eventually and uniformly in this class,
+\[
+ \Lambda_{D,m_N}(z)\le\Lambda_{D,m_N}(x)-\eta(m_N-D+1)
+\]
+for some $\eta>0$. Indeed the exceptional probability with the growth indicators retained is at most $C_4 N^{12}\exp(-\eta'(m_N-D+1))$, summable since $m_N-D+1$ has order $\sqrt N/\log N$. A separated candidate passing \eqref{eq:outest2} must therefore fail \eqref{eq:outest1}. Take countably many separations. The same measurability and Fubini argument as in Section~\ref{sec:recovery} gives these properties for almost every scale sequence and almost every uniform input and channel record.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ouprecision}, part 2]
+Fix a typical bin sequence. As in Proposition~\ref{prop:edge}, choose one compatible comparison sequence $A'_j$ for which Lemma~\ref{lem:ouidentify} holds on all positive compact intervals with rational endpoints, as well as the strong law and \eqref{eq:draw}. Here the prime denotes a fixed comparison sequence, distinct from the earlier use of a coupling. Write $R'_j,S'_j,T'_j$ for the associated products, log products and running maxima. Use $Z'=Z\prod_{i\ge1} b_i/A'_i$ as in Theorem~\ref{th:round}, where $b_i$ are the bin representatives there. Since $g_w$ is eventually increasing, the sum of the log corrections after $j$ is $O(1/M_w(j))$. In particular
+\[
+ |R_jx-R'_jZ'|\le C_5 R'_j/M_w(j).
+\]
+Use good horizons for the comparison scales. For every $j$ in their blocks $[D,N]$ the right side is at most $C_5\exp(-\tau\sqrt j/L)$, eventually smaller than $j^{-2}$ since $\ell_j=L+O(1)$ there. The comparison point has a density on a bounded positive interval. As in Proposition~\ref{prop:edge}, summability of the Lebesgue measures of the $j^{-2}$ boundary events implies that actual and comparison records driven by the same channel uniforms agree throughout all sufficiently late good blocks.
+
+Apply the tests using the fixed comparison scales on a compact positive interval with rational endpoints containing the range of $Z'$. The comparison law inherits unique identification from the uniform source by absolute continuity. Only finitely many good blocks can have different test data in the two records. Changing those blocks preserves both the limit in \eqref{eq:outest1} and the infinitely-often condition in \eqref{eq:outest2}. This holds simultaneously for every candidate, and both tests ignore every fixed finite prefix. Posterior concentration on the unique passing candidate and reverse martingale convergence therefore give tail recovery of $Z'$, hence of $Z$. The reverse inclusion follows from the conditional zero-one argument of Proposition~\ref{prop:edge}. Under $P$ the chance that any candidate passes the inequality in \eqref{eq:outest2} at $N$ is at most
+$C_6(N+1)\exp(T'_N-S'_N-\sqrt N)$
+by \eqref{eq:count} and unit reference expectation for a fixed input word. These bounds are summable by \eqref{eq:draw}, proving singularity. The posterior assertion for the original point follows from Theorem~\ref{th:round}.
+\end{proof}
+
+\begin{corollary}\label{cor:oualpha}
+At $I=\chi$, use equal-width interval partitions with
+\[
+ \left\lceil\exp\left(\chi j+\tau\sqrt{j(2\ell_j+\alpha\log\ell_j)}\right)\right\rceil
+\]
+cells for all sufficiently large $j$. For each fixed $\alpha<1$ the record law is almost surely absolutely continuous relative to $P$ at fixed bins. For each fixed $\alpha\ge1$ it is singular and the tail recovers $Z$.
+\end{corollary}
+\begin{proof}
+Subtracting $2\ell_j+\log\ell_j-2\log\log\ell_j+C$ from $2\ell_j+\alpha\log\ell_j$ gives
+$(\alpha-1)\log\ell_j+2\log\log\ell_j-C$. For $\alpha<1$ this tends to $-\infty$, so the count bound applies with any fixed $C<C_*$ by Corollary~\ref{cor:ouconstant} and its proof. For $\alpha\ge1$ it tends to $+\infty$, so the mesh bound applies with $C=C_*$ by the same comparison.
+\end{proof}
+
+\subsection{Allowing discontinuities in the precision schedule}
+
+\begin{corollary}\label{cor:bv}
+Theorem~\ref{th:ouprecision} also holds if the differentiability and derivative assumptions are replaced by the pointwise total variation bound
+\[
+ \operatorname{Var}_{[n,n+1]}(w)=O(n^2/\log n)
+\]
+for all sufficiently large integers $n$, keeping $c_0\log L\le w(L)\le C_0\log L$. Here total variation includes the values assigned at individual points.
+\end{corollary}
+\begin{proof}
+Divide each $[n,n+1]$ into $\lceil n^2/\log n\rceil$ equal cells. At each grid vertex take the infimum and the supremum of $w$ over both adjacent closed cells. Interpolate each set of vertex values across the cells using the increasing weight $3u^2-2u^3$ in the relative position $0\le u\le1$. This gives $C^1$ functions $w_-\le w\le w_+$, since both endpoint values of each lower interpolant are lower bounds on the whole cell, and similarly for the upper ones. Their derivatives vanish at vertices and are $O(n^2)$ inside cells. Both have order $\log L$.
+
+On each cell $w_+-w_-$ is bounded by the variation over that cell and its two neighbors. Summing with the cell lengths, the bounded overlap and variation hypothesis give
+$\int_n^{n+1}(w_+-w_-)\dd v=O(1)$.
+Therefore $\bar w_\pm(L)=\bar w(L)+O(1)$ and the three tests converge or diverge together. Since $M_{w_+}\le M_w\le M_{w_-}$, the count bound transfers to $w_-$ and the mesh bound to $w_+$. Applying the corresponding assertion of Theorem~\ref{th:ouprecision} proves the result.
+\end{proof}
+
+For example, the sine in Corollary~\ref{cor:ouconstant} may be replaced by a bounded periodic function of period $\log 2$, mean zero and finite variation over a period, provided the coefficient of $\log L$ stays bounded away from zero. The same averaging gives the cutoff $\beta=2$. This includes procedures alternating abruptly between two precision levels.
+
+\section{Phase dependence and an exceptional set of prescribed dimension}\label{sec:phase}
+
+We now keep both frequencies, both amplitudes and the logarithmic correction fixed. Can a change of phase alone decide whether the tail contains information? The answer depends on the rational approximations to the frequency ratio. We give an exact series test, including cases where every summand tends to zero.
+
+Write $h_0=\log 2$ in this section and put
+\[
+ b(\nu)=\frac{\sin(\pi\nu h_0)}{\pi\nu h_0},\qquad
+ H_\nu(v,\phi)=\frac{\cos(2\pi(\nu(v+h_0/2)+\phi))}{b(\nu)} .
+\]
+For $0<\nu\le1$ the factor $b(\nu)$ is bounded away from zero. Fix $0<\alpha<1$, $\theta\in\T$ and $\beta\in\R$. Use
+\begin{equation}\label{eq:phasew}
+ w(v)=\{1+\eta[2-H_1(v,0)-H_\alpha(v,\theta)]\}\log v
+       +\beta\log\log v ,
+\end{equation}
+where $\eta>0$ is small enough that the expression in braces stays above $1/2$ for all phases. This satisfies \eqref{eq:classw}. Use $\lceil M_w(j)\rceil$ equal bins as in Theorem~\ref{th:ouprecision} and assume $I=\chi$. All statements about recovery refer to the corrected point $Z$, with the bin labels known. For each fixed phase the assertions hold for almost every bin sequence. No common null set over an uncountable family of experiments is needed.
+
+Let $E_\beta(\alpha)\subset\T$ be the set of phases giving recovery. At all other phases the tail is trivial. For irrational $\alpha$ write $p_i/q_i$ for its regular continued fraction convergents. Omit finitely many initial indices throughout so that the denominators are strictly increasing and $\log q_{i+1}>4$. Write $\|x\|_{\T}=\dist(x,\Z)$ and set
+\begin{equation}\label{eq:phaseD}
+ U_i=\log q_{i+1},\qquad d_i(\theta)=\frac{\|q_i\theta\|_{\T}}{q_i},\qquad
+ D_i(\theta)=\min\{\sqrt{U_i},1/d_i(\theta)\},
+\end{equation}
+with $1/0=\infty$. For $s\ge0$ and $y\ge2$ write $F_s(y)=y^s$ if $s>0$ and $F_0(y)=\log y$.
+
+\begin{theorem}[Phase classification]\label{th:phase}
+Let $\alpha$ be irrational.
+\begin{enumerate}
+\item If $\beta\le1$, then $E_\beta(\alpha)=\T$. If $\beta>3/2$, then $E_\beta(\alpha)=\varnothing$.
+\item If $1<\beta\le3/2$, put $s=3-2\beta$. Then
+\begin{equation}\label{eq:phaseseries}
+ \theta\in E_\beta(\alpha)
+ \quad\Longleftrightarrow\quad
+ \sum_i\frac{F_s(D_i(\theta))}{q_i}=\infty .
+\end{equation}
+\item In this intermediate range $E_\beta(\alpha)$ is empty if the series at $\theta=0$ converges. Otherwise it is a dense $G_\delta$ set of Lebesgue measure zero and Hausdorff dimension $s$ in every open arc.
+\end{enumerate}
+\end{theorem}
+
+For example, bounded partial quotients give $U_i=O(\log q_i)$ and the exceptional set is empty throughout the intermediate range. At the other extreme one can choose successive partial quotients so large that $\log\log q_{i+1}\ge q_i$ for all large $i$. The same irrational $\alpha$ then realizes every dimension in $[0,1)$ as $\beta$ varies. In particular at $\beta=5/4$ phase zero permits recovery, almost every phase gives a trivial tail, and the recovery phases have dimension $1/2$. For comparison, when $\alpha=p/q$ is rational in lowest terms, the recovery phases are exactly $q^{-1}\Z/\Z$ when $\beta\le3/2$, and there are none when $\beta>3/2$.
+
+Shrinking targets for rotations provide useful comparisons. Kim \cite{kim} studies a refined almost-everywhere approximation property. Kim, Rams and Wang \cite{krw} determine the dimension of sets defined by infinitely many visits to shrinking intervals for general decreasing radii. Here each visit has a weight. The test depends on accumulated mass, and the grids in \eqref{eq:phaseD} arise by summing contributions over whole ranges of observation times.
+
+\subsection{From the moving average to a weighted rotation sum}
+
+Integration of a single cosine over $[L-h_0,L]$ cancels its gain and phase shift, giving
+\[
+ \bar w(L)=\big(1+\eta\Phi_\theta(L)\big)\log L+\beta\log\log L+O(1/L),
+ \qquad
+ \Phi_\theta(L)=2-\cos(2\pi L)-\cos(2\pi(\alpha L+\theta)).
+\]
+Indeed $\log v=\log L+O(1/L)$ uniformly on this interval, and the same bound holds for the change in $\log\log v$. Thus $\mathcal J(w)$ has the same convergence behavior as
+\begin{equation}\label{eq:rotint}
+ \int^\infty \frac{(\log L)^{1-\beta}}{L}
+      \exp\big(-\eta(\log L)\Phi_\theta(L)\big)\dd L .
+\end{equation}
+For $L=n+x$, $n\in\N$, $|x|\le1/2$, we have uniformly
+\[
+ \Phi_\theta(n+x)\asymp x^2+\|\alpha n+\theta\|_{\T}^2 .
+\]
+This follows from $1-\cos(2\pi y)\asymp\|y\|_{\T}^2$ and the triangle inequality in both directions. Group the cells by $e^k\le n<e^{k+1}$ for integral $k$. On these cells $\log L=k+O(1)$ and the integral of $\exp(-a k x^2)$ over $|x|\le1/2$ is comparable to $k^{-1/2}$ for each fixed $a>0$. Consequently \eqref{eq:rotint} is bounded above and below by constant multiples of the series below, with possibly different positive values of $a$.
+\begin{equation}\label{eq:rotseries}
+ \sum_{k\ge k_0} k^{\delta-1} B_k(a,\theta),\qquad
+ B_k(a,\theta)=e^{-k}\!\!\sum_{e^k\le n<e^{k+1}}
+    \exp(-ak\|\alpha n+\theta\|_{\T}^2),\qquad
+ \delta=\tfrac32-\beta .
+\end{equation}
+The comparisons are for tails starting at matching cell boundaries. Changing the finite initial range does not affect convergence. The tests below are independent of $a$. If $\alpha=p/q$, each residue has limiting frequency $1/q$. An aligned phase gives a positive lower bound for $B_k$, and any other fixed phase gives exponential decay. This proves the rational assertion.
+
+\begin{lemma}[Gaussian grid bound]\label{lem:gridgauss}
+Fix $a,k>0$, $q\ge1$ integral and $\theta\in\T$. For the translated grid $\theta+q^{-1}\Z/\Z$ let $d=\|q\theta\|_{\T}/q$ be its distance from zero. Then
+\[
+ e^{-akd^2}\le\sum_{j=0}^{q-1}\exp(-ak\|\theta+j/q\|_{\T}^2)
+ \le C_a(1+q/\sqrt k)e^{-akd^2}.
+\]
+If each distance changes by at most $H$, the lower bound becomes $e^{-2ak(d^2+H^2)}$, and the upper bound holds with $a$ replaced by $a/2$ and an extra factor $e^{akH^2}$.
+\end{lemma}
+\begin{proof}
+Choose the signed residue $x$ of $q\theta$ in $[-1/2,1/2]$. Reindexing the sites by the integer $q\theta-x$ permutes them, so in mesh units the distances are $\min(|x+j|,|x+j-q|)$ for $0\le j<q$. The nearest point supplies the lower bound. On either side of zero the distances are spaced by $1/q$ on the half-circle and start no closer than $d$. Hence the sum is at most
+$2e^{-akd^2}\sum_{j\ge0}\exp(-akj^2/q^2)$.
+Integral comparison gives the bound. If $|z-y|\le H$, then $y^2/2-H^2\le z^2\le2y^2+2H^2$, which proves the perturbation assertion.
+\end{proof}
+
+\subsection{Which denominators contribute?}
+
+\begin{proof}[Proof of Theorem~\ref{th:phase}, parts 1 and 2]
+Fix $a>0$. Assign $k$ to the unique $i$ with $q=q_i\le e^k<q_{i+1}=Q$. Write $U=\log Q$. Recall
+$|\alpha-p_i/q|<1/(qQ)$ and $q_{i+2}\ge2q_i$. These follow from the continued fraction recursion and the determinant identity for consecutive convergents.
+
+In each string of $q$ successive integers, start at its actual phase and replace the step by $p_i/q$. The resulting points form a translated grid and the perturbation is at most $1/Q$. Each block contains order $e^k/q$ full strings and at most one incomplete string, which can be extended for an upper bound. The grid estimate with perturbation at most $1/Q$ costs a bounded exponential factor since $k/Q^2\le k e^{-2k}$. Summing the strings yields
+\begin{equation}\label{eq:string}
+ B_k(a,\theta)\ll_a k^{-1/2}+1/q .
+\end{equation}
+Alternatively, in the unperturbed grid the number of distances in any interval of length $1/\sqrt k$ is $O(1+q/\sqrt k)$, and the same holds after perturbation. If $q\ge\sqrt k$, the first few such intervals contain at least a constant times $q/\sqrt k$ points per full string. Indeed all grid points at distance at most $2/\sqrt k$ remain within $3/\sqrt k$. Hence $B_k\asymp_a k^{-1/2}$ in this case.
+
+If $\delta<0$, boundedness of $B_k$ suffices for convergence. If $\delta\ge1/2$, for every large denominator $q_i$ all $k\in[\log q_i,2\log q_i]$ have assigned denominator at least $q_i\ge\sqrt k$. The contribution on each such interval is bounded below by a positive constant. Choose infinitely many disjoint intervals. This proves part 1.
+
+Suppose $0\le\delta<1/2$. Terms with $k\le q^2$ contribute a finite sum by \eqref{eq:string}, since $\sum k^{\delta-3/2}<\infty$. Of the remaining terms, omit at most $2\log U+O(1)$ indices at each denominator, namely those with $k>U-2\log U$. Their total cost per denominator is
+\[
+ O_a\big((1+\log U)U^{\delta-1}/q\big)=O_a(1/q),
+\]
+which is summable. Only the range $q^2<k\le U-2\log U$ remains. It may be empty.
+
+On this range the entire block may be compared with the grid starting at the \emph{original} phase $\theta$. For $n<e^{k+1}$,
+\[
+ |n(\alpha-p_i/q)|\le e/(qU^2).
+\]
+Each residue occurs order $e^k/q$ times. Applying Lemma~\ref{lem:gridgauss} and using $\sqrt k>q$, we get
+\begin{equation}\label{eq:qdominance}
+ \frac{c_a}{q}\exp(-2akd_i^2)\le B_k(a,\theta)
+ \le\frac{C_a}{q}\exp(-akd_i^2/2).
+\end{equation}
+Indeed with $H=e/(qU^2)$ we have $kH^2\le e^2/(q^2U^3)$, so the perturbation costs a bounded exponential factor. The choice of starting phase is essential for the appearance of $d_i$.
+
+For either constant $a'>0$ in \eqref{eq:qdominance} we may now extend the model sum
+\[
+ \frac1q\sum_{q^2<k\le U-2\log U} k^{\delta-1}\exp(-a'k d_i^2)
+\]
+to all $1\le k\le U$ at finite total cost. The upper end costs $O_{a'}(1/q)$ as above. The lower end costs $O_\delta(q^{2\delta-1})$ when $\delta>0$ and $O((1+\log q)/q)$ when $\delta=0$. Both are summable by geometric growth, even counting indices with an empty middle range.
+
+Put $M=\min(U,d_i^{-2})=D_i^2$, $n=\lfloor U\rfloor$, $m=\lfloor M\rfloor$ and $t=a'd_i^2$. For $d_i=0$ take $M=U$. Write $A_m=\sum_{k=1}^m k^{\delta-1}$ and $S_n=\sum_{k=1}^n k^{\delta-1}e^{-tk}$. Then
+\[
+ e^{-a'}A_m\le S_n\le \frac{A_m}{1-e^{-a'/2}} .
+\]
+Indeed $tm\le a'$ gives the lower bound. If $m=n$ the upper bound follows from $S_n\le A_m$. Otherwise $M=d_i^{-2}\ge4$ and $tm\ge a'/2$. The weights are decreasing, so shifting the terms with $k>m$ back by $m$ bounds their sum by $e^{-a'/2}S_n$. This proves the upper bound.
+
+For $\delta>0$ integral comparison gives $A_m\asymp_\delta M^\delta$. At $\delta=0$ it gives $A_m\asymp\log M=2\log D_i$. The extended sum $S_n/q$ is therefore comparable to $F_{2\delta}(D_i)/q$ in either case. This gives the same test for every $a$ in \eqref{eq:rotseries}, proving part 2.
+\end{proof}
+
+\subsection{The geometry of exceptional phases}
+
+We give details because divergence need not be witnessed by terms bounded away from zero. The following elementary construction will also be used for a spectrum of exponents.
+
+\begin{lemma}\label{lem:rapidgrid}
+Let $Q_j$ be integers increasing to infinity with $\log Q_{j+1}/\log Q_j\to\infty$. Fix $t>1$. In every open arc there is a compact set of phases satisfying
+$\dist(\theta,Q_j^{-1}\Z)\le Q_j^{-t}$ for all sufficiently large $j$. It carries a probability $\nu$ such that, for every $0<b<1/t$,
+$\nu(B(x,r))\le C_b r^b$ for $0<r<1$.
+\end{lemma}
+\begin{proof}
+Begin with a closed subinterval of the arc of positive radius. Discard finitely many levels. In each parent interval of radius $r_{j-1}$ retain every interval of radius $r_j=Q_j^{-t}$ centered on the new grid and lying inside the parent. There are at least $r_{j-1}Q_j$ children. This follows by counting grid points after removing a margin $r_j$ at each end, since $r_{j-1}Q_j\to\infty$. Split the parent mass equally. The resulting consistent cylinder probabilities give a probability on the nested intersection. The maximum level mass $m_j$ satisfies
+\[
+ m_j\le m_{j-1}/(r_{j-1}Q_j),\qquad m_j\le Q_j^{-1+o(1)}
+\]
+because $\sum_{l<j}\log Q_l=o(\log Q_j)$. Thus $m_j\le C_b r_j^b$ for each $b<1/t$, with the same probability for all $b$. For $r_j\le r<r_{j-1}$ a ball meets $O(1+rQ_j)$ children. If $r\le Q_j^{-1}$ use $O(m_j)$. Otherwise the mass is $O(rm_{j-1}/r_{j-1})=O_b(r^b)$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:phase}, part 3]
+The series is termwise maximal at zero. Its divergence set is $G_\delta$ by continuity of the capped terms. If the series diverges at zero, it also diverges at every $\theta=m\alpha\bmod 1$, $m\in\Z$. Indeed $d_i(\theta)\le |m|/(q_iq_{i+1})$, so eventually $D_i(\theta)=\sqrt{U_i}$. Irrationality gives density.
+
+For $0<s<1$ fix $0<\eps<1-s$. Divergence forces
+$d_i(\theta)\le q_i^{-(1-\eps)/s}$ infinitely often, since otherwise the terms are eventually at most $q_i^{-\eps}$. The $q_i$ intervals of this radius per level give dimension at most $s/(1-\eps)$ by summing powers of their diameters. Let $\eps\downarrow0$. At $s=0$, divergence forces $d_i\le\exp(-\sqrt{q_i})$ infinitely often by the same reasoning, giving dimension zero.
+
+For the lower bound assume $0<s<1$ and put $a_i=U_i^{s/2}/q_i$. Retain all indices with $a_i\ge i^{-2}$. The retained sum still diverges. At each retained index
+\[
+ \log q_{i+1}\ge (q_i/i^2)^{2/s}.
+\]
+Thus the retained denominators satisfy Lemma~\ref{lem:rapidgrid}. Use $t=1/s$. On its compact set each sufficiently late retained term is at least $\min(a_i,1)$. Their sum diverges, and the ball estimates imply dimension at least $s$ by summing over any cover. At $s=0$ density already gives nonemptiness in every arc. In all cases $s<1$, hence the exceptional set is null.
+\end{proof}
+
+\subsection{An exact spectrum and the size at critical dimension}
+
+For a fixed irrational $\alpha$ put
+\[
+ \lambda(\theta)=\limsup_i\frac{\log D_i(\theta)}{\log q_i},\qquad
+ \Lambda=\lambda(0)=\limsup_i\frac{\log\log q_{i+1}}{2\log q_i}.
+\]
+These numbers can be infinite. For $1<\beta<3/2$, \eqref{eq:phaseseries} gives recovery if $\lambda(\theta)>1/s$ and triviality if $\lambda(\theta)<1/s$. In the first case infinitely many terms exceed one, and in the second they are eventually bounded by $q_i^{-\eps}$ for some $\eps>0$. At equality the series still decides.
+
+\begin{theorem}[Exact levels]\label{th:levels}
+For every finite $1<t\le\Lambda$ and every nonempty open arc $J$,
+\[
+ \dim_{\rm H}\{\theta\in J:\lambda(\theta)=t\}=1/t,\qquad
+ \HH^{1/t}\{\theta\in J:\lambda(\theta)=t\}=\infty .
+\]
+\end{theorem}
+\begin{proof}
+For $1<u<t$ every point with $\lambda\ge t$ is within $q_i^{-u}$ of the $q_i$-grid infinitely often. This gives dimension at most $1/u$, hence at most $1/t$. Along a subsequence $i_j$ one has $\sqrt{U_{i_j}}\ge q_{i_j}^{t-1/j}$. Take all balls of radius $q_{i_j}^{-t}$ on these grids. Their limsup lies in $\{\lambda\ge t\}$. Enlarging each radius to its $1/t$ power covers the circle at every selected level. The mass transference principle of Beresnevich and Velani \cite[Theorem 2]{bv}, applied in an interval chart with dimension function $r^{1/t}$, gives infinite $\HH^{1/t}$ measure of the original limsup in every open arc. For the whole-line hypothesis of that principle, at selected level $j$ take all grid centers in $[-j,j]$ on the line. Enumerate these finite levels in order. The radii tend to zero and the enlarged limsup covers $\R$. Restrict the conclusion to a subarc lifting isometrically to the line. For each integer $m\ge1$ the set with $\lambda\ge t+1/m$ has zero $\HH^{1/t}$ measure by the upper bound. Removing their countable union gives the assertion.
+\end{proof}
+
+Dimension alone leaves a further question. How large is the recovery set at its own critical dimension, where a series of small contributions can determine the outcome?
+
+\begin{proposition}[Two critical measures]\label{prop:criticalmeasure}
+Fix $0<s<1$ and $\beta=(3-s)/2$. There are irrational frequencies for which $E_\beta$ has dimension $s$ and zero $\HH^s$ measure, and others for which it has dimension $s$ and infinite $\HH^s$ measure in every nonempty open arc. In both examples $\Lambda=1/s$.
+\end{proposition}
+
+\begin{proof}
+Choose the partial quotients recursively so that, respectively,
+\[
+ \log q_{i+1}\sim(q_i/i)^{2/s}
+ \qquad\text{or}\qquad
+ \log q_{i+1}\sim q_i^{2/s}.
+\]
+Indeed for either target $T_i$ one may take the next partial quotient to be $\lfloor\exp(T_i)/q_i\rfloor$ once $i$ is large. The recursion $q_{i+1}=a_{i+1}q_i+q_{i-1}$ gives the stated asymptotics. In the first case the maximal term $U_i^{s/2}/q_i$ is asymptotic to $1/i$, and in the second it tends to one. Theorem~\ref{th:phase} therefore gives dimension $s$ for both. In the second case the limsup of the grid balls of radii $q_i^{-1/s}$ lies in the recovery set and has infinite $\HH^s$ measure locally by the same mass transference argument.
+
+For the first case call $i$ significant at $\theta$ if $D_i(\theta)^s/q_i\ge i^{-2}$ and let $G_i$ be the set of these phases. It is covered by $q_i$ intervals of radius $R_i=(i^2/q_i)^{1/s}$. For $i<j\le i^2$, at most $Cq_i(1+R_i q_j)$ intervals of radius $R_j$ from the later grid meet this cover, since $R_j\le R_i$ eventually. Their total $s$-cost is bounded by
+\[
+ C'j^2\big(q_i/q_j+q_i R_i\big).
+\]
+The sum over the indicated pairs is finite. Indeed $\sum_{j\le i^2}j^2=O(i^6)$, $q_i/q_{i+1}$ decays faster than any power of $i$, and $q_iR_i=i^{2/s}q_i^{1-1/s}$ decays at least exponentially. The tail covers therefore show that the limsup of these intersections is $\HH^s$-null. Outside it, successive significant indices eventually satisfy $j>i^2$. The sum of $1/i$ along them converges. The other indices contribute at most $\sum i^{-2}$, so \eqref{eq:phaseseries} converges. This proves nullity.
+\end{proof}
+
+In the zero-measure example the series at phase zero diverges although its terms tend to zero. A test asking only whether a single denominator supplies a fixed amount of mass infinitely often would therefore fail. The two examples also show that the value of $\Lambda$ alone does not determine the critical measure.
+
+\clearpage
+\paragraph{Scope of the formal checks.}
+The accompanying Lean~4 files \cite{lean} verify selected steps of the argument. Each check starts from explicit hypotheses. In Section~5 they give the posterior ball bound from support and grid inequalities. In Section~7 they check the assigned-row affinity identity with zero entries and the contraction given the mismatch and boundary estimates.
+
+The supplement for Theorem~\ref{th:ouprecision} proves conditional versions of both implications. It assumes estimates for the windows, the likelihoods, the competing candidates and the conditional laws. For the oscillatory family of Corollary~\ref{cor:ouconstant} the files also check that the integral converges exactly for $\beta>2$.
+
+For Lemma~\ref{lem:ougap} a separate supplement bounds the relative error under explicit assumptions on the embedding, regenerative cycles and numerical estimates. It proves a maximal inequality, controls the random cycle times and compares the two avoidance products with the hazard integral. Constructing this coupling and identifying the hitting laws for the walk in the paper remain outside the formal proof.
+
+For Section~\ref{sec:phase} the checks cover the harmonic means, a bounded error for freezing the logarithms, the Gaussian grid bounds and the finite weighted sum comparison used at the end of Section~10.2. The grid files start with centered distances in mesh units. Substituting $t=\sqrt{ak}/q$ and an error of $qH$ mesh units gives the exponential constants of Lemma~\ref{lem:gridgauss}.
+
+The full coding argument, the continued fraction reduction and the Hausdorff dimension proofs remain outside Lean. In particular these checks do not constitute formal proofs of Theorems~\ref{th:ouprecision} and~\ref{th:phase}.
+
+\paragraph{Reproducibility.} The source, both verification supplements, audit notes and finite checks are available at \href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0}{\texttt{github.com/Kohze/random-lacunary-codings}, release v1.0.0}.
+
+\section{Questions}
+The proofs use two different properties of the scales. Averaging over one fresh multiplier controls all heavy cylinders. A second averaging step permits the exclusion of near resonances without a Fourier decay hypothesis on the density. Which singular multiplier laws admit both estimates at the same entropy threshold? Theorem~\ref{th:ouprecision} gives an integral test under \eqref{eq:classw}. Corollary~\ref{cor:bv} allows jumps. Can one characterize recovery when only sparse times are recorded with high accuracy? For the two-frequency family, which divergent denominator series give zero Hausdorff measure at the critical dimension?
+
+At equality the reconstruction proof pays for all possible locations of erroneous labels. Does the resulting logarithmic loss in Theorem~\ref{th:robust} reflect the true minimum Hamming distance to a point a fixed distance away? A second question is whether a comparable tail dichotomy holds when the source itself is reweighted by a product of periodic functions of the observed phases. In that case even defining the relevant conditional entropy requires keeping track of the dependence between source and scales.
+
+\paragraph{AI assistance.}
+OpenAI models assisted with mathematical development, formalization, review and drafting. This preprint has not undergone external peer review.
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{abt} C. Aistleitner, I. Berkes and R. Tichy.
+Lacunary sequences in analysis, probability and number theory.
+\href{https://arxiv.org/abs/2301.05561}{arXiv:2301.05561}.
+\bibitem{agkpr} C. Aistleitner, N. Gantert, Z. Kabluchko, J. Prochno and K. Ramanan.
+Large deviation principles for lacunary sums.
+\href{https://arxiv.org/abs/2012.05281}{arXiv:2012.05281}.
+\bibitem{bgs} K. Barański, Y. Gutman and A. Śpiewak.
+A probabilistic Takens theorem.
+\href{https://arxiv.org/abs/1811.05959}{arXiv:1811.05959}.
+\bibitem{bof} P. T. Boufounos.
+Universal rate-efficient scalar quantization.
+\href{https://arxiv.org/abs/1009.3145}{arXiv:1009.3145}.
+\bibitem{fj} K. Falconer and X. Jin.
+Exact dimensionality and projections of random self-similar measures and sets.
+\href{https://arxiv.org/abs/1212.1345}{arXiv:1212.1345}.
+\bibitem{yag} M. H. Yassaee, M. R. Aref and A. Gohari.
+Non-asymptotic output statistics of random binning and its applications.
+\href{https://arxiv.org/abs/1303.0695}{arXiv:1303.0695}.
+\bibitem{cuff} P. Cuff. Soft covering with high probability.
+\href{https://arxiv.org/abs/1605.06396}{arXiv:1605.06396}.
+\bibitem{zhou} L. Zhou and A. Hero. Resolution limits for the noisy non-adaptive 20 questions problem.
+\href{https://arxiv.org/abs/2004.07231}{arXiv:2004.07231}.
+\bibitem{kl} D. Khoshnevisan and D. A. Levin.
+A coupling, and the Darling--Erdős conjectures.
+\href{https://arxiv.org/abs/math/0511429}{arXiv:math/0511429}.
+\bibitem{kls} D. Khoshnevisan, D. A. Levin and Z. Shi.
+An extreme-value analysis of the LIL for Brownian motion.
+\emph{Electronic Communications in Probability} 10 (2005), 196--206.
+\href{https://doi.org/10.1214/ECP.v10-1154}{doi:10.1214/ECP.v10-1154}.
+\bibitem{lean} L. de Moura and S. Ullrich.
+The Lean 4 theorem prover and programming language.
+\emph{CADE 28}, LNCS 12699 (2021), 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{kim} D. H. Kim.
+On the refined shrinking target property of rotations.
+\href{https://arxiv.org/abs/1201.4568}{arXiv:1201.4568}.
+\bibitem{krw} D. H. Kim, M. Rams and B. Wang.
+Hausdorff dimension of the set approximated by irrational rotations.
+\href{https://arxiv.org/abs/1609.08724}{arXiv:1609.08724}.
+\bibitem{bv} V. Beresnevich and S. Velani.
+A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures.
+\emph{Annals of Mathematics} 164 (2006), 971--992.
+\href{https://doi.org/10.4007/annals.2006.164.971}{doi:10.4007/annals.2006.164.971}.
+\end{thebibliography}
+\end{document}

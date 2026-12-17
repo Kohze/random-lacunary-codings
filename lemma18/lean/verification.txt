@@ -1,0 +1,138 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+b0cb232e6b1455b48b532a59c86920bf3cd795bed016bdf0c7a77bd178b9c6c9 Audit.lean
+8c745f9eca020a1a5790ca95209f4531a68861c3c4cfee1d76829ca80be54fc1 BarrierModulus.lean
+6d03ab5ea221da238550ba26f15079a0b5ebea055fe6799ecb6e56f20bb6ef11 CycleBudget.lean
+ca5f273cb1c971d24685f8574ba7b6fe3079d3ec923ec9a3f26daea7f7d14b41 CycleClock.lean
+748786aabe4fdf93845bf29f18885df5ef83843808168ff31bb076833d51fbba CycleCutoffs.lean
+41a9baf7816e45584b062c9abf29638f1eb7a9ccd3d9b316a45e8db140541265 CycleError.lean
+3deb8e2c37db0cb797a10c9b277902047cf4ddc6fb49f3e0a247092e36ae5331 CycleInputs.lean
+6f102debe266805d0d7ced5acc203ddf7720efa66a01ebe6e8b12d5de98d4793 CyclePaths.lean
+3ff1a09f4795f88180fd009b6d702bf528bb5fec97912f1d9481e8a64b902574 CycleProbability.lean
+05112e9bdebbc5a95781870ef72b4778f56fcfd34cb0df5f6ea9e1d992a34f53 DyadicTail.lean
+b6ff4eb2839d460d79317ff7ec1ea77f7d7b6fecf2cff562278d9884bb03db2d DyadicWalk.lean
+06beea1e30df10df4db1fb9e3671c35c6af7bad151cac939cddb361530962079 HazardQuadrature.lean
+48daa0089e20d244db9bcf01b97dbdfc8e7ff4ca16c9c79c9dd2e287d27627c9 InitialLeg.lean
+d633afe3863117d5efc9e938ba5429c9eab8072090cf4c1f38c47e4cd88f4e0e Lemma18.lean
+854b29373cfd113075eaccc728ae011cca34562f0c8851e378712727220aa5fc MovingBoundary.lean
+7e2c5ec3a183b5e7a1d15b1507832e1f85e8733edad8b69970bebf6dc967da54 RelativeRate.lean
+82cf45498386322e5c19767746a07763b5f95bfe312c89ae9ae1c3ce3d391893 ScaleBarrier.lean
+4c72d514b467052d48f96f116b7c93f102e94cf933a4b9423ca4edc20c6d6049 ScaleIntegral.lean
+26526dca0c360b25ce9cec33ba90b6bdb99f4c159c0e3502893a0af69dcff13d ScalePassage.lean
+4cec245263e7153c38672de13e42491189c0e8ce4996e3a05287640c983221e5 ScaleTail.lean
+73a4a80fbf52fae7707d66b6e863a1ed276e6c8dc6398f6429c83f55eaeaeb7e UniformWalk.lean
+f3b93e524cbc953459b302ca49fa3f1dabce6ee2177def323fb552b37de9bd3c WalkEmbedding.lean
+d764702885749f1d8e93efeee15a170cdf51dec2b63f01648a53cc2266b690ba WindowSchedule.lean
+Running lean -j3 -DwarningAsError=true -o CycleClock.olean CycleClock.lean
+Running lean -j3 -DwarningAsError=true -o CycleError.olean CycleError.lean
+Running lean -j3 -DwarningAsError=true -o CyclePaths.olean CyclePaths.lean
+Running lean -j3 -DwarningAsError=true -o HazardQuadrature.olean HazardQuadrature.lean
+Running lean -j3 -DwarningAsError=true -o ScaleIntegral.olean ScaleIntegral.lean
+Completed HazardQuadrature.lean in 8.8 seconds
+Completed CyclePaths.lean in 9.0 seconds
+Running lean -j3 -DwarningAsError=true -o CycleCutoffs.olean CycleCutoffs.lean
+Running lean -j3 -DwarningAsError=true -o CycleProbability.olean CycleProbability.lean
+Completed CycleError.lean in 9.1 seconds
+Completed CycleClock.lean in 9.5 seconds
+Running lean -j3 -DwarningAsError=true -o DyadicWalk.olean DyadicWalk.lean
+Completed ScaleIntegral.lean in 9.7 seconds
+Running lean -j3 -DwarningAsError=true -o ScaleTail.olean ScaleTail.lean
+Completed CycleProbability.lean in 8.9 seconds
+Running lean -j3 -DwarningAsError=true -o CycleBudget.olean CycleBudget.lean
+Completed CycleCutoffs.lean in 9.0 seconds
+Completed ScaleTail.lean in 9.5 seconds
+Running lean -j3 -DwarningAsError=true -o CycleInputs.olean CycleInputs.lean
+Running lean -j3 -DwarningAsError=true -o ScaleBarrier.olean ScaleBarrier.lean
+Running lean -j3 -DwarningAsError=true -o ScalePassage.olean ScalePassage.lean
+Completed DyadicWalk.lean in 10.0 seconds
+Running lean -j3 -DwarningAsError=true -o DyadicTail.olean DyadicTail.lean
+Completed CycleBudget.lean in 8.7 seconds
+Running lean -j3 -DwarningAsError=true -o WindowSchedule.olean WindowSchedule.lean
+Completed ScalePassage.lean in 8.8 seconds
+Completed DyadicTail.lean in 9.3 seconds
+Completed CycleInputs.lean in 9.7 seconds
+Running lean -j3 -DwarningAsError=true -o InitialLeg.olean InitialLeg.lean
+Completed ScaleBarrier.lean in 14.0 seconds
+Running lean -j3 -DwarningAsError=true -o BarrierModulus.olean BarrierModulus.lean
+Completed WindowSchedule.lean in 8.5 seconds
+Running lean -j3 -DwarningAsError=true -o MovingBoundary.olean MovingBoundary.lean
+Completed InitialLeg.lean in 9.8 seconds
+Completed BarrierModulus.lean in 8.8 seconds
+Running lean -j3 -DwarningAsError=true -o WalkEmbedding.olean WalkEmbedding.lean
+Completed MovingBoundary.lean in 9.1 seconds
+Completed WalkEmbedding.lean in 9.1 seconds
+Running lean -j3 -DwarningAsError=true -o UniformWalk.olean UniformWalk.lean
+Completed UniformWalk.lean in 8.6 seconds
+Running lean -j3 -DwarningAsError=true -o RelativeRate.olean RelativeRate.lean
+Completed RelativeRate.lean in 8.8 seconds
+Running lean -j3 -DwarningAsError=true -o Lemma18.olean Lemma18.lean
+Completed Lemma18.lean in 8.8 seconds
+Running lean -j3 -DwarningAsError=true -o Audit.olean Audit.lean
+'Lacunary.BarrierSegment.slope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.sample_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.accumulated_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.small_cycle_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.finite_walk_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.centered_maximal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_clock_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_cutoff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.cutoff_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.avoidance_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.clock_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.path_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.total_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.integer_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.outer_implies_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.walk_implies_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleExperiment.walkEvent_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleExperiment.pass_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleExperiment.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.dyadic_walk_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.embedded_walk_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.dyadic_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.dyadic_walk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.hazard_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.hazard_quadrature_of_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.halfway_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.initial_leg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.avoidBoundary_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.windowRate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_window_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.lemma18_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.one_cycle_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.one_cycle_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.two_cutoff_intensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.moving_boundary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.moving_boundary_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.uniform_moving_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouBarrier_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouBarrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPassage_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPassage_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouMean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouTail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WalkTest.event_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WalkTest.event_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WalkTest.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.conditional_moving_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_coupling_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowSchedule.rel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowSchedule.bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowSchedule.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowSchedule.site_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowSchedule.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed Audit.lean in 8.4 seconds
+Axiom checks passed for 63 public theorems.
+Running leanchecker -v --fresh Audit
+replaying Audit with --fresh
+Completed Audit in 365.5 seconds
+Kernel replay passed.

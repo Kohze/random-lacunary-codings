@@ -1,0 +1,71 @@
+# Public dependencies of the conditional statement
+
+[Trace.lean](Trace.lean) starts at Lacunary.lemma18_conditional and follows constants used in declaration bodies, including proof terms, within the project namespace. The [review script](review.py) intersects the traversal with the 63 public theorem declarations in [Audit.lean](lean/Audit.lean). A check mark indicates that the declaration was reached. It does not imply logical necessity.
+
+The 22 proof modules include CycleError.lean from the Theorem 16 supplement. The trace reaches 54 results including the root. Nine further results are checked separately. For instance, proving the deterministic mean-passage formula cannot identify an actual expected duration until a stopping-time argument is supplied. The [transcript](review-log.txt) lists the exact sets.
+
+| Public theorem in Lacunary | Reached | Source module |
+| --- | :---: | --- |
+| [`BarrierSegment.slope_nonneg`](lean/BarrierModulus.lean#L41) | ✓ | BarrierModulus |
+| [`BarrierSegment.lipschitz`](lean/BarrierModulus.lean#L63) | ✓ | BarrierModulus |
+| [`BarrierSegment.oscillation`](lean/BarrierModulus.lean#L106) | — | BarrierModulus |
+| [`BarrierSegment.sample_modulus`](lean/BarrierModulus.lean#L114) | ✓ | BarrierModulus |
+| [`accumulated_hazard`](lean/CycleBudget.lean#L11) | ✓ | CycleBudget |
+| [`small_cycle_squares`](lean/CycleBudget.lean#L26) | ✓ | CycleBudget |
+| [`finite_walk_bounds`](lean/CycleBudget.lean#L40) | ✓ | CycleBudget |
+| [`centered_maximal_bound`](lean/CycleClock.lean#L114) | ✓ | CycleClock |
+| [`cycle_clock_bound`](lean/CycleClock.lean#L134) | ✓ | CycleClock |
+| [`cycle_count_iff`](lean/CycleCutoffs.lean#L11) | ✓ | CycleCutoffs |
+| [`cycle_cutoff_bounds`](lean/CycleCutoffs.lean#L28) | ✓ | CycleCutoffs |
+| [`CycleWindow.cutoff_hazard`](lean/CycleCutoffs.lean#L75) | ✓ | CycleCutoffs |
+| [`cycle_product_bounds`](lean/CycleError.lean#L20) | ✓ | CycleError |
+| [`avoidance_relative_error`](lean/CycleError.lean#L40) | ✓ | CycleError |
+| [`clock_charge`](lean/CycleInputs.lean#L54) | ✓ | CycleInputs |
+| [`path_charge`](lean/CycleInputs.lean#L66) | ✓ | CycleInputs |
+| [`total_charge`](lean/CycleInputs.lean#L88) | ✓ | CycleInputs |
+| [`CycleWindow.integer_net`](lean/CyclePaths.lean#L51) | ✓ | CyclePaths |
+| [`CycleWindow.outer_implies_walk`](lean/CyclePaths.lean#L88) | ✓ | CyclePaths |
+| [`CycleWindow.walk_implies_inner`](lean/CyclePaths.lean#L109) | ✓ | CyclePaths |
+| [`CycleExperiment.walkEvent_measurable`](lean/CycleProbability.lean#L26) | — | CycleProbability |
+| [`CycleExperiment.pass_product`](lean/CycleProbability.lean#L48) | ✓ | CycleProbability |
+| [`CycleExperiment.sandwich`](lean/CycleProbability.lean#L66) | ✓ | CycleProbability |
+| [`dyadic_walk_tail`](lean/DyadicTail.lean#L12) | ✓ | DyadicTail |
+| [`embedded_walk_tail`](lean/DyadicTail.lean#L54) | ✓ | DyadicTail |
+| [`dyadic_normalization`](lean/DyadicWalk.lean#L13) | ✓ | DyadicWalk |
+| [`dyadic_walk_bound`](lean/DyadicWalk.lean#L73) | ✓ | DyadicWalk |
+| [`hazard_quadrature`](lean/HazardQuadrature.lean#L63) | ✓ | HazardQuadrature |
+| [`hazard_quadrature_of_deriv`](lean/HazardQuadrature.lean#L101) | ✓ | HazardQuadrature |
+| [`halfway_scale`](lean/InitialLeg.lean#L7) | ✓ | InitialLeg |
+| [`initial_leg_bound`](lean/InitialLeg.lean#L29) | ✓ | InitialLeg |
+| [`avoidBoundary_measurable`](lean/Lemma18.lean#L21) | ✓ | Lemma18 |
+| [`windowRate_zero`](lean/Lemma18.lean#L48) | ✓ | Lemma18 |
+| [`walk_transfer`](lean/Lemma18.lean#L54) | ✓ | Lemma18 |
+| [`walk_window_estimate`](lean/Lemma18.lean#L73) | ✓ | Lemma18 |
+| [`lemma18_conditional`](lean/Lemma18.lean#L87) | ✓ | Lemma18 |
+| [`one_cycle_error`](lean/MovingBoundary.lean#L14) | ✓ | MovingBoundary |
+| [`one_cycle_upper`](lean/MovingBoundary.lean#L44) | ✓ | MovingBoundary |
+| [`two_cutoff_intensity`](lean/MovingBoundary.lean#L53) | ✓ | MovingBoundary |
+| [`moving_boundary_bounds`](lean/MovingBoundary.lean#L65) | ✓ | MovingBoundary |
+| [`moving_boundary_rate`](lean/RelativeRate.lean#L33) | ✓ | RelativeRate |
+| [`uniform_moving_rate`](lean/RelativeRate.lean#L64) | — | RelativeRate |
+| [`ouBarrier_lower`](lean/ScaleBarrier.lean#L75) | ✓ | ScaleBarrier |
+| [`ouBarrier_bound`](lean/ScaleBarrier.lean#L83) | ✓ | ScaleBarrier |
+| [`ouScale_derivative`](lean/ScaleIntegral.lean#L10) | — | ScaleIntegral |
+| [`ouScale_pos`](lean/ScaleIntegral.lean#L15) | ✓ | ScaleIntegral |
+| [`ouScale_bound`](lean/ScaleIntegral.lean#L74) | ✓ | ScaleIntegral |
+| [`ouScale_reciprocal`](lean/ScaleIntegral.lean#L85) | ✓ | ScaleIntegral |
+| [`ouScale_equation`](lean/ScalePassage.lean#L41) | — | ScalePassage |
+| [`ouPassage_equation`](lean/ScalePassage.lean#L55) | — | ScalePassage |
+| [`ouPassage_sum`](lean/ScalePassage.lean#L78) | — | ScalePassage |
+| [`ouMean_pos`](lean/ScaleTail.lean#L13) | ✓ | ScaleTail |
+| [`ouTail_bound`](lean/ScaleTail.lean#L75) | ✓ | ScaleTail |
+| [`WalkTest.event_eq`](lean/UniformWalk.lean#L30) | ✓ | UniformWalk |
+| [`WalkTest.event_measurable`](lean/UniformWalk.lean#L40) | — | UniformWalk |
+| [`WalkTest.comparison`](lean/UniformWalk.lean#L49) | ✓ | UniformWalk |
+| [`conditional_moving_boundary`](lean/UniformWalk.lean#L63) | — | UniformWalk |
+| [`walk_coupling_charge`](lean/WalkEmbedding.lean#L45) | ✓ | WalkEmbedding |
+| [`WindowSchedule.rel_nonneg`](lean/WindowSchedule.lean#L50) | ✓ | WindowSchedule |
+| [`WindowSchedule.bound_nonneg`](lean/WindowSchedule.lean#L55) | ✓ | WindowSchedule |
+| [`WindowSchedule.weight_sum`](lean/WindowSchedule.lean#L64) | ✓ | WindowSchedule |
+| [`WindowSchedule.site_range`](lean/WindowSchedule.lean#L69) | ✓ | WindowSchedule |
+| [`WindowSchedule.weight_bounds`](lean/WindowSchedule.lean#L77) | ✓ | WindowSchedule |

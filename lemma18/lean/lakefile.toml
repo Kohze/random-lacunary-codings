@@ -1,0 +1,77 @@
+name = "lacunary_moving_boundary"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "BarrierModulus"
+
+[[lean_lib]]
+name = "CycleBudget"
+
+[[lean_lib]]
+name = "CycleClock"
+
+[[lean_lib]]
+name = "CycleCutoffs"
+
+[[lean_lib]]
+name = "CycleError"
+
+[[lean_lib]]
+name = "CycleInputs"
+
+[[lean_lib]]
+name = "CyclePaths"
+
+[[lean_lib]]
+name = "CycleProbability"
+
+[[lean_lib]]
+name = "DyadicTail"
+
+[[lean_lib]]
+name = "DyadicWalk"
+
+[[lean_lib]]
+name = "HazardQuadrature"
+
+[[lean_lib]]
+name = "InitialLeg"
+
+[[lean_lib]]
+name = "Lemma18"
+
+[[lean_lib]]
+name = "MovingBoundary"
+
+[[lean_lib]]
+name = "RelativeRate"
+
+[[lean_lib]]
+name = "ScaleBarrier"
+
+[[lean_lib]]
+name = "ScaleIntegral"
+
+[[lean_lib]]
+name = "ScalePassage"
+
+[[lean_lib]]
+name = "ScaleTail"
+
+[[lean_lib]]
+name = "UniformWalk"
+
+[[lean_lib]]
+name = "WalkEmbedding"
+
+[[lean_lib]]
+name = "WindowSchedule"
+
+[[lean_lib]]
+name = "Audit"
