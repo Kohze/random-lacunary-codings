@@ -1,8 +1,8 @@
 # Which claims does the formalization cover?
 
-This table describes the initial 17 checks. Later conditional results are documented in the [Theorem 16 supplement](theorem16/FORMALIZATION.md) and [Lemma 18 supplement](lemma18/SCOPE.md).
+This table includes the initial 17 checks and the [direct proof of Lemma 18](lemma18-discrete/README.md) added in v1.1.0. Later conditional results are documented in the [Theorem 16 supplement](theorem16/FORMALIZATION.md) and [Lemma 18 supplement](lemma18/SCOPE.md).
 
-Revision 5 · Page numbers refer to the first page of each statement. All entries use the manuscript's numbering. An em dash means there is no dedicated Lean declaration for that step. A name in the third column identifies a component or supporting result only. **None of the 26 numbered statements is certified end to end under the manuscript's exact hypotheses.** The 17 public declarations, including auxiliary results, are listed by name in [Audit.lean](lean/Audit.lean). See [the file guide](README.md) for precise input conventions.
+Revision 5 · Page numbers refer to the first page of each statement. All entries use the manuscript's numbering. An em dash means there is no dedicated Lean declaration for that step. **Lemma 18 is verified end to end by a discrete proof.** For the remaining entries the third column identifies supporting results only. The 17 public declarations, including auxiliary results, are listed by name in [Audit.lean](lean/Audit.lean). See [the file guide](README.md) for precise input conventions.
 
 | No. and result | Page | Lean component | Principal argument still on paper |
 | --- | ---: | --- | --- |
@@ -23,7 +23,7 @@ Revision 5 · Page numbers refer to the first page of each statement. All entrie
 | 15. Simultaneous equality | 20 | — | Product slices, averaged split kernels, number of marks and the separate predictable-mask likelihood argument. |
 | 16. Precision integral test | 23 | Components of 18 and 19 below | From the window lemma to the mark count or favorable epochs, then transfer to the true record at fixed bins. |
 | 17. Boundary cases | 23 | critical_integrability, windowMean_continuous, windowMean_error, oscillatory_test | The oscillatory integral criterion is formal. Applying it to actual bins needs 16. The constant-coefficient case also uses elementary integral comparison. |
-| 18. Moving boundary | 24 | cycle_product_bounds, avoidance_relative_error | Brownian coupling, diffusion cycles, probability sandwich, intensity asymptotic and uniform vanishing of the errors. See also [the second derivation](REPROOF.md). |
+| 18. Moving boundary | 24 | [lemma18_scales](lemma18-discrete/lean/LogProducts.lean) | The conclusion is proved in Lean. The original Brownian route remains conditional. See the [discrete proof](lemma18-discrete/note/Lemma-18-Discrete-Proof.pdf). |
 | 19. Unique passing candidate | 28 | overlapping_windows, infinitely_many_epochs | Verify single-window and overlap estimates for the actual copied events, select independent epochs, transfer successes and eliminate competitors. |
 | 20. First logarithmic correction | 30 | — | Compare counts and mesh with the two sides of 17. |
 | 21. Bounded variation schedules | 30 | — | Construct pointwise envelopes, control their integrated difference and transfer count and mesh inequalities. |

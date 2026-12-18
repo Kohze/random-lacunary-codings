@@ -1,0 +1,259 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+721cfa6e5c00acd2780627d0a64b85a79246d1ac5f6fd46af7e740dd4b9a6848 Audit.lean
+8c745f9eca020a1a5790ca95209f4531a68861c3c4cfee1d76829ca80be54fc1 BarrierModulus.lean
+ba53c09c59a514c71930d61608c3bf60529fa29d0a42c090b24c7b18969ed133 CalibratedWindow.lean
+41a9baf7816e45584b062c9abf29638f1eb7a9ccd3d9b316a45e8db140541265 CycleError.lean
+6f102debe266805d0d7ced5acc203ddf7720efa66a01ebe6e8b12d5de98d4793 CyclePaths.lean
+68b0f896eb173a86d8c03be890f39775d4b13a3ba7a71f15e45a719dd832ff96 DiscreteBudget.lean
+882c50d8fe20482884f9d27f00b30451e340ae0137273870bfbd39c02e9f161d DiscreteLemma18.lean
+54f5f7da922e1892495839cd3a38e0870325cc0b86d9fc7b223cc49e34de7d9a ExitCalibration.lean
+8f4e513abfd438ded7ab2affdc1bf05fb0b03587c7dd49401cfd0761d9de3071 ExitFlux.lean
+5a680f69ec5666fc1b20aa70085842835b1f8c6da4ab61327afe20bdfc848b01 ExpectedGenerator.lean
+ca3caf500199ad428e172ee26459d16423fda1b57b372d25be993032aa89c3dc KilledWalk.lean
+35c74b99b5162600213f9575bfd2a7df0f961d31a9c7fa4523a2afabe5895709 LocalGenerator.lean
+e63efe77a784334492e3b5be631074efc9d7f784f1d42f08be87d20769591d18 LogProducts.lean
+fd7dd63686f166a04825b78463126865a92ac2eb4f01cfafbd5ab0cc50999aac LossData.lean
+204d57375f596f5818847f906f6b6b55187b76b61b7e82fc96b6613f901c1f67 LossLimits.lean
+b5c28e5a689e801139bd652e0d25603372df55b6cccc12169fd00a63baa7a27d ModerateTail.lean
+43aeb72050218ca1669ec4257ee6a40f8f7fb9bdb0e160b706cd4e2232dac616 OUPotential.lean
+d1c4290c1ba36c5dbb0957fca70ef36808a358878f365d996a1333277b61c26a PotentialCore.lean
+5ee651b9ceb97eba26e05348a74633a80304bd96d150215238e2c21a73236d50 PotentialMono.lean
+82cf45498386322e5c19767746a07763b5f95bfe312c89ae9ae1c3ce3d391893 ScaleBarrier.lean
+4c72d514b467052d48f96f116b7c93f102e94cf933a4b9423ca4edc20c6d6049 ScaleIntegral.lean
+26526dca0c360b25ce9cec33ba90b6bdb99f4c159c0e3502893a0af69dcff13d ScalePassage.lean
+4cec245263e7153c38672de13e42491189c0e8ce4996e3a05287640c983221e5 ScaleTail.lean
+4523f4fd64415c55dba464f113b7dc63f906a51ae5a566c552976f6daec81e23 ScheduleBounds.lean
+56e895caa999806c2e37f52b668192d65c60fd945a7f881e17a9e9f6eb77440c ScheduleData.lean
+8cd352e496bfbbca480bfef25bb5807d7883bc12a50ac8792d71d09065978488 ShiftKernel.lean
+b382f504b358bb1e28dfb3d74482b8c1c5faeb896794c61f3ec6411ab18dd265 SmallJump.lean
+d851a238457d2cd0a4211ca51b2d7c57c040b16a63567e8ecbf590be4db5d60f StoppedProduct.lean
+25a63d4c5d7648fb95cc0eb96c3f91db32e13e654a2c4debb7381ce98ba71f5d TickLocal.lean
+4cd341bcfc244b1569c4487154c9e34480ee17ba8c6f2756632874d26819029b TickQuadrature.lean
+a1396d522851243b0fe60249c888ea019b8505c779a0c79c27efb0fa828d7b4b WalkAssumptions.lean
+eabbf25c2f14f31604833aeeaf2ca64f4e06ef23eeb14f08d283007c2029a08b WalkDrift.lean
+0e5ac59e357647f7eddd3a8db01bfe3624e54040020f4ff98f4e35415dd6f42d WalkEvent.lean
+68b1f4416011d4c558a8f859a4d4ac886fd56150f8bbe4cf884e73bc17a4afd0 WalkState.lean
+bb31c77e5826836a06ebb443533eef018487ba4aa10b371acc0cf846d547a85b WindowSqueeze.lean
+28adb790983f6d78d217c1391d1248236a3f3032be1cb243e7c4f3c65d8fc532 WindowUniform.lean
+Running lean -j3 -DwarningAsError=true -o CycleError.olean CycleError.lean
+Running lean -j3 -DwarningAsError=true -o CyclePaths.olean CyclePaths.lean
+Running lean -j3 -DwarningAsError=true -o LocalGenerator.olean LocalGenerator.lean
+Running lean -j3 -DwarningAsError=true -o ScaleIntegral.olean ScaleIntegral.lean
+Running lean -j3 -DwarningAsError=true -o WalkState.olean WalkState.lean
+Completed CyclePaths.lean in 12.0 seconds
+Completed CycleError.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o StoppedProduct.olean StoppedProduct.lean
+Completed WalkState.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o ModerateTail.olean ModerateTail.lean
+Completed ScaleIntegral.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o ScaleTail.olean ScaleTail.lean
+Completed LocalGenerator.lean in 13.3 seconds
+Running lean -j3 -DwarningAsError=true -o ExpectedGenerator.olean ExpectedGenerator.lean
+Completed StoppedProduct.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o DiscreteBudget.olean DiscreteBudget.lean
+Running lean -j3 -DwarningAsError=true -o ExitFlux.olean ExitFlux.lean
+Completed ModerateTail.lean in 13.5 seconds
+Completed ScaleTail.lean in 13.5 seconds
+Running lean -j3 -DwarningAsError=true -o ScaleBarrier.olean ScaleBarrier.lean
+Running lean -j3 -DwarningAsError=true -o ScalePassage.olean ScalePassage.lean
+Completed ExpectedGenerator.lean in 13.5 seconds
+Completed DiscreteBudget.lean in 12.1 seconds
+Completed ExitFlux.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o WalkAssumptions.olean WalkAssumptions.lean
+Completed ScalePassage.lean in 11.8 seconds
+Running lean -j3 -DwarningAsError=true -o PotentialCore.olean PotentialCore.lean
+Running lean -j3 -DwarningAsError=true -o ShiftKernel.olean ShiftKernel.lean
+Completed ScaleBarrier.lean in 18.9 seconds
+Running lean -j3 -DwarningAsError=true -o BarrierModulus.olean BarrierModulus.lean
+Running lean -j3 -DwarningAsError=true -o ExitCalibration.olean ExitCalibration.lean
+Completed WalkAssumptions.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o LossData.olean LossData.lean
+Running lean -j3 -DwarningAsError=true -o WalkEvent.olean WalkEvent.lean
+Completed ShiftKernel.lean in 11.5 seconds
+Completed PotentialCore.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o PotentialMono.olean PotentialMono.lean
+Completed BarrierModulus.lean in 12.5 seconds
+Completed ExitCalibration.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o ScheduleData.olean ScheduleData.lean
+Running lean -j3 -DwarningAsError=true -o TickQuadrature.olean TickQuadrature.lean
+Completed LossData.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o LossLimits.olean LossLimits.lean
+Completed WalkEvent.lean in 12.2 seconds
+Completed PotentialMono.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o OUPotential.olean OUPotential.lean
+Completed ScheduleData.lean in 10.9 seconds
+Running lean -j3 -DwarningAsError=true -o ScheduleBounds.olean ScheduleBounds.lean
+Completed TickQuadrature.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o TickLocal.olean TickLocal.lean
+Completed LossLimits.lean in 12.6 seconds
+Completed OUPotential.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o WalkDrift.olean WalkDrift.lean
+Completed TickLocal.lean in 10.9 seconds
+Completed ScheduleBounds.lean in 13.3 seconds
+Completed WalkDrift.lean in 11.8 seconds
+Running lean -j3 -DwarningAsError=true -o KilledWalk.olean KilledWalk.lean
+Running lean -j3 -DwarningAsError=true -o SmallJump.olean SmallJump.lean
+Completed KilledWalk.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o CalibratedWindow.olean CalibratedWindow.lean
+Completed SmallJump.lean in 12.2 seconds
+Completed CalibratedWindow.lean in 12.0 seconds
+Running lean -j3 -DwarningAsError=true -o WindowSqueeze.olean WindowSqueeze.lean
+Running lean -j3 -DwarningAsError=true -o WindowUniform.olean WindowUniform.lean
+Completed WindowUniform.lean in 11.4 seconds
+Completed WindowSqueeze.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o DiscreteLemma18.olean DiscreteLemma18.lean
+Completed DiscreteLemma18.lean in 10.9 seconds
+Running lean -j3 -DwarningAsError=true -o LogProducts.olean LogProducts.lean
+Completed LogProducts.lean in 11.2 seconds
+Running lean -j3 -DwarningAsError=true -o Audit.olean Audit.lean
+'Lacunary.BarrierSegment.slope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.BarrierSegment.sample_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.logp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.apos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.cycle_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.avoidance_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.integer_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.outer_implies_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.CycleWindow.walk_implies_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tilted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.lemma18_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.lemma18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.height_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.calibrate_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.exit_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.expected_generator_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tilted_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.killed_walk_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.generator_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.generator_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.local_generator_error_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.local_generator_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.standardize_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.lemma18_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.potential_cost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.discreteLoss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.loss_upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.loss_lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.loss_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.bounded_step_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.bounded_walk_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.bounded_walk_tail_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.potential_mass_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_mono_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_mono_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPotential_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouBarrier_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouBarrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouScale_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPassage_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouPassage_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouMean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.ouTail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.schedule_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.shiftDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.shiftDensity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.shiftDensity_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.shiftDensity_diff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.eventual_small_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.stopped_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.stopped_propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.stopped_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_quadrature_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.window_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_log_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.tick_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.jump_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.jump_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.jump_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.StandardWalk.scaled_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.StandardWalk.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.StandardWalk.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.StandardWalk.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.StandardWalk.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.avoidBoundary_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walk_event_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.windowIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walkState_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.surviving_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walkState_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.surviving_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.walkState_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.surviving_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.WindowData.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.rounded_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lacunary.uniform_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed Audit.lean in 10.6 seconds
+Axiom checks passed for 110 public theorems.
+Running leanchecker -v CyclePaths CycleError WalkState ScaleIntegral LocalGenerator StoppedProduct ModerateTail ScaleTail ExpectedGenerator DiscreteBudget ExitFlux ScalePassage ScaleBarrier WalkAssumptions ShiftKernel PotentialCore BarrierModulus ExitCalibration LossData WalkEvent PotentialMono ScheduleData TickQuadrature LossLimits OUPotential TickLocal ScheduleBounds WalkDrift KilledWalk SmallJump CalibratedWindow WindowUniform WindowSqueeze DiscreteLemma18 LogProducts Audit
+replaying Audit
+replaying LogProducts
+replaying DiscreteLemma18
+replaying WindowSqueeze
+replaying WindowUniform
+replaying CalibratedWindow
+replaying SmallJump
+replaying KilledWalk
+replaying WalkDrift
+replaying ScheduleBounds
+replaying TickLocal
+replaying OUPotential
+replaying LossLimits
+replaying TickQuadrature
+replaying ScheduleData
+replaying PotentialMono
+replaying WalkEvent
+replaying LossData
+replaying ExitCalibration
+replaying BarrierModulus
+replaying PotentialCore
+replaying ShiftKernel
+replaying WalkAssumptions
+replaying ScaleBarrier
+replaying ScalePassage
+replaying ExitFlux
+replaying DiscreteBudget
+replaying ExpectedGenerator
+replaying ScaleTail
+replaying ModerateTail
+replaying StoppedProduct
+replaying LocalGenerator
+replaying ScaleIntegral
+replaying WalkState
+replaying CycleError
+replaying CyclePaths
+Completed Audit in 390.0 seconds
+Kernel replay passed.

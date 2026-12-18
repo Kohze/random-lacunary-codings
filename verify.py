@@ -44,6 +44,11 @@ for folder,size in [(".",17),("theorem16",80),("lemma18",63)]:
     seen.update(audit)
 check(len(seen)==141,"Unique theorem count")
 print("Matched 141 distinct theorem names to archived Lean axiom reports")
+direct = root / "lemma18-discrete"
+print(run(direct, "check_package.py").strip())
+local = {f.stem for f in (direct/"lean").glob("*.lean")}
+log = read(direct/"lean"/"verification.txt")
+check(set(re.findall(r"^replaying (\w+)$", log, re.M)) == local, "Discrete replay module list")
 res=run(root,"audit_controls.py")
 check(res.splitlines()==read(root/"checks.txt").splitlines(),"Control output changed")
 print(res.strip())

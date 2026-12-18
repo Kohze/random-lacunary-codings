@@ -2,11 +2,15 @@
 
 **Robin Gounder and Samuel Schmidt · 17 December 2026 · Preprint v1.0.0**
 
-[Read the paper](A-Tail-Dichotomy-for-Random-Lacunary-Codings.pdf) · [LaTeX](A-Tail-Dichotomy-for-Random-Lacunary-Codings.tex) · [Verification note](lemma18/note/Lemma-18-Moving-Boundary-Verification.pdf) · [Versioned release](https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0)
+[Read the paper](A-Tail-Dichotomy-for-Random-Lacunary-Codings.pdf) · [LaTeX](A-Tail-Dichotomy-for-Random-Lacunary-Codings.tex) · [Discrete proof of Lemma 18](lemma18-discrete/note/Lemma-18-Discrete-Proof.pdf) · [Original release](https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0)
 
 How much can a sequence of coarse observations reveal about the point that generated it, even after discarding any finite prefix? We study this question for products of random scales. With known scales the answer depends on entropy, mean logarithmic growth and source dimension. Under noise and rounding, the tail can recover a corrected point even when uncertainty about the original point persists.
 
-**Status.** The paper is a preprint awaiting external peer review. Lean verifies selected arguments and conditional implications. None of the 26 numbered results has been formalized end to end under the exact manuscript hypotheses. The repository includes all source files, finite controls and recorded verification logs. There is no empirical dataset.
+**Verification update · 18 December 2026 · [v1.1.0](https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.1.0)**
+
+Lean now proves Lemma 18 from the multiplier assumptions in the paper. The [four-page note](lemma18-discrete/note/Lemma-18-Discrete-Proof.pdf) gives a direct discrete argument. The [expanded statement](lemma18-discrete/checks/CheckStatement.lean) spells out the event and normalization. The original preprint and earlier conditional verification remain unchanged.
+
+The preprint awaits external peer review. The other numbered results retain their previous verification status, including the conditional proof of Theorem 16.
 
 ## Where to start
 
@@ -14,7 +18,8 @@ How much can a sequence of coarse observations reveal about the point that gener
 | --- | --- |
 | [Coverage of the 26 statements](COVERAGE.md) and [internal review](AUDIT.md) | Original 17 checks and corrections leading to revision 5 |
 | [Theorem 16](theorem16/README.md) and [remaining obligations](theorem16/FORMALIZATION.md) | Both branches of the precision integral test, conditional on explicit estimates |
-| [Lemma 18](lemma18/README.md) and [remaining obligations](lemma18/SCOPE.md) | Quantitative reduction of the moving-boundary estimate. The Brownian embedding and regenerative hitting laws still need formal proofs. |
+| [Lemma 18, discrete proof](lemma18-discrete/README.md) and [Lean theorem](lemma18-discrete/lean/LogProducts.lean) | Uniform relative error for the original moving boundary, including the reduction from products of random scales. |
+| [Lemma 18, original approach](lemma18/README.md) | Historical conditional verification from v1.0.0. The direct proof avoids the Brownian construction. |
 | [Alternative derivation](REPROOF.md) and [rotation test](ROTATION.md) | Additional mathematical arguments in prose |
 
 The public manuscript retains the mathematical text of revision 5. The title page and verification section identify this release and describe the proof supplements.
@@ -65,9 +70,9 @@ The [audit report](AUDIT.md) describes the changes from revision 4 and the limit
 
 Run `python -B verify.py` from the root with Python 3.10 or later. This checks the release hashes and links, compares the Lean sources with the recorded axiom and kernel transcripts, and reruns the finite controls. GitHub Actions runs this same check. These steps do not recompile Lean.
 
-The three Lean projects are separate. The 80 results in the Theorem 16 project include the original 17, and two of the 63 in the Lemma 18 project overlap with them. The three audit files list **141 distinct public theorem names** in total. The Lemma 18 project includes six further counterexamples in its control suite. Counts describe the files, not a percentage of the paper proved.
+The four Lean projects are separate. The original three share declarations and contain 141 distinct public theorem names. The additional discrete proof project audits 110 public declarations, including results shared with earlier projects. Run its [replay and statement checks](lemma18-discrete/README.md#reproduce) separately. The included transcript replays all local modules using the pinned prebuilt libraries.
 
-For fresh Lean checks, work in an extracted copy. Follow the instructions below for the initial project, then follow the [Theorem 16 replay](theorem16/README.md) and [Lemma 18 replay](lemma18/README.md) in their respective directories. Each project pins Lean 4.34.1 and Mathlib commit `d13f23b723b8a846827a245b89c10fc7d3f11612`. The logs distributed with the paper come from the original verification runs. The Lean proof files are byte-identical to those checked versions.
+For fresh Lean checks, work in an extracted copy. Follow the instructions below for the initial project, then follow the [Theorem 16 replay](theorem16/README.md) and [original Lemma 18 replay](lemma18/README.md) in their respective directories. Each project pins Lean 4.34.1 and Mathlib commit `d13f23b723b8a846827a245b89c10fc7d3f11612`. The logs distributed with the paper come from the original verification runs. The Lean proof files are byte-identical to those checked versions.
 
 ### Initial project
 
@@ -84,6 +89,6 @@ python -B mutations.py
 
 With an existing checkout, pass the path to the prebuilt pinned Mathlib repository using the --mathlib option. This option works for both scripts. The --fresh flag includes transitive imports in the kernel replay. The recorded replay used four compilation jobs. The [mutation run](mutation-checks.txt) recompiled three unchanged modules and then tested five intentionally false variants in a temporary directory.
 
-To rebuild the manuscript or the [technical note](lemma18/note/Lemma-18-Moving-Boundary-Verification.tex), run XeLaTeX three times on the supplied source with Times New Roman and newtxmath installed. For a byte-level comparison before rebuilding, use SHA256SUMS at the package root.
+To rebuild the manuscript or the [original technical note](lemma18/note/Lemma-18-Moving-Boundary-Verification.tex), run XeLaTeX three times on the supplied source with Times New Roman and newtxmath installed. For a byte-level comparison before rebuilding, use SHA256SUMS at the package root.
 
 OpenAI models assisted with mathematical development, formalization, review and drafting.

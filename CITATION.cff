@@ -9,10 +9,10 @@ authors:
   - family-names: Schmidt
     given-names: Samuel
     affiliation: Vaionex Corporation and Cornell University
-version: 1.0.0
-date-released: 2026-12-17
+version: 1.1.0
+date-released: 2026-12-18
 repository-code: "https://github.com/Kohze/random-lacunary-codings"
-url: "https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0"
+url: "https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.1.0"
 preferred-citation:
   type: unpublished
   title: "A tail dichotomy for random lacunary codings"

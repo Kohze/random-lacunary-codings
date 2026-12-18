@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Moving boundaries in random lacunary codings}\fancyhead[R]{\small Verification note for Lemma 18}\fancyfoot[C]{\thepage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A discrete proof of the moving-boundary estimate},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={moving boundary, first passage, relative error, Ornstein-Uhlenbeck process, Lean}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-32pt}A discrete proof of the moving-boundary estimate\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026\vspace{-7pt}}
+
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+\maketitle
+\begin{center}\small Supplement to \emph{A tail dichotomy for random lacunary codings}, \S 9.1\end{center}
+\begin{abstract}
+We prove the uniform relative estimate of Lemma~18 directly for partial sums. A potential with unit drift in logarithmic time assigns an almost deterministic value to a first crossing. Two choices of its coefficient give upper and lower bounds on the surviving probability. The proof allows independent increments with different laws and windows as short as one unit of logarithmic time. A Lean formalization includes the reduction from random products.
+\end{abstract}
+
+\section*{1. The estimate}
+Let $Z_i$, $i\ge1$, be independent, centered, of variance one, with $|Z_i|\le R$ almost surely for a common finite $R$. Put $X_j=j^{-1/2}\sum_{i=1}^j Z_i$. Write $T=\log N$, $L=\log T$ and
+\[
+ C_*=2\log\frac{\log 2}{2\sqrt\pi},\qquad
+ u(s)=\sqrt{2\log s+\log\log s-2\log w(\log s)+C_*}.
+\]
+Assume that $w$ is eventually differentiable and satisfies $1\le w(x)\le C\log x$ and $|w'(x)|\le Cx^2$ for all sufficiently large $x$. In particular the hypotheses of the paper suffice.
+
+\begin{theorem}\label{main}
+Fix $0<c\le1$ and $K\ge0$. Uniformly for $cT\le a$, $a+1\le b\le T$ and deterministic $|\eps_j|\le K/L$,
+\[
+ \Prob\{X_j\le u(\log j)+\eps_j \text{ for every integer } \e^a\le j\le\e^b\}
+  =(1+o(1))\e^{-Q},\qquad Q=\frac1{\log2}\int_{\log a}^{\log b}w(v)\dd v.
+\]
+\end{theorem}
+
+For the paper take $a=r_1T$, $b=r_2T$. Its fixed positive lower bound on $r_2-r_1$ gives $b-a\ge1$ eventually. For independent scales in a common compact subinterval of $(0,\infty)$ with common logarithmic mean $\chi$ and variance $\tau^2>0$, take $\tau>0$ and $Z_i=(\log A_i-\chi)/\tau$. Then
+\[
+  \tau\sqrt j\, X_j=\log(A_1\cdots A_j)-\chi j,\qquad
+  \tau\sqrt j\,u(\log j)=g_w(j).
+\]
+The two endpoints of the integral become $L+\log r_i$. This proves the reduction to Theorem~\ref{main} with the exact closed window and either sign of the perturbation.
+
+{\small\textbf{Keywords.} Moving boundary, first passage, normalized sums, relative error, Lean.}
+
+\newpage
+\section*{2. A potential calibrated at the crossing}
+Write $\ell=\lceil\e^a\rceil$, $n=\lfloor\e^b\rfloor$, $s_j=\log j$, $b_j=u(s_j)+\eps_j$ and $h_j=1/(j+1)$. All estimates below are uniform in the stated range. The constants may depend on $c,C,K,R$ and on the fixed schedule. Define
+\[
+ F(0)=0,\qquad F'(x)=2\int_0^\infty \e^{xz-z^2/2}\dd z
+      =2\e^{x^2/2}\int_{-\infty}^x\e^{-y^2/2}\dd y .
+\]
+Thus $F''-xF'=2$. The first representation shows that $F',F'',F'''$ are positive and increasing by differentiation under the integral, justified on bounded $x$-intervals by Gaussian domination. For $U\ge1$ they are bounded on $(-\infty,2U]$ by
+$D_U=14(1+2U)^2\e^{(2U)^2/2}$, using the differential equation and its derivative at $2U$. Also $|F(x)|\le6|x|$ for $x\le0$.
+
+Set $S(x)=\int_0^x\e^{t^2/2}\dd t$. Since $F'(x)+F'(-x)=2\sqrt{2\pi}\,\e^{x^2/2}$, for $x>0$ we have
+\[
+  |F(x)-2\sqrt{2\pi}\,S(x)|\le6x,\qquad
+  \left|x\e^{-x^2/2}S(x)-1\right|\le4/x^2 .
+\]
+For the second estimate, integrating the derivative of $\e^{t^2/2}$ gives
+\[
+ x\e^{-x^2/2}S(x)=1-\e^{-x^2/2}
+    +\int_0^x (x-t)\e^{-(x-t)(x+t)/2}\dd t .
+\]
+The last term is at most $\int_0^\infty y\e^{-xy/2}\dd y=4/x^2$, while $\e^{-x^2/2}\le2/x^2$.
+
+Put $\lambda(s)=w(\log s)/(s\log2)$ and $\lambda_j=\lambda(s_j)$. On $[cT,T]$, $\log s=L+O(1)$ and $u(s)^2=2\log s+O(\log L)$. The choice of $C_*$ gives the identity
+\[
+  2\sqrt{2\pi}\,\lambda(s)\e^{u(s)^2/2}=\sqrt{2\log s}.
+\]
+Consequently if $|x-u(s)|\le(K+1)/L$, then uniformly
+\begin{equation}\label{cal}
+ \lambda(s)F(x)=1+O(L^{-1/2}).
+\end{equation}
+Indeed $x^2-u(s)^2=O(L^{-1/2})$, $\sqrt{2\log s}/x=1+O(\log L/L)$, and $\lambda(s)x=O(\sqrt L\log L/T)$. In particular, writing $v=\sqrt L$ and $U=3\sqrt L$, we have $v\le b_j\le U$ and $F(b_j)\le2T$ since $\lambda_j\ge1/T$.
+
+\paragraph{Where a crossing can occur.}
+Suppose $X_j\le b_j$ but $X_{j+1}>b_{j+1}$. Then
+\[
+   b_{j+1}<X_{j+1}\le b_j+2R\sqrt{h_j}.
+\]
+Indeed $X_{j+1}=\sqrt{1-h_j}X_j+\sqrt{h_j}Z_{j+1}$ and $|X_j|\le R\sqrt j$. The unperturbed boundary moves slowly because
+\[
+  2s u(s)u'(s)=2+1/\log s-2w'(\log s)/w(\log s)=O(L^2).
+\]
+In particular $|u'|\le1$ eventually. Hence $|u(s_{j+1})-u(s_j)|\le1/j$, and $1/\ell+2R/\sqrt\ell\le1/L$ eventually. We obtain
+\[
+ u(s_j)-(K+1)/L\le X_{j+1}\le u(s_j)+(K+1)/L.
+\]
+This verifies \eqref{cal} at the crossing with $s=s_j$. No control of successive differences of $\eps_j$ is needed.
+\newpage
+\section*{3. Surviving mass and the first exit}
+Let $H_j=\{X_i\le b_i,\ \ell\le i\le j\}$, $p_j=\Prob(H_j)$ and $m_j=\E[\ind_{H_j}F(X_j)]$. Write $E=\e^{-v^2/(4R^2)}$. We use
+\[
+ 1-p_\ell\le E,\qquad |m_j|\le B:=12+6v\e^{v^2/2}+2TE .
+\]
+Indeed $\E X_j^2=1$ and $\Prob(X_j>v)\le E$. For the latter, convexity bounds the moment generating function of $Z_i$ by $\cosh(tR)\le\e^{t^2R^2/2}$, and exponential Markov gives even $\e^{-v^2/(2R^2)}$. Split the potential at $0$ and $v$. On the negative half-line use $\E|X_j|\le1$, on $[0,v]$ use $F(v)\le6v\e^{v^2/2}$, and on $H_j\cap\{X_j>v\}$ use $F(b_j)\le2T$.
+
+\paragraph{Drift before removing exits.}
+Put $d_j=\E[\ind_{H_j}(F(X_{j+1})-F(X_j))]$. Then
+\begin{equation}\label{drift}
+ |d_j-h_jp_j|\le h_j/T \qquad (\ell\le j<n)
+\end{equation}
+for large $T$. To see this, condition on the variables through $j$ and write $x=X_j$, $h=h_j$, $\alpha=1-\sqrt{1-h}$. The displacement $\Delta=-\alpha x+\sqrt h Z_{j+1}$ has conditional moments $-\alpha x$ and $h+\alpha^2 x^2$. Here $\alpha\le h$ and $2\alpha-h=\alpha^2$. On $H_j$, $|\Delta|\le2R\sqrt h$ and the segment ends no higher than $2U$ for large $T$. Taylor expansion and $F''-xF'=2$ give conditional drift
+\[
+ h+\tfrac12\alpha^2\{x^2F''(x)-xF'(x)\}+O(D_U R^3 h^{3/2}).
+\]
+After integration over $H_j$ the middle term is $O(D_U h^2)$. Since $D_U$ grows at most polynomially in $T$ whereas $\sqrt\ell\ge\e^{cT/2}$, this gives \eqref{drift}.
+
+\paragraph{The cancellation.}
+Write $o_j=\E[\ind_{H_j\setminus H_{j+1}}F(X_{j+1})]$. Then $m_{j+1}=m_j+d_j-o_j$. Choose $\rho=O(L^{-1/2})$ positive so that $|\lambda_j F(X_{j+1})-1|\le\rho/2$ on each exit, using \eqref{cal}. For each $\sigma\in\{-1,1\}$ put $\theta_j=(1-\sigma\rho)\lambda_j$. For $\rho\le1$,
+\[
+  \sigma\{\theta_j o_j-(p_j-p_{j+1})\}\le0.
+\]
+This is the sign needed when propagating $y_j=\sigma(p_j-\theta_jm_j)$. More precisely, the exact identity is
+\begin{align*}
+ \sigma\big[y_{j+1}-(1-\theta_jh_j)y_j\big]
+  &= \theta_j o_j-(p_j-p_{j+1})-\theta_j(d_j-h_jp_j)\\
+  &\quad -(\theta_{j+1}-\theta_j)m_{j+1}-\theta_j^2 h_jm_j .
+\end{align*}
+Multiplying by $\sigma$, using the sign of the exit term and applying \eqref{drift} gives
+\begin{equation}\label{step}
+ y_{j+1}\le (1-\theta_jh_j)y_j+
+       \theta_jh_j/T+\bigl(|\theta_{j+1}-\theta_j|+\theta_j^2h_j\bigr)B .
+\end{equation}
+The term $\theta_j^2h_j B$ pays for replacing $p_j$ by $p_j-\theta_jm_j$ in the drift. This avoids dividing by a survival probability that may tend to zero.
+
+For $\sigma=1$ the exit value has been discounted enough that $\theta_j F(X_{j+1})\le1$ on every exit. This gives an upper estimate of surviving mass. For $\sigma=-1$ the inequality reverses and gives the lower estimate. In each case the remaining cost depends only on the unconditional bound $B$ and deterministic coefficients.
+
+\newpage
+\section*{4. From the product to relative error}
+There are fixed $M,D>0$ such that on $[cT,T]$
+\[
+  0\le\lambda\le A=\frac{M\log L}{T},\qquad
+  |\lambda'|\le J=\frac{DL^2}{T^2}.
+\]
+Indeed $\lambda'(s)=(w'(\log s)-w(\log s))/(s^2\log2)$. Also $h_j\le s_{j+1}-s_j\le 1/j\le2h_j$, so $\sum_{\ell\le j<n}h_j\le T$ and $|\lambda_{j+1}-\lambda_j|\le2Jh_j$.
+
+The factors in \eqref{step} are in $[0,1]$ for large $T$. Iteration, including the possible initial failure and both endpoint potential terms, gives for either sign
+\[
+ \sigma\left\{p_n-\prod_{j=\ell}^{n-1}(1-\theta_j h_j)\right\}\le
+ \mathcal E:=E+4AB+\{2A/T+(4J+4A^2)B\}T .
+\]
+In particular $B=O(1+\sqrt{LT}+T^{1-1/(4R^2)})$. Since $Q\le AT=M\log L$ by the change of variables $v=\log s$, we have $\mathcal E\e^Q=o(1)$. Every term in $\mathcal E$ decays at least as a fixed negative power of $T$ times a polynomial in $L$, whereas $\e^Q$ is at most a fixed power of $L$.
+
+For clarity, the quadrature error obeys
+\[
+ \left|\sum_{j=\ell}^{n-1}\lambda_j h_j-Q\right|
+ \le \frac{3A+(J+A)T}{\ell}=o(1),\qquad Q=\int_a^b\lambda(s)\dd s .
+\]
+The two discarded end intervals have total length at most $2/\ell$. On a full cell of length $\Delta_j=s_{j+1}-s_j$ the variation costs at most $J\Delta_j^2$, and $0\le\Delta_j-h_j\le h_j/j$. Summing gives the displayed bound. Thus $\sum\theta_j h_j=Q+o(1)$ since $\rho Q=O(\log L/\sqrt L)$. Also $\sum (\theta_jh_j)^2\le2A\sum\theta_jh_j=o(1)$. Expanding the logarithm gives
+\[
+  \prod_{j=\ell}^{n-1}(1-\theta_jh_j)=\e^{-Q}(1+o(1))
+\]
+uniformly for both signs. The two inequalities for $p_n$ finish the proof.\hfill$\square$
+
+\paragraph{Formal scope.}
+The accompanying Lean project proves Theorem~\ref{main} in \code{lemma18\_direct} and the paper's multiplier statement in \code{lemma18\_scales}. It uses a discrete potential argument throughout. Verification covers the estimate itself. The Brownian construction in the original proof and the rest of the paper lie outside this certificate.
+
+{\small\textbf{Source.} R.~Gounder and S.~Schmidt, \href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.0.0}{\emph{A tail dichotomy for random lacunary codings}}, version 1.0.0, Lemma~18. Formalization in Lean 4.34.1 with mathlib. AI assisted with proof development, verification and drafting.}
+\end{document}

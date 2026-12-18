@@ -1,0 +1,116 @@
+name = "lacunary_moving_boundary"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "BarrierModulus"
+
+[[lean_lib]]
+name = "CalibratedWindow"
+
+[[lean_lib]]
+name = "CycleError"
+
+[[lean_lib]]
+name = "CyclePaths"
+
+[[lean_lib]]
+name = "DiscreteBudget"
+
+[[lean_lib]]
+name = "DiscreteLemma18"
+
+[[lean_lib]]
+name = "ExitCalibration"
+
+[[lean_lib]]
+name = "ExitFlux"
+
+[[lean_lib]]
+name = "ExpectedGenerator"
+
+[[lean_lib]]
+name = "KilledWalk"
+
+[[lean_lib]]
+name = "LocalGenerator"
+
+[[lean_lib]]
+name = "LogProducts"
+
+[[lean_lib]]
+name = "LossData"
+
+[[lean_lib]]
+name = "LossLimits"
+
+[[lean_lib]]
+name = "ModerateTail"
+
+[[lean_lib]]
+name = "OUPotential"
+
+[[lean_lib]]
+name = "PotentialCore"
+
+[[lean_lib]]
+name = "PotentialMono"
+
+[[lean_lib]]
+name = "ScaleBarrier"
+
+[[lean_lib]]
+name = "ScaleIntegral"
+
+[[lean_lib]]
+name = "ScalePassage"
+
+[[lean_lib]]
+name = "ScaleTail"
+
+[[lean_lib]]
+name = "ScheduleBounds"
+
+[[lean_lib]]
+name = "ScheduleData"
+
+[[lean_lib]]
+name = "ShiftKernel"
+
+[[lean_lib]]
+name = "SmallJump"
+
+[[lean_lib]]
+name = "StoppedProduct"
+
+[[lean_lib]]
+name = "TickLocal"
+
+[[lean_lib]]
+name = "TickQuadrature"
+
+[[lean_lib]]
+name = "WalkAssumptions"
+
+[[lean_lib]]
+name = "WalkDrift"
+
+[[lean_lib]]
+name = "WalkEvent"
+
+[[lean_lib]]
+name = "WalkState"
+
+[[lean_lib]]
+name = "WindowSqueeze"
+
+[[lean_lib]]
+name = "WindowUniform"
+
+[[lean_lib]]
+name = "Audit"
