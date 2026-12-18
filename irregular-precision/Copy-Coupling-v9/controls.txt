@@ -1,0 +1,6 @@
+﻿4356 exact ordered pairs checked with 66 equal and 60 disjoint.
+Matching both separate bit marginals can still leave joint mismatch 1/2.
+576 two-date table experiments passed, covering all four masks, mismatches and channel zeros.
+65536 observation masks checked for disjoint ranks and distinct score and Gaussian indices.
+Early-block counterexample checked on the full open rectangle by rational endpoint bounds.
+10925 exact signed pairs of mesh roundings checked.

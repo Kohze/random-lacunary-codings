@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovery of limiting log positions from irregular observations},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Conditional tail recovery}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}Recovery of limiting log positions\\[2pt]from irregular observations\\[3pt]{\large A finite-grid argument for random products}}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Recovery supplement $\cdot$ Version 6}\end{center}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\score}{\mathcal S}
+\begin{abstract}
+On the divergent side of the masked Gaussian series test, every almost surely convergent centered log position is measurable in the completed output tail on almost every report fiber. The proof separates rational competitors by finitely many translations and estimates the remaining likelihoods by averaging over two fresh multipliers. For countable coordinate reports with summable squared reset widths, we prove that the conditional-mean correction converges and that the recovered limit has a conditional density, even for a fixed initial point. In this case the limit generates the entire completed output tail. We also give a sufficient condition for tail triviality in terms of the sum of cubed cell probabilities.
+\end{abstract}
+\noindent\textbf{Keywords}\quad random products, Hellinger affinity, likelihood ratios, irregular observations, Lean 4
+
+\section{Model and test}
+Write $S_i=\sum_{h=1}^i\log A_h$, $R_i=\exp S_i$, $x=\exp w$ and $P_i=xR_i$.
+The multipliers are independent with common bounded density on a compact subinterval of $(0,\infty)$ and $\chi=\E\log A_1>0$. The independent initial log point $w$ is bounded below almost surely. Section~10 assumes it is bounded on both sides. Fix any deterministic set $O\subseteq\N$ of observed dates.
+
+A finite half-open interval partition of $[0,1)$ assigns a probability vector $f(u)$ on a finite alphabet to the fractional part of $u$. Assume $f$ is nonconstant. Distinct intervals may have identical rows. Let $\pi=\int_0^1 f(u)\dd u$ be positive on the alphabet. Given the trajectory, the observed $Y_i$ are independent with laws $f(P_i)$ for $i\in O$. Put
+\[
+ L(u,y)=f(u)_y/\pi_y,\qquad I=\int_0^1\sum_y f(u)_y\log L(u,y)\dd u
+\]
+with zero contributions at zero mass. For $W(j,t)=O\cap(j,t]$, put $N(j,t)=|W(j,t)|$. A candidate $Z$ on a finite set $s\subseteq O$ passes the test from date $m$ if $L(Z_i,Y_i)>0$ on $s$ and
+\begin{equation}\label{eq:test}
+ \left|\sum_{i\in W(h,u)}\big(\log L(Z_i,Y_i)-I\big)\right|
+ \le \sqrt{D\,N(h,u)\log u}
+\end{equation}
+whenever $h<u$, $u\ge m$ and $W(h,u)\subseteq s$. Only whole observed windows are tested. The recovery theorem is stated in Section~10.
+\newpage
+\section{Uniform exclusion}
+For $n\in\N$ write $a=1/(n+2)$. We use the following closed conditions on a separated coefficient $v$:
+\begin{equation}\label{eq:apart}
+ 2ax\le v,\qquad 2av\le x,\qquad |v-x|\ge 3ax .
+\end{equation}
+Every $v>0$ different from $x$ satisfies these conditions strictly for some $n$, as does an entire neighborhood of that $v$.
+\begin{theorem}\label{thm:main}
+There are positive constants $D$, $B_k$ and $C_{k,n}$ such that almost surely both assertions hold.
+\begin{enumerate}
+\item For every sufficiently late $m$ the true phases pass the test from $m$ on every finite $s\subseteq O\cap[m,\infty)$.
+\item For each $k,n\in\N$ there is a finite random $J$ such that the following holds simultaneously for all $J\le j<t$ with $N(j,t)\ge C_{k,n}\log t$. Suppose $s$ contains $W(j,t)$ and $Z$ passes the test from $j$ on $s$. If $Z_i=vR_i$ throughout $W(j,t)$ and \eqref{eq:apart} holds, then
+\begin{equation}\label{eq:gap}
+ |p x+q v|>R_t^{-1}t^{-B_k}
+ \quad\text{for every } (p,q)\in\mathbb Z^2\setminus\{(0,0)\},
+ \qquad |p|,|q|\le t^k .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+Here $J$ can depend on the realization and on $k,n$. The sets, windows and coefficients in part 2 may depend on the realization. The mask $O$ is fixed throughout. No assertion of existence of qualifying windows is needed.
+
+\subsection*{Why the true path passes}
+Use the output coupling in the companion Gaussian series test. It realizes the log scores on the observed dates together with independent copies of the information variable $\log L(U,Y)$, where $U$ is uniform and $Y$ has conditional law $f(U)$. The sum of the mismatch probabilities is finite. These copies are bounded almost surely because the alphabet and set of rows are finite and the information variable is sampled only at positive entries.
+
+For large enough $D$, the bounded-variable exponential estimate gives a failure probability at most $2u^{-4}$ for each nonempty deterministic window ending at $u$ in the independent model. There are at most $u$ starts. Summation over $u$ gives simultaneous control eventually. Deleting through the last mismatch transfers the estimate to every window contained in the tested set. At each observed date, a zero entry under the true conditional law occurs with probability zero. This proves part 1.
+
+\subsection*{Reading the conclusion}
+Take a window ending at $t$ with at least $C_{k,n}\log t$ observed letters. Even if the candidate is chosen by searching a grid after seeing all the data, it cannot pass the test with $v$ in any interval of radius $R_t^{-1}t^{-B_k}/q$ around $px/q$ for positive integers $p,q\le t^k$, provided \eqref{eq:apart} holds. For a slow-growing count of observations the size condition can fail. The theorem makes no prediction on those windows.
+
+\newpage
+\section{A finite translation argument}
+\begin{lemma}\label{lem:shift}
+Fix $0<a\le d<1$. For $T$ sufficiently large and every $a\le r\le d$, a fresh multiplier $A$ satisfies
+\[
+ \Prb\{f(rTA)\ne f(TA)\}\ge \kappa
+\]
+for some $\kappa>0$ independent of $T,r$.
+\end{lemma}
+\begin{proof}
+For every $u,v\in\R$ there is a shift $h$ with $f(u+rh)\ne f(v+h)$. Otherwise $f$ is invariant under the contraction $z\mapsto u+r(z-v)$ with fixed point $z_0=(u-rv)/(1-r)$. For any $y>0$,
+\[
+ f(z_0+y)=f(z_0+r^my)=f(z_0)
+\]
+for sufficiently large $m$, by constancy to the right. Periodicity then forces constancy everywhere. After increasing a distinguishing shift slightly, both arguments lie in interval interiors. The inequality persists in a neighborhood of $(u,v,r)$. Compactness of $[0,1]^2\times[a,d]$ and periodicity give a finite set $F$ of shifts working for all triples.
+
+Choose a compact $K$ of positive length on which the multiplier density is at least $c>0$ almost everywhere. Such a set exists by taking a positive level set and using inner regularity. Choose an open $U\supseteq K$ with $|U\setminus K|<|K|/(2|F|)$. For large $T$, $K+h/T\subset U$ for every $h\in F$. Set $E=\{z:f(rTz)\ne f(Tz)\}$. For each $z\in K$, applying the shift property at $(rTz,Tz,r)$ gives some $h\in F$ with $z+h/T\in E\cap U$. Translation invariance gives
+\[
+ |K|\le |F|\big(|E\cap K|+|U\setminus K|\big).
+\]
+Integration over $E\cap K$ gives the result. No interval of uniform positive density is required.
+\end{proof}
+
+\subsection*{From a disagreement to a probability bound}
+For rows $P,Q$ set $H(P,Q)=\tfrac12\sum_y(\sqrt{P_y}-\sqrt{Q_y})^2$. The affinity $\sum_y\sqrt{P_yQ_y}=1-H(P,Q)$ is at most $\exp(-H(P,Q))$. There are finitely many distinct rows, so $1-\exp(-H)$ has a positive minimum over unequal pairs. Lemma~\ref{lem:shift} yields for some $c_0>0$ and $T_0<\infty$,
+\[
+ \E\exp\{-H(f(rTA),f(TA))\}\le \exp(-c_0),\qquad T\ge T_0 .
+\]
+This is the only one-step separation estimate needed below. It accommodates repeated rows, as well as zeros in either probability vector.
+\newpage
+\section{Rational comparison and boundary control}
+Fix $k,n$, set $d=1-a$, and let $\mathcal Q_t$ consist of ratios $\alpha=p/q$ with $1\le p,q\le t^k$ and $\min(\alpha,\alpha^{-1})\in[a,d]$. There are at most $t^{2k}$ such numbers. For a fixed window $W=W(j,t)$ of size $N$ compare $P_i$ to $\alpha P_i$. Put $T_i=\max(1,\alpha)P_{i-1}$ for $i\ge1$.
+
+\subsection*{Score comparison}
+Consider the event that $T_i\ge T_0$ and both likelihoods are positive throughout $W$, and that the true log score exceeds the competing log score by at most $2h$. Given the full multiplier trajectory and initial point, its probability is at most
+\[
+ \exp(h)\prod_{i\in W}\ind_{\{T_i\ge T_0\}}
+ \exp\{-H(f(P_i),f(\alpha P_i))\}.
+\]
+Indeed, use Markov's inequality on the product of square roots of competing likelihood divided by true likelihood, assigning zero on impossible letters. The conditional expectation factors into affinities. Integrating the multipliers in reverse order of the selected dates bounds the unconditional probability by $\exp(h-c_0N)$. At each date the guard depends only on past multipliers and the initial point. Unobserved dates between selected ones create no additional factor.
+
+Take $h=\sqrt{DN\log t}$. For $N\ge C_{k,n}\log t$ with $C_{k,n}$ large enough, the bound is at most $t^{-(2k+3)}$. Summing over starts and ratios costs at most $t^{2k+1}$. Thus the events are absent eventually almost surely. Positive drift gives $P_{i-1}\to\infty$ almost surely and removes all guards on late windows.
+
+\subsection*{Why a nearby phase gives exactly the same row}
+Put $U_i=x\prod_{h=2}^i A_h$. Conditional on $w$ and all multipliers except $A_1$, write $\alpha P_i=\alpha U_i A_1$. For any endpoint $b$ of the partition and any $u\ge1$, folding the bounded density gives
+\[
+ \Prb\{|\{u A_1\}-b|\le\eta\}\le 2(M+1)\|\rho\|_\infty\eta ,
+\]
+where $M$ bounds the multiplier above, $\rho$ is its density and the inner braces denote fractional part. Let $L_0=1+2(M+1)\|\rho\|_\infty$ and $\eta_t=1/(L_0t^{2k+3})$. Sum this bound over $1\le i\le t$, $\alpha\in\mathcal Q_t$ with $\alpha U_i\ge1$, and the finitely many endpoints. The resulting series converges. Since $aU_i\to\infty$, eventually every such proxy at every sufficiently late $i\le t$ keeps the same row under perturbations of size at most $\eta_t$.
+\newpage
+\section{From windows to integer relations}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 2]
+Almost surely for all sufficiently large $t$ and all $i\le t$,
+\[
+ S_i-S_t\le K\log t
+\]
+with deterministic $K>0$. This follows from the all-interval estimate for the bounded log multipliers, using a drift error of $\chi/4$. Set $B_k=K+2k+4$ and $\delta_t=R_t^{-1}t^{-B_k}$. Eventually $\delta_t<ax$. Suppose \eqref{eq:gap} fails. Equation~\eqref{eq:apart} implies that $p,q$ are both nonzero. The reverse triangle inequality gives
+\[
+ \alpha=|p|/|q|,\qquad |v-\alpha x|\le\delta_t/|q|\le\delta_t .
+\]
+Then $\alpha\ge a$ and $a\alpha\le1/2+a^2\le1$. Also $|\alpha-1|\ge2a$. If $\alpha>1$, use $(1+2a)(1-a)\ge1$. Thus $\alpha\in\mathcal Q_t$. Throughout the window, for $t\ge L_0$,
+\[
+ |Z_i-\alpha P_i|\le R_i\delta_t\le t^{-(2k+4)}\le\eta_t .
+\]
+The rational proxy has exactly the candidate rows. Both the true and proxy likelihoods are positive there, and the two tests bound their log score difference by $2\sqrt{DN(j,t)\log t}$. This contradicts the simultaneous score comparison. Intersect the full-measure events over the countably many $k,n$.
+\end{proof}
+
+\subsection*{How the estimate will be used}
+The coefficient $v$ can be a rounded grid value. Exact agreement of rows between the candidate and a second physical sample then transfers the score test without enlarging the phase intervals. The coefficient only has to remain fixed during the window used in Theorem~\ref{thm:main}. A global list of overlapping records requires a separate argument to find such windows.
+
+The lower bound in \eqref{eq:gap} is measured at the end of the window. With a further delay before the next tested observation, the positive log drift magnifies this bound. Section~6 chooses the delay so that the multiplied integer gap exceeds any fixed power of the epoch scale. This leaves the two most recent multipliers free for integration, even if both dates are observed.
+
+The true law and the output reference law play different roles here. The reference law averages a single likelihood ratio to one. The physical law instead gives an inner product of two probability rows, weighted by reciprocal reference masses. It can exceed one. Sections~7 and~8 bound the accumulated excess under the physical law.
+\newpage
+\section{Application to lists with overlapping records}
+For epoch $\ell$ let $T=2^\ell$ and $h=\lceil T^{1/8}\rceil$. The grid in the coupling supplement has a terminal record and at most $J_0(\ell+1)$ earlier records. Each active record selects the observed dates in an interval $(u,v]$ with integer endpoints, with $v<(H_0+1)T$. The union $s$ consists of dates at least $m$. At each selected date $i$ the decoder uses the terminal record if available, and otherwise a fixed choice from the eligible records. Denote the resulting coefficient by $v_i>0$. The predicted phase is $Z_i=v_i R_i$.
+
+Take the set $F$ of all left and right endpoints, including inactive records. For $i\in s$ with $i>m$ set
+\[
+ j_i=\max(\{m\}\cup\{u\in F:u<i\}).
+\]
+No boundary lies strictly between $j_i$ and $i$. Thus on the entire observed window $W(j_i,i)$ membership in each record agrees with membership at $i$. The same choice is made throughout, even for overlapping or repeated records. Retain precisely those $i>m$ in $s$ for which $N(j_i,i-h)\ge h$.
+
+\begin{corollary}
+At most $1+(2(J_0(\ell+1)+1)+1)\,2h$ dates of $s$ are discarded. Fix $n$ as in \eqref{eq:apart} and any nonnegative integer exponents $d,L$. Almost surely for all sufficiently late $m$ and then all sufficiently large $\ell$, every grid candidate passing the test from $m$ satisfies
+\[
+ R_{i-2}|px+qv_i|>T^L
+ \quad (0<|p|+|q|,\quad |p|,|q|\le T^d,\quad p,q\in\mathbb Z)
+\]
+at every retained $i$ satisfying \eqref{eq:apart} with $v=v_i$.
+\end{corollary}
+\begin{proof}
+Allow one date for $m$. Group the remaining discarded dates by $j_i$. In each nonempty group let $u$ be its largest date. Fewer than $h$ group members lie at or before $u-h$ and at most $h$ lie after. There are at most $1+|F|$ groups.
+
+At a retained date put $t=i-h$. Then $t\ge h$, $t^{8d}\ge T^d$ and eventually $h\ge C_{8d,n}\log t$. The test from $m$ is valid from $j_i\ge m$. Apply Theorem~\ref{thm:main} with $k=8d$ to $W(j_i,t)$. The all-interval estimate gives
+\[
+ S_{i-2}-S_t\ge (3\chi/4)(h-2)-K\log i .
+\]
+For fixed $L$, the right side eventually exceeds $B_{8d}\log t+L\log T$ because $i<(H_0+1)T$. Multiplication of \eqref{eq:gap} by $R_{i-2}$ proves the claim.
+\end{proof}
+The formal bounds are \code{lost_dates} and \code{high_modes}. The latter places the estimate two steps before the observation, leaving both fresh multipliers available for averaging.
+\newpage
+\section{The two-phase integral}
+Let $A$ and $U$ be independent fresh multipliers, with common law $\mu$, density $\rho$ and support in $[\lambda,\Lambda]\subset(0,\infty)$. For real phases $u,v$ define
+\[
+ G(u,v)=\sum_y f(u)_y L(v,y)
+       =1+\sum_y\pi_y F_y(u)F_y(v),\qquad F_y(u)=L(u,y)-1 .
+\]
+The identity uses only normalization. Each $F_y$ is a bounded periodic step function of mean zero. Also $0\le G\le M_0$ with $M_0=1+\sum_y\pi_y^{-1}$.
+
+\begin{lemma}\label{lem:avg}
+Suppose $T\ge1$ is an integer, $T^{20}\lambda\ge1$, and $a,b\ge T^{20}$ satisfy
+\[
+ |pa+qb|>T^{20}\qquad(0<|p|+|q|,\quad |p|,|q|\le T^4,\quad p,q\in\mathbb Z).
+\]
+Then $\E_U[(\E_A G(aUA,bUA)-1)_+]\le C_*/T^2$, with $C_*$ independent of $T,a,b$.
+\end{lemma}
+\begin{proof}
+Fix $F=F_y$ and write $P$ for its Fourier sum through $N=T^4$. Integrating each step gives $|\widehat F(p)|\le C/|p|$ for $p\ne0$. Parseval and $\sum_{p>N}p^{-2}\le 1/N$ imply
+\[
+ \|P-F\|_{L^2[0,1]}^2\le 2C^2/N,\qquad \|P\|_2\le\|F\|_2 .
+\]
+For any periodic $g$ and $d\ge1$, covering $[0,d\Lambda]$ by unit periods gives
+\[
+ \E|g(dA)|^2\le\|\rho\|_\infty(\Lambda+1)\|g\|_2^2.
+\]
+For $U$ in the support, $aU,bU\ge1$. Replacing both factors of $F(aUA)F(bUA)$ by $P$ therefore changes its expectation over $A$ by $O(T^{-2})$, uniformly in $U$. Indeed expand the difference as $(P-F)P+F(P-F)$ with the respective arguments and apply Cauchy--Schwarz, or Young's inequality at scale $T^2$.
+
+Write $\psi(s)=\E\exp(2\pi\mathrm i s A)$. Each surviving mode pair contributes a bounded coefficient times $\psi((pa+qb)U)$. For $c\ne0$, scaled Plancherel gives
+\[
+ \E_U|\psi(cU)|^2\le \|\rho\|_\infty\,\|\rho\|_2^2/|c|.
+\]
+The first absolute moment is thus $O(T^{-10})$ for each pair. There are $4T^8$ pairs because the zero coefficient vanishes. Summing and then averaging over the finite alphabet proves the bound.
+\end{proof}
+\newpage
+\section{Dependence across consecutive dates}
+Fix a grid list and all its digits. Conditional on the initial point $x$, the coefficients $v_i$ and retained dates are deterministic. At a retained date $i\ge2$ put
+\[
+ a_i=xR_{i-2},\quad b_i=v_i R_{i-2},\qquad
+ G_i=\ind_{\mathcal H_i}G(xR_i,v_iR_i),
+\]
+where $\mathcal H_i$ is the event that $(a_i,b_i)$ meets the size and integer inequalities of Lemma~\ref{lem:avg}. The guard is determined at time $i-2$. In Section~6 the choices $d=4$ and $L=20$ ensure these conditions for separated coefficients, including the size bounds by taking $(p,q)=(1,0),(0,1)$.
+
+\begin{lemma}\label{lem:prod}
+Write $\sF_i=\sigma(A_1,\ldots,A_i)$. Let $0\le G_i\le M_0$ be adapted, $M_0\ge1$, and set $H_i=(\E[G_i\mid\sF_{i-1}]-1)_+$. Suppose $\E[H_i\mid\sF_{i-2}]\le\eta$ at every selected date. For any fixed finite $s\subseteq\{2,3,\ldots\}$ of such dates,
+\[
+ \E\prod_{i\in s} G_i\le (1+M_0\eta)^{|s|}.
+\]
+\end{lemma}
+\begin{proof}
+Put $P_s=\prod_{j\in s}G_j$. For $s$ nonempty take $i=\max s$, $s'=s\setminus\{i\}$ and $s''=s'\setminus\{i-1\}$. Then
+\[
+ \E P_s\le \E P_{s'}+\E[P_{s'}H_i]
+          \le \E P_{s'}+M_0\eta\,\E P_{s''}.
+\]
+Indeed $P_{s'}\le M_0 P_{s''}$, and $P_{s''}$ is measurable at time $i-2$. The argument includes $i-1\notin s'$. Induct on the cardinality, beginning with $P_\varnothing=1$.
+\end{proof}
+
+For the guarded factors above, Lemma~\ref{lem:avg} gives $\eta=C_*/T^2$. In particular the estimate needs no independence between the preceding likelihood and $H_i$. The retained set $s_*$ has at most $(H_0+1)T$ elements. It follows that
+\[
+ \E P_{s_*}\le \exp\big((H_0+1)M_0C_*/T\big)\le C_1.
+\]
+This argument uses no pointwise decay rate for a Fourier transform at a single large frequency. The two-step average is essential to the estimate proved here. Conditional independence of the output letters now identifies this product expectation with the expectation of the guarded product of the candidate likelihood ratios. Its bound is uniform in the initial point, so it survives integration against the prior.
+\newpage
+\section{Summing over the grid}
+Use the grid of Section~14 of the coupling supplement. A list fixes its block indices, endpoints and nonnegative integer log slabs. For the terminal endpoint $t$ and earlier endpoints $u_k$ write
+\[
+ D_{\rm mesh}=p_t+\sum_k(p_{u_k}-g(s_{k+1}))_+ .
+\]
+Here $s_k$ denotes the $k$th reset date, starting with $s_0$. Each list has at most $\exp(D_{\rm mesh}+O((\ell+1)^2))$ choices of mesh digits. The number of lists is at most $\exp(O((\ell+1)^2))$. The price depends on the list. Summing the digit count with the weight for that same list gives
+\[
+ \sum_{\ell\ge0}\ \sum_{\text{codes at }\ell}
+ \exp\{-D_{\rm mesh}-T^{9/20}/4\}<\infty .
+\]
+Indeed the inner sum is at most $\exp(C(\ell+1)^2-2^{9\ell/20}/4)$. No common price for all lists is needed.
+
+For each fixed deletion $m\ge2$ test the event that every retained guard holds, every retained likelihood is positive, and the sum of the retained log likelihood ratios is at least $D_{\rm mesh}+T^{9/20}/4$. By Section~8 and Markov's inequality the probability is at most $C_1$ times the displayed weight, once $T^{20}\lambda\ge1$. By Borel--Cantelli and countability of $m$, almost surely for every such deletion, eventually no code meets these requirements.
+
+\begin{proposition}[Uniform exclusion]\label{prop:ex}
+With probability one, for every $d\ne w$ there is $\varepsilon>0$ such that for all sufficiently late $m$ and then all sufficiently large epochs no code has all three properties below.
+\begin{enumerate}
+\item Its decoded log coefficients lie within $\varepsilon$ of $d$ on $s$.
+\item The predicted phases pass the test from $m$ on $s$.
+\item The total score on $s$ is at least $D_{\rm mesh}+T^{9/20}/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose $n$ in \eqref{eq:apart} for a whole neighborhood of $\exp d$. Section~6 supplies all retained guards. Each discarded log ratio is at most $M_0$. The bound in Section~6 puts their total contribution below $T^{9/20}/4$ eventually since $(\ell+1)T^{1/8}=o(T^{9/20})$. The three properties would then force an event already excluded. All full-measure restrictions were taken before choosing $d$.
+\end{proof}
+\newpage
+\section{Conditional recovery}
+Use the masked Gaussian series $\mathcal D$ and the numerical hypotheses of Sections~11 and~16 of the coupling supplement, with the nonconstant row model of Section~1 here. In particular $|w|\le W$ almost surely, $\sigma^2=\Var(\log A_1)>0$, the reset dates $s_k$ increase strictly, $s_0>0$, $g$ is nondecreasing along them, and $g(j)\le\gamma j$ with $0\le\gamma<\chi$. For a log score bound $M\ge0$ with $M\ge\log(1/\pi_y)$ for all $y$, the calendar parameter satisfies
+\[
+ 0<\delta<1/4,\qquad 4\delta(1+\chi+M)<\chi-\gamma .
+\]
+Assume $\mathcal D=\infty$. On the multiplier support, the fibers of a measurable report into a standard Borel space have coordinate diameters at most $C\exp(-g(j))$ at resets and $C\exp(-\Gamma j)$ elsewhere, with $C>0$ and $\Gamma>\chi$. Letters outside $O$ may be independent dummy letters with prescribed laws as in the companion model.
+
+\begin{theorem}[Recovery on almost every report fiber]\label{thm:rec}
+There is a regular conditional law $K_r$ of the full physical path given the report such that for almost every report $r$ the following holds. Let $c_j$ be any real sequence and $Z$ any real measurable path variable with
+\[
+ w+S_j-c_j\longrightarrow Z\qquad K_r\text{-almost surely}.
+\]
+Then for every Borel $E\subseteq\R$ there is an event $U$ in the completed output tail under the output marginal of $K_r$ with $\{Z\in E\}=\{Y\in U\}$ modulo $K_r$-null sets.
+\end{theorem}
+The centering is the same for every path on the fixed fiber and can vary from fiber to fiber. The exceptional set of reports is chosen before $c,Z,E$.
+
+\begin{proof}
+Disintegrate the probability-one conclusions of Sections~2 and~9 and the path properties of Sections~13--16 of the companion. Use Section~9 with the fixed grid constants supplied by those path estimates. For two typical paths with the same report and the same output suffix use primes for the second one. Their relative displacement satisfies
+\[
+ D_j=w'+S'_j-S_j\longrightarrow d=w+Z'-Z.
+\]
+Suppose $Z'\ne Z$. Choose the neighborhood from Proposition~\ref{prop:ex} for the first path. Delete far enough that the suffixes agree, both score tests apply, and the displacements from then on lie within half the neighborhood radius of $d$.
+\newpage
+
+For the primed path choose $p_u=\lfloor\max(S'_u,0)\rfloor$. The terminal log displacement is rounded on the mesh $T^{-P_0}\exp(-p_t)$. At each earlier endpoint $u$ round its difference from that terminal center on the mesh $T^{-P_0}\exp(-p_u)$. Here $P_0>0$ is the exponent fixed by the all-interval bound. Sections~14--16 of the companion give membership in the grid and exact equality of the predicted and primed rows on all selected dates of sufficiently late blocks. In this application the reference log path is $S_j$ of the first sample. Its only role is to compare the two paths.
+
+More precisely, choose a reset $s_a$ sufficiently far beyond the deletion to satisfy the endpoint estimates. Apply the primed path crossing property with this $a$. The earlier records it supplies start at or after $s_a$ and the terminal block eventually does too. Every decoded value on a selected date differs from the displacement at a selected endpoint by at most $T^{-P_0}$. Thus it lies in the chosen neighborhood for large epochs. The letters coincide, so positivity, the window tests and the total score transfer from the primed sample. The crossings give at least the mesh price plus half the margin infinitely often. This contradicts Proposition~\ref{prop:ex}. Hence the limits agree for all pairs of typical paths sharing a suffix.
+
+For each deletion disintegrate $K_r$ over the observed suffix. For almost every suffix its conditional law is concentrated on typical paths with that suffix. The event $\{Z\in E\}$ is constant on this set, hence agrees almost surely with the pullback of the measurable set of suffixes for which its conditional probability is positive. Take the representative from deletion zero. Its agreement modulo null sets with the representatives from every deletion puts it in the completed output tail.
+\end{proof}
+
+\section{The conditional-mean correction}
+In this section the report is the sequence of coordinate labels $r_j=b_j(A_j)$, where each measurable $b_j$ has countable range. Use a common standard Borel label space, for example $\N$, and the bounds of Section~10. Set
+\[
+ m_j(i)=\frac{\int_{\{b_j=i\}}\log u\dd\mu(u)}
+                  {\mu\{b_j=i\}},\qquad
+ D_j=\log A_j-m_j(r_j),\qquad
+ c_n=\sum_{1\le j\le n}m_j(r_j),
+\]
+where $\mu$ denotes the multiplier law and we set the ratio to zero on null cells. These means condition on the individual labels. Coordinate zero in the formal product can have a constant label and is omitted from the sums.
+
+\begin{theorem}[Recovery of a variable with a density]\label{thm:bin}
+Under the hypotheses of Section~10, suppose also that
+$\sum_k \exp(-2g(s_k))<\infty$.
+There is a measurable function $L$ of the multipliers such that, for almost every report, under $K_r$,
+\[
+ w+S_n-c_n\longrightarrow H=w+L\quad\text{almost surely}.
+\]
+Both $H$ and $\exp H$ have absolutely continuous conditional laws with respect to Lebesgue measure. Every Borel event of either variable has a representative in the completed output tail.
+\end{theorem}
+
+\begin{proof}
+Write $[a,d]$ for the multiplier support interval, $a>0$. Put $u_j=\exp(-g(j))$ on resets and $u_j=\exp(-\Gamma j)$ at other positive dates. A label of zero probability occurs with probability zero by countability. On each positive-mass cell the oscillation of the logarithm is at most $Cu_j/a$ on the support. This bounds $|D_j|$ almost surely. It also gives integrability of the bin mean by subtraction. Integrating the mean separately on each cell and summing the integrals gives $\E D_j=0$. The $D_j$ are independent. Their partial sums are martingales with second moments bounded by $(C/a)^2\sum_j u_j^2$. Martingale convergence gives a measurable limit $L$ almost surely. Disintegration transfers this convergence and the formula for $c_n$ to almost every report. Section~10 now gives the event representatives for $H$, hence for $\exp H$.
+
+For the density assertion let $\nu$ be the report law and let $F$ be a Borel set of pairs (report, log position) whose sections $F_r$ are Lebesgue null for $\nu$-almost every $r$. Fix any initial log point $w$. In a multiplier path $A$ replace $A_1$ by an independent $u\sim\mu$, obtaining $A'$. The replacement preserves the path law. For almost every $A$, for almost every $u$, both series converge, the new section is null, and
+\[
+ w+L(A')=\log u+w+L(A)-D_1(A)-m_1(b_1(u)).
+\]
+With $A$ fixed and $i=b_1(u)$ specified, the new report and the additive shift of $\log u$ are fixed. If this section is null, its shifted exponential image is null by change of variables. The multiplier has a density, so the probability of hitting that section is zero. The countable union over labels preserves this conclusion. Sections that fail the null condition already have replacement probability zero. Integrating over $A$ and then over any independent law of $w$ proves
+\[
+ \LL(r,H)\ll \nu\otimes\mathrm{Leb}.
+\]
+For disintegration one may replace Lebesgue measure by an equivalent finite measure. Absolute continuity of the joint laws gives absolute continuity of their conditional kernels for almost every report, simultaneously for all null sets. Finally the logarithm maps Lebesgue null subsets of $(0,\infty)$ to null sets, giving the claim for $\exp H$.
+\end{proof}
+
+In particular the completed output tail is nontrivial on almost every report fiber. Indeed, the continuous conditional distribution function of $H$ takes the value $1/2$ somewhere. The threshold may depend on the fiber.
+
+\section{The reverse inclusion}
+\begin{theorem}[Identification of the tail]\label{thm:eq}
+Under the assumptions of Theorem~\ref{thm:bin}, for almost every report $r$,
+\[
+ \mathcal T_Y=\sigma(H)=\sigma(\exp H)\quad\bmod K_r.
+\]
+Here the output field is pulled back to full paths. The equality holds on one set of reports of full measure, with each completed-tail event allowed its own Borel representative in $H$.
+\end{theorem}
+\begin{proof}
+\emph{Conditional product law.}
+Write $q_{j,i}$ for the conditional multiplier law given its label $i$ at date $j$. To check the conditional law of the scale path, refresh one coordinate $A_j$ from $q_{j,r_j}$ independently of the old path given $r$. This preserves the joint law of the report and the path. Indeed, first replace $A_j$ by an independent draw from $\mu$, which preserves the unconditional product. With all other coordinates fixed, drawing its label and then refreshing from that label gives exactly the original joint law of the label and multiplier. Uniqueness of disintegration gives refresh invariance on almost every fiber, simultaneously for all $j$. Applied to a finite cylinder, each refresh factors off the corresponding marginal probability. Induction gives the product law $P_r=\bigotimes_j q_{j,r_j}$. The initial law remains independent and the conditional output kernel is unchanged. Also $q_{1,r_1}\ll\mu$ since the first label has positive mass almost surely.
+
+\emph{Removing the output randomness.}
+Fix such a report, also requiring the almost sure conclusions used in Section~11, and let $U$ belong to the completed output tail. For each $n$, take a Borel representative $T_n$ depending only on letters from $n$ onward. Given latent variables $(A,w)$ the letters have an independent product law, denoted by $J(A,w)$. Almost surely in the latent pair, $U$ agrees with all $T_n$ modulo that law. Kolmogorov's zero--one law therefore gives
+\[
+ \ind_U(Y)=\ind_{\{J(A,w)(T_n)>0\}}\quad\text{almost surely for all } n.
+\]
+Only Borel representatives enter the measurable probability tests.
+
+\emph{Reconstruction.}
+For a candidate real value $t$, replace the multipliers through $n$ by ones to obtain $A^{(n)}$. Define
+\[
+ w_n(t)=t-\limsup_{k\to\infty}\big(S_k(A^{(n)})-c_k\big),\qquad
+ F=\limsup_n \{(A,t):J(A^{(n)},w_n(t))(T_n)>0\}.
+\]
+Use the real-valued limsup with a fixed measurable convention outside its finite domain. These tests are measurable. At the true $t=H$, the new starting point is $w+S_n(A)$ since $S_k(A^{(n)})=S_k(A)-S_n(A)$ for $k\ge n$. Thus the original phases and the suffix laws agree from $n$ onward. We have $\ind_U(Y)=\ind_F(A,H)$ almost surely. For every $t$, changing finitely many coordinates of $A$ leaves membership in $F$ unchanged, since all sufficiently late tests remain identical.
+
+\emph{Substitution of the random limit.}
+Each section $F^t$ is a scale tail event. For example, one can fill any discarded prefix with ones to obtain a Borel suffix representative. Thus $E=\{t:P_r(F^t)>0\}$ is Borel and by the zero--one law $\ind_F(A,t)=\ind_E(t)$ for $P_r$-almost all $A$ at each fixed $t$. Fubini gives a Lebesgue null exceptional section for almost every $A$. This alone does not justify substitution of $H$.
+
+Fix $w$ and replace $A_1$ by an independent draw $u$ from $q_{1,r_1}$. This preserves $P_r$. The exceptional section stays exactly the same by finite-change invariance, whereas the new limit is $\log u$ plus a constant depending on the old path and $w$, almost surely. The first conditional multiplier law is absolutely continuous, so the new limit avoids that section almost surely. Integrating over the original path and $w$ proves $\ind_F(A,H)=\ind_E(H)$ almost surely. This is the reverse inclusion. Theorem~\ref{thm:bin} proves the other inclusion, and logarithm inverts exponentiation on its range.
+\end{proof}
+
+\section{A cubic criterion for a trivial tail}
+This section uses only the independent scales with bounded density on a compact positive interval, countable coordinate reports, an independent real initial log point and the fixed-mask channel. In particular, no drift, mesh, monotonicity, information or Gaussian series assumption is used. Let $p_{ji}=\Prb(r_j=i)$.
+
+\begin{theorem}[Cubic sufficient condition]\label{thm:cube}
+Suppose
+\[
+ \sum_{j\ge1}\sum_i p_{ji}^3=\infty .
+\]
+For almost every report, every event in the completed output tail has conditional probability zero or one. In particular the conclusion holds if the number of labels of positive mass at reset $s_k$ is at most $C\exp(g(s_k))$ and $\sum_k\exp(-2g(s_k))=\infty$.
+\end{theorem}
+
+With $N$ equiprobable labels the inner sum is $N^{-2}$. With at most $N$ positive masses its minimum is the same by convexity. The formal proof uses a lower bound with an extra factor $1/8$, which suffices. For unequal masses the count alone can give little information. For example, take $2^j$ labels at date $j$, put mass $(j+1)^{-1/3}$ on one and divide the remainder equally among the others. Quantile intervals realize these masses under a continuous scale distribution. The count bound gives a summable sequence $4^{-j}$, whereas one label contributes $(j+1)^{-1}$ to the cubic sum. This example concerns the more general model of this section. We make no converse claim.
+
+We give a direct proof by orthogonal projection. For background on the tail boundary of independent sums see Berendschot and Vaes, Section~3.1, in particular their discussion of Orey's theorem and Proposition~3.3. Periodicity of a boundary alone would leave open the possibility of a nontrivial periodic factor. The following estimate uses the concentration of individual log increments to rule out this possibility.
+
+\subsection{A bound on coordinate projections}
+Fix a product law $P=\bigotimes_j q_j$ on scales $A$ with $|\log A_j|\le B$ almost surely. Suppose there are $w_j>0$ and a finite $K$ such that
+\begin{equation}\label{eq:spread}
+ q_j\{u:|\log u-t|\le\lambda w_j\}\le K\lambda
+ \quad(t\in\R,\ \lambda>0),\qquad \sum_j w_j^2=\infty .
+\end{equation}
+Here $w_j$ denotes a scale of dispersion and is unrelated to the initial log point $w$. Write $A^{j,u}$ for the path with coordinate $j$ replaced by $u$.
+
+\begin{lemma}[Vanishing average slope]\label{lem:slope}
+Let $Y,D$ be bounded measurable functions of the scales. Suppose for all sufficiently large $j$ and all paths and replacements, with $h=\log v-\log u$,
+\[
+ |Y(A^{j,v})-Y(A^{j,u})-D(A^{j,u})h|\le2h^2 .
+\]
+Then $\E_P D=0$. It suffices to use positive paths and replacements for laws supported there.
+\end{lemma}
+\begin{proof}
+Write $F_j(u)=\E_P Y(A^{j,u})-\E_P Y$ and $G_j(u)=\E_P D(A^{j,u})$. These versions inherit the same quadratic error bound. The centered variables $F_j(A_j)$ are mutually orthogonal. Conditioning on $A_j$ gives $\E_P[Y F_j(A_j)]=\E_P[F_j(A_j)^2]$. Expanding the mean square after subtracting any finite sum of projections from $Y$ gives
+\[
+ \sum_j\int F_j^2\dd q_j\le \E_P Y^2 .
+\]
+Suppose $|\E_P D|=3\epsilon>0$ and $|D|\le M$. Cover $[-B,B]$ by $N$ intervals of radius $\epsilon/8$. Fix $\lambda>0$ so small that $MNK\lambda\le\epsilon$. In any one interval, points with
+\[
+ |G_j(u)|>\epsilon,\qquad |F_j(u)|\le r_j=\epsilon\lambda w_j/4
+\]
+have log diameter at most $\lambda w_j$. Indeed, for two such points the quadratic error is at most $\epsilon|h|/2$, so $\epsilon|h|/2\le |F_j(v)|+|F_j(u)|$. Their total mass over the cover is at most $NK\lambda$ by \eqref{eq:spread}. On the rest, either the slope has magnitude at most $\epsilon$ or $|F_j|>r_j$. Hence
+\[
+ 3\epsilon\le\int |G_j|\dd q_j
+ \le 2\epsilon + M r_j^{-2}\int F_j^2\dd q_j .
+\]
+The resulting lower bound is a fixed positive multiple of $w_j^2$, contradicting the projection estimate.
+\end{proof}
+
+\subsection{Turning a tail event into a slope}
+At a fixed report let $U$ be a completed output-tail event. Use the representatives $T_n$ and the kernel $J$ from Section~12. The Borel function
+\[
+ f(A,t)=\tfrac12\ind_{\limsup_n\{(x,s):J(x,s)(T_n)>0\}}(A,t)
+\]
+agrees with $\ind_U(Y)/2$ at the actual initial point almost surely, by conditional independence. For any $j\ge1$ it satisfies the exact identity
+\[
+ f(A^{j,v},t)=f(A^{j,u},t+\log v-\log u).
+\]
+Indeed all suffix laws from date $j$ agree. The formal construction evaluates the kernel on $\exp(\log A_i)$ to extend the identity to all real coordinate inputs, and assigns log increment zero at date zero.
+
+Fix $r\in\R$ and let $g(A,t)=\int_0^r f(A,t+s)\dd s$, with oriented integrals. The function $g$ obeys the same identity and is $1$-Lipschitz in $t$ by the bound on $f$. For any finite-coordinate cylinder $C$ and any $a,b\in\R$, apply Lemma~\ref{lem:slope} to
+\[
+ Y(A)=\ind_C(A)\int_a^b g(A,t)\dd t,\qquad
+ D(A)=\ind_C(A)\big(g(A,b)-g(A,a)\big).
+\]
+For every coordinate beyond $C$ the shift of the integral is the difference of the two endpoint integrals of length $h$. Each differs from the corresponding endpoint value times $h$ by at most $h^2$. Thus the integral over $C$ of $g(A,b)-g(A,a)$ vanishes. The cylinder $\pi$-system and uniqueness of finite signed integrals give equality almost surely. Taking rational shifts and lengths, then using continuity in both parameters, gives
+\[
+ \int_0^r f(A,t+s)\dd s=\int_0^r f(A,s)\dd s
+ \quad\text{for almost every }A\text{ and all }r,t.
+\]
+Lebesgue differentiation in the upper limit at $r=0$ gives the same value for $f(A,t)$ at almost every $t$ on each such path. This value equals $V(A)=\int_0^1 f(A,s)\dd s$. The event $\{V>0\}$ is a completed scale tail event. Replacing any finite prefix by ones merely translates the integral, leaving it unchanged almost surely. Hence this event has probability zero or one.
+
+For any fixed initial $t$, resample the first positive-date scale from $q_1$. If $q_1$ has a density, $t+\log u-\log A_1$ avoids the path's exceptional null set for almost every replacement $u$. The exact shift identity and preservation of $P$ imply that the probability of $f(A,t)>0$ equals the same zero or one for every $t$. Integrating over the independent initial law proves the desired conclusion under \eqref{eq:spread}.
+
+\subsection{Why the cubic sum appears}
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+Under the original report law let $W_j=p_{j,r_j}$. Then $0<W_j\le1$ almost surely and $\E W_j^2=\sum_i p_{ji}^3$. Independence gives
+$\Var(\sum_{j\in J}W_j^2)\le\E\sum_{j\in J}W_j^2$
+for any finite $J$. If the expectations diverge, Chebyshev's inequality bounds the probability that all finite sums stay below any fixed ceiling by zero. Thus $\sum_j W_j^2=\infty$ almost surely.
+
+Fix such a report with the conditional product law from Section~12. On the support $[a,d]$, a multiplier density bounded by $M_0$ gives a log density bounded by $d M_0$. Conditioning on any positive-mass cell raises this upper bound by at most a factor $1/W_j$. This yields \eqref{eq:spread} with $w_j=W_j$ and $K=2d M_0$. The preceding argument applies, including the first-coordinate density requirement.
+\end{proof}
+
+\subsection{A finite-sum consequence}
+The projection estimate also yields a smoothing statement. This paragraph is a paper argument. Let $S_n$ be the sum of independent log increments satisfying \eqref{eq:spread}, with the first log increment absolutely continuous. For every $H_0<\infty$,
+\[
+ \sup_{|b|\le H_0}\|\LL(S_n+b)-\LL(S_n)\|_{\rm TV}\longrightarrow0,
+\]
+where total variation is the supremum over Borel events.
+
+Indeed, fix $0<r\le1$ and a Borel set $E$. In the preceding construction use $f(A,t)=\ind_E(t+S_n)/2$, $C$ the whole space and $a=0$. The shift identity is needed only for $1\le j\le n$. We have $|Y|\le H_0/2$ and $|D|\le1$. If $|\E D|\ge3\epsilon$, the finite version of the proof of Lemma~\ref{lem:slope} gives
+\[
+ H_0^2/4\ \ge\ \sum_{j=1}^n\int F_j^2\dd q_j
+ \ \ge\ \epsilon(\epsilon\lambda/4)^2\sum_{j=1}^n w_j^2
+\]
+with the same $\lambda$ for all $n,E,b$. Thus $\E D\to0$ uniformly. Multiplying by $2/r$ proves the comparison for the two laws averaged over translations in $[0,r]$. Removing either average costs at most $\sup_{0\le v\le r}\|\LL(\log A_1+v)-\LL(\log A_1)\|_{\rm TV}$ by convolution contraction. This tends to zero by translation continuity of the first density in $L^1$. The same proof applies after any fixed deletion if the first retained increment has a density. Integrating against two independent starting distributions and truncating their difference to bounded shifts gives convergence in total variation of the two resulting convolutions.
+\clearpage
+\section{Scope and verification}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.40\linewidth}p{.53\linewidth}@{}}
+\toprule
+Conclusion & Lean declaration in \code{Irregular.Recovery}\\
+\midrule
+Uniform likelihood exclusion & \code{physical_exclusion}\\
+Any convergent correction & \code{physical_recovery}\\
+Conditional mean and densities & \code{bin_density_recovery}\\
+Both tail inclusions & \code{bin_tail_equality}\\
+Vanishing average slope & \code{drift_zero}\\
+Cubic cell probabilities & \code{cubic_triviality}\\
+Reset count criterion & \code{nonsummable_widths}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two final declarations apply to any Markov kernel disintegrating the full physical law over the reports. Theorem~\ref{thm:eq} constructs such a kernel. On the countable-bin model one may alternatively take a regular conditional distribution on standard Borel spaces. Every conclusion holds for a fixed deterministic mask. To represent a subsequence, assign a deterministic dummy symbol at every deleted coordinate.
+
+Theorem~\ref{thm:eq} identifies the tail for countable coordinate reports when the test diverges and squared reset widths are summable. A general report satisfying diameter bounds alone is covered by Theorem~\ref{thm:rec} only when convergence holds. Theorem~\ref{thm:cube} supplies the other squared-width case under the reset count bound. Its direct proof concerns the tail conclusion. The finite-sum smoothing consequence is outside the Lean proof. A jointly measurable decoder across reports and dependent scales are outside this supplement. The Gaussian test is the masked series of the companion. Replacing it with a simpler endpoint formula needs a separate argument.
+
+In Lean 4.34.1, \code{bin_tail_equality} proves convergence, the two absolute continuity statements and both inclusions for $H$. The identification for $\exp H$ follows by Borel preimages. The distribution-function observation is a paper corollary. The underlying result is \code{physical_recovery}. It uses \code{physical_exclusion}, which combines the bounds \code{high_modes} and \code{joint_moment}. The formal predicate \code{excludes} needs arbitrarily late deletions. The proof gives all sufficiently late ones.
+
+The supplied application combines 267 theorem declarations with explicit axiom reports. Its replay uses the earlier coupling application and the same pinned Mathlib revision. Source checksums and reproduction instructions accompany the PDF. This verification covers the stated formal results. It leaves the correspondence between formal definitions and the intended model for the reader to audit. No claim of priority is made.
+
+\smallskip\noindent\textbf{AI assistance.} OpenAI tools assisted with the mathematics, Lean formalization, adversarial review and drafting. This draft has not undergone external peer review.
+\subsection*{Companion materials}
+\noindent R. Gounder and S. Schmidt. \emph{A Gaussian series test for irregularly observed random products}. Coupling supplement, version 9, 18 December 2026. Distributed with the verification files.
+
+\noindent T. Berendschot and S. Vaes. Bernoulli actions of type $\mathrm{III}_0$ with prescribed associated flow. \emph{Journal of the Institute of Mathematics of Jussieu} 23 (2024), 71--122, Section~3.1. \href{https://doi.org/10.1017/S1474748022000263}{doi:10.1017/S1474748022000263}.
+
+\noindent L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. \emph{CADE 28}, 2021, pp.~625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\end{document}

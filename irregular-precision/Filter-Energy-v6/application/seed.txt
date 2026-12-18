@@ -1,0 +1,18 @@
+﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+f9a0fd97a871b453e65827c71e5071901eded4bfe346df9b56ef84fd71bec610 SeedApplication.lean
+'Irregular.reset_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reset_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reset_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.support_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.kernel_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.kernel_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.smooth_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.smooth_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.smooth_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.first_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.prior_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.first_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying SeedApplication
+
+Application kernel replay passed.

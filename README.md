@@ -12,6 +12,12 @@ Lean now proves Lemma 18 from the multiplier assumptions in the paper. The [four
 
 The preprint awaits external peer review. The other numbered results retain their previous verification status, including the conditional proof of Theorem 16.
 
+## Follow-up paper · v1.2.0
+
+[Information recovery with irregular precision in random lacunary codings](irregular-precision/Lean-v8/note/Information-Recovery.pdf) · [Proof map and reproduction](irregular-precision/README.md)
+
+This separate research draft includes a Lean proof of the classification for independent multipliers with deterministic masks. The hidden Markov extension has partial verification, including the one-state criterion, centering, long-run variance and concentration.
+
 ## Where to start
 
 | Material | Scope |

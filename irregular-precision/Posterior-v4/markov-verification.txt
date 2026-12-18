@@ -1,0 +1,31 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+257a85d4f26554d1d0d62b7ee41990f2a1fe950d67e6b0592db0581f7b4d6706 TailLaw.lean
+47a4b034bf262dc6cc97b0f523e50b20771145d20ab925282a2980417844e4fb PosteriorMarkov.lean
+'Irregular.Posterior.extend_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.arbitrary_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.tail_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.pair_minorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.past_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.limits_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.take_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.all_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.converge_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.count_cyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.posterior_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.at_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.atoms_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.depends_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.report_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.cuts_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.posterior_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.sum_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.markov_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.posterior_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying PosteriorMarkov
+
+Posterior replay passed. 23

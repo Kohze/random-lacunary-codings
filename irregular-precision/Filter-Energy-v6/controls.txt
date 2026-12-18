@@ -1,0 +1,12 @@
+﻿Physical controls passed for 64 words, consecutive resets and zero masses.
+Restart controls passed, forbidden grid test: 1/5 versus 7/25
+1000 exact steps with cross term 0, innovation square 1 and energy increase 1.
+Overlap, zero-bin exceptions, wrong-test and moving-spike controls passed.
+Anticipative input gives 2 against bound 1. Independent redraw gives 1.
+Equal bin masses 1/2. Joint test changes from 1/2 to 0 after swapping the labels.
+Noisy bit in Section 10. Multiplier subintervals, E||K*T_0||^2, E||K*T_1||^2
+128 0.02892168377 0.26029515396
+512 0.02892167392 0.26029506524
+2048 0.02892167347 0.26029506127
+8192 0.02892167349 0.26029506142
+All sampled points obey the two analytic intervals. No certified quadrature error is asserted.

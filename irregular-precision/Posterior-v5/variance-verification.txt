@@ -1,0 +1,64 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+257a85d4f26554d1d0d62b7ee41990f2a1fe950d67e6b0592db0581f7b4d6706 TailLaw.lean
+47a4b034bf262dc6cc97b0f523e50b20771145d20ab925282a2980417844e4fb PosteriorMarkov.lean
+3e8c323561578c195dd6dfcfeb3d5039702665a466058681519da3747883003c RecoveryApplication.lean
+eb6741abc9cbe9bed290800a6d75380c5fb22a00b4eb346e521f440cbaf5178c PosteriorOutput.lean
+2ef87027abb873ff4277d5c72661fc5ded4f5fd7791571dfa8fe9ddc886b1063 PosteriorSeries.lean
+269e846454d3097c9c41615ff0bd9d0d7d30c4660d3bc9ffecbcbdc033c6ccf1 PosteriorCenter.lean
+db1cc35e0f9d51e66b96b95a49fb0cfae5e92c8896851e5412d83b283e14298f PosteriorVariance.lean
+'Irregular.Posterior.Equilibrium.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.avg_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.avg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.avg_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.walk_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.lag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.lag_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.potential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.sum_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.state_variance_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Equilibrium.var_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.equilibrium_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.shift_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.state_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.emit_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.future_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.profile_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.profile_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.emitted_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.emitted_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.center_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Centered.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Centered.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Centered.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Centered.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.mean_logAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.log_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.log_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.positive_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.log_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.block_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.geometric_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.exact_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.offset_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.variance_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.proxy_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.bounded_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.window_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.window_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.jump_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.jump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.window_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.poisson_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying PosteriorVariance
+
+Posterior replay passed. 51

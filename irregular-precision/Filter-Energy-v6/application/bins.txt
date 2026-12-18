@@ -1,0 +1,18 @@
+﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+c4202870a0ac70560e709e9d523bef2bfde305c021c35327cb6adf2e4aa8addc BinApplication.lean
+'Irregular.BandLaw.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.H_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.input_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.bin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.total_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BandLaw.label_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying BinApplication
+
+Application kernel replay passed.

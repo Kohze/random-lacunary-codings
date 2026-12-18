@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian score tests for irregular precision},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Lean verification}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}Gaussian score tests for irregular precision\\[3pt]{\large A Lean verification of the probability estimates}}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Technical supplement $\cdot$ Version 8}\end{center}
+
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\noindent\textbf{Scope.}
+For the observation masks in \emph{Information recovery with irregular precision in random lacunary codings} [1], we verify the Gaussian score alternative, its transfer under a path approximation, and the stability of the Gaussian series. We give a finite Gaussian crossing estimate and construct masks with identical block totals and opposite Gaussian classifications. The coding and recovery conclusions of [1] still require additional arguments in Lean.
+
+\section*{1\quad Which series is checked?}
+Let $s_0<s_1<\cdots$ be positive integer reset times, $n_k=s_{k+1}-1$, $G_k=g_{n_k+1}$, and $0<\delta<1/4$. Write $K_b$ for the indices $k<b$ with $n_k+1-s_k\ge\delta n_k$. For $T=2^\ell$ keep every pair $u=(\ell,b)$ with
+\[
+ J_u=\{t\in[s_b,n_b]\cap[T,2T)\cap\N:t+1-s_b\ge\delta t\}\ne\varnothing.
+\]
+Set $t_u=\min J_u$. For an arbitrary set $\mathcal O$ of observed dates let $N(t)=\#(\mathcal O\cap[1,t])$. Two independent standard Gaussian walks $B,H$, started at zero, define the following paths for $v\ge0$.
+\[
+ F(t)=I N(t)+\sqrt v\,B(N(t)),\qquad S(t)=\chi t+\tau H(t),\qquad \tau>0.
+\]
+For any paths, put $F_{s:t}=F(t)-F(s-1)$ and define
+\begin{align*}
+ U_k&=\max\bigl\{0,\max_{s_k\le t\le n_k}\bigl[F_{s_k:t}-(S(t)-G_k)_+\bigr]\bigr\},\\
+ M_u&=\sum_{k\in K_b}U_k+\max_{t\in J_u}\bigl[F_{s_b:t}-S(t)\bigr].
+\end{align*}
+The series is $\mathcal D=\sum_u p_u$ with $p_u=\Prb(M_u>0)$. The construction in \code{ResetBlocks} uses precisely these finite sets. \code{maskedMass} uses even and odd coordinates of a countable product of standard normals. Only integer times are needed.
+
+\begin{theorem}[Gaussian alternative]
+For each fixed mask and parameter choice, almost surely, if $\mathcal D<\infty$, then $M_u<-2T^{9/20}$ for all but finitely many pairs. If $\mathcal D=\infty$, then $M_u>2T^{9/20}$ for infinitely many pairs.
+\end{theorem}
+\noindent In \code{masked_gaussian_alternative} the negative conclusion holds at every terminal prefix. The positive conclusion supplies a subset of earlier blocks, an endpoint in each selected block and a terminal time realizing the strict surplus. This is equivalent to the displayed score test by \code{selection_iff}.
+
+\newpage
+\section*{2\quad Dependence between Gaussian crossings}
+At each epoch, the intervals $[s_b,t_u]$ are disjoint. Each has at least $\delta T$ dates and lies in $[1,2T)$. Hence at most $\lfloor 2/\delta\rfloor$ pairs have that epoch. We may discard the finitely many pairs with $\delta T<1$. If only finitely many pairs remain, the series is summable and all eventual assertions are automatic. Otherwise any enumeration of the remaining pairs works. The formal proof uses the cofinite filter, which expresses the result independently of the enumeration.
+
+\paragraph{The fresh normal.}
+Let $w=\lfloor\delta T\rfloor$. Eligibility implies $s_b\le t_u-w+1$. The term $-\tau(H(t_u)-H(t_u-w))$ therefore occurs additively throughout the terminal maximum and nowhere in the earlier profits. Its standard deviation is $\sigma_u=\tau\sqrt w\ge\tau\sqrt{\delta T/2}$. It is independent of the retained increments. In particular the probability of $|M_u|\le4T^{9/20}$ is at most $8T^{9/20}/\sigma_u$. The sum of these probabilities is finite.
+
+\paragraph{A one-dimensional inequality.}
+Write $Q(z)=\Prb(Z>z)$ for a standard normal $Z$ of density $\vp$. For a $D$-Lipschitz function $f$, the theorem \code{scalar_energy} gives
+\[
+ \E\bigl[(Q(f(Z))-Q(f(0)))^2\bigr]\le D^2\E Q(f(Z)).
+\]
+Here is the argument behind the formalization. For $x\ge0$, orient $[0,x]$ from the endpoint where $f$ is smaller, and denote the resulting function by $h$. Then $h(0)\le h(x)$ and $h(t)\le h(0)+Dt$. The absolute tail difference is at most $\int_0^x D\vp(h(0)+Dt)\,dt$. Cauchy--Schwarz and $\vp(z)^2\le Q(z)$ bound its square by
+\[
+ D^2 x\int_0^x Q(h(0)+Dt)\,dt\le D^2 x\int_0^x Q(f(t))\,dt .
+\]
+The density bound follows from $\E[Z\ind_{\{Z>z\}}]=\vp(z)$ and $\E Z^2=1$. Integrate the path bound over $x>0$, using $\int_t^\infty x\vp(x)\,dx=\vp(t)$, then reflect for $x<0$. This proof handles the corners of the score without differentiating a maximizing prefix.
+
+\paragraph{Two epochs.}
+For $j\le\ell-2$, take the increments through $R=2^{j+1}$ of both walks as the old coordinates. Write $d=\ell-j$. Each earlier profit ending at $n_k$ has a vector of coordinate Lipschitz bounds of norm at most $C\sqrt{\min(R,n_k)}$. The terminal maximum costs $C\sqrt R$. Since $n_i\le(1-\delta)n_k$ for preceding long blocks $i<k$, division by $\sigma_u$ gives total norm at most $C'(1+d)2^{-d/2}$.
+
+Tensorizing the scalar bound and averaging over the independent residual paths bounds the variance of the conditional crossing probability by the squared norm times $p_u$. Cauchy--Schwarz now bounds the covariance with a previous indicator of mean $p$ by $C'(1+d)2^{-d/2}\sqrt{p\,p_u}$. Adjacent epochs use the direct indicator bound. Summing these bounds gives a variance at most a constant times the expected number of hits. The second moment argument and the summable strip estimate prove Theorem~1.
+
+\paragraph{Why a summable lag is enough.}
+On a finite family let $L$ be the number of hits and $m=\E L$. The symmetric weight $w_{ij}=(1+d)2^{-d/2}$ has bounded row sums by the multiplicity bound. Using $2\sqrt{p_i p_j}\le p_i+p_j$ gives $\Var L\le C m$, so $\Prb(L=0)\le C/m$ for $m>0$. In the divergent case each tail contains finite families with arbitrarily large $m$. Every tail therefore has a hit almost surely. In the convergent case the first Borel--Cantelli lemma suffices. Discarding the finitely many strip events turns the signs into strict margins.
+
+\newpage
+\section*{3\quad Stability of the observation clock}
+\begin{theorem}[Gaussian series stability]
+Fix the resets, $g$, $\delta$, $I\ge0$, $v\ge0$, $\chi$ and $\tau>0$. If two masks have counts satisfying
+\[
+ |N_1(t)-N_2(t)|\le K\sqrt{t/\log\log t}
+\]
+for all sufficiently large $t$, then their Gaussian series converge or diverge together.
+\end{theorem}
+\noindent The result is \code{masked_mass_stability}. It applies to all nonempty windows of the two masks, with the same reset data. Neither mask needs a limiting density. Their cumulative densities differ by $o(1)$. Section 6 gives the converse construction for the Gaussian series.
+
+\paragraph{Comparing the paths.}
+Use the same $B,H$ for the two tests. At time $t$ the difference of the $B$ evaluations is normal with variance $|N_1(t)-N_2(t)|$, including variance zero. At all dates up to $2T$ the variance is bounded by $V_\ell=C\sqrt T$ for some $C>0$. Choose $b_\ell=(\ell+1)\sqrt{V_\ell}$. The probability that a difference exceeds $b_\ell$ in magnitude anywhere in a calendar is bounded by
+\[
+ 6\cdot 2^\ell \exp(-(\ell+1)^2/2).
+\]
+These bounds sum even with the allowed multiplicity. The centered endpoint errors, including the factor $\sqrt v$, cost $O((\ell+1)^2 T^{1/4})$ in the total score.
+
+For the drift, separate dates below $\sqrt T$ from later ones. The former cost $O((1+\ell)T^{1/4})$ in total. At later dates $\log\log t$ is bounded below by a positive constant times $\log\ell$ for large $\ell$. The later costs for an earlier block are bounded by $C'\sqrt{n_k/\log\ell}$. Geometric separation of the ends gives $\sum_{k\in K_b}\sqrt{n_k}=O(\sqrt T)$. Including the terminal term, the total perturbation is $O(\sqrt{T/\log\ell})$ outside the exceptional histories.
+
+\paragraph{Comparing the series.}
+The fresh shift is the same for both scores. After dividing by its standard deviation, the thresholds differ by at most $C_0/\sqrt{\log\ell}$. The theorem \code{normalTail_log_shift} gives, for $\log\ell\ge1$ and $z-w\le C_0/\sqrt{\log\ell}$,
+\[
+ Q(w)\le \exp(C_0^2/2+2C_0)\,Q(z)+\ell^{-2}.
+\]
+For $r=\sqrt{\log\ell}$ and $a=C_0/r$, compare the shifted density $\vp(x-a)$ with $\vp(x)$ on $x\le a+2r$. Above that point compare it with $\vp(x-a-2r)$, paying a factor at most $\exp(-2r^2)$. Integrate over the remaining paths and exchange the clocks. Both the tail remainder and the exceptional probabilities are summable. This proves Theorem~2.
+
+\paragraph{A separate transfer to cumulative paths.}
+Suppose another pair of paths $F',S'$ is coupled to the walks so that, almost surely for all sufficiently large dyadic $T$,
+\[
+ \max_{0\le t\le2T}\max\{|F'(t)-F(t)|,|S'(t)-S(t)|\}\le C(\omega)T^{11/25}.
+\]
+Every block contribution changes by at most $3C(\omega)T^{11/25}$. Since there are $O(1+\ell)$ earlier long blocks, the total change is $o(T^{9/20})$. The proof of Theorem~1 excluded strips of radius $4T^{9/20}$. Hence both conclusions with margin $2T^{9/20}$ hold for the primed paths. This is the conditional statement in \code{masked_coupled_alternative}.
+
+\newpage
+\section*{4\quad A deterministic test away from the boundary}
+Let $m_u$ be the score obtained by setting both Gaussian walks to zero. The inner positive part in $U_k$ is still present. In general $m_u$ differs from $\E M_u$.
+
+\begin{theorem}[Linear margins]
+For any $\eps>0$, if $m_u\le-\eps t_u$ except on finitely many pairs, then $\mathcal D<\infty$. If $m_u\ge\eps t_u$ on infinitely many pairs, then $\mathcal D=\infty$.
+\end{theorem}
+\begin{proof}
+For every fixed $\eta>0$, almost surely both $|\sqrt v B(N(t))|$ and $|\tau H(t)|$ are at most $\eta t+C$ for all $t$, with a finite random $C$. This follows by Gaussian tails and $N(t)\le t$. Taking maxima and positive parts preserves uniform bounds. Thus
+\[
+ |M_u-m_u|\le 3\eta\left(\sum_{k\in K_b} n_k+2t_u\right)+3C(|K_b|+1).
+\]
+The earlier long blocks are disjoint and each consumes at least $\delta n_k$ dates. Consequently $\sum n_k\le t_u/\delta$. Their number grows at most logarithmically in $t_u$. Choosing $\eta$ sufficiently small gives $|M_u-m_u|\le\eps t_u$ eventually. Each conclusion now follows by contradiction from the opposite alternative in Theorem~1.
+\end{proof}
+
+\paragraph{Two controls.}
+For $\eps>0$, if $I\ge0$ and $IN(t)\le(\chi-\eps)t$ eventually, then $\mathcal D<\infty$. Indeed the profit of each earlier block is at most its full information drift. Disjointness and monotonicity bound the total at a terminal time $t$ by $IN(t)-\chi t$. In particular $N(t)/t\to0$ and $\chi>0$ suffice. Conversely, if infinitely many pairs contain a terminal prefix with
+\[
+ I\bigl(N(t)-N(s_b-1)\bigr)\ge(\chi+\eps)t,
+\]
+the nonnegative earlier profits give divergence. These are \code{subcritical_mass}, \code{zero_density_mass} and \code{terminal_excess_mass}. The boundary $m_u=o(t_u)$ requires finer information.
+
+\paragraph{A reset example (by hand).}
+Take $s_b=2^b$, $\mathcal O=\N$, $\chi=1$ and $I=3/2$. In a block starting at $s$ the best terminal drift is $1-s/2$, attained at $2s-1$. The endpoint is eligible and the block occupies a single epoch. If $g_j=0$, only the first completed block earns a positive profit. Thus $m_u\le 3/2-s/2$ eventually. Instead put $g_j=3j/4$. Each completed block starting at $r$ earns at least
+\[
+ 3r/2-(2r-1-3r/2)_+\ge r.
+\]
+Previous profits now sum to at least $s-1$, so $m_u\ge s/2\ge t_u/4$. The Gaussian series has switched from convergence to divergence even though every late terminal drift is negative. This example illustrates Theorem~3 at the score level.
+
+\paragraph{Why the mask matters in a coupling.}
+One cannot restrict an arbitrary prefix approximation to a mask. For example, the sequence of discrepancies $(-1)^j$ has bounded partial sums but restricting it to even dates gives linear growth. The copy argument used on the next page therefore controls individual mismatches, uniformly for restrictions to observed dates.
+
+\newpage
+\section*{5\quad From local mean errors to both margin conclusions}
+
+The formal result \code{masked_copy_alternative} reduces the iid case to a joint construction. Write $L_j,A_j^*$ for the true letter score and log multiplier, and $\widetilde L_j,\widetilde A_j^*$ for their copies. All processes, including both Gaussian walks, must be on the same probability space. The following are hypotheses of this reduction.
+
+\paragraph{Copying the letters.}
+For events $E_j$ with $\sum_j\Prb(E_j)<\infty$, require outside $E_j$ that $L_j=\widetilde L_j$ and $|A_j^*-\widetilde A_j^*|\le j^{-2}$ for $j\ge1$. Then almost surely the two cumulative errors are bounded uniformly in time and in the observation set. Indeed, only finitely many dates fail and the errors on all remaining dates are absolutely summable.
+
+\paragraph{Coupling the increments.}
+Each copied stream must have independent bounded increments with its prescribed common mean, $I$ or $\chi$. The information sum uses observed dates and the scale sum uses every date. Let $f$ be either centered cumulative copy and $h$ its corresponding Gaussian path, $\sqrt v\, B(N(t))$ or $\tau H(t)$. On $(T,2T]$, split off full pieces of length $L=\lceil T^{17/20}\rceil$, followed by a possible shorter remainder. For each full piece $(r,r+L]$ assume the absolute error below is integrable and satisfies
+\[
+ \E\left|(f(r+L)-f(r))-(h(r+L)-h(r))\right|
+ \le C(\ell+1)T^{17/80}.
+\]
+This convention differs from the nearly equal pieces in [1]. The endpoint hypothesis must hold on the stated grid. The remainder needs no endpoint estimate.
+
+\paragraph{The checked implication.}
+There are at most $T^{3/20}$ full pieces. The expected sum of endpoint errors is at most $C(\ell+1)T^{29/80}$. Markov's inequality and $29/80<21/50$ bound that sum eventually by $T^{21/50}$ almost surely. Hoeffding's inequality for the copied paths and Gaussian tails for the walks bound fluctuations within a piece by $O((1+\ell)T^{17/40})$ uniformly over the dates, almost surely for large $\ell$. Adding the preceding dyadic intervals gives $O(T^{11/25})$ through time $2T$. The transfer on page 3 now applies.
+
+
+\newpage
+\section*{6\quad Sharpness for the Gaussian series}
+Write $b(t)=\sqrt{t/\log\log t}$ at large $t$. The following is \code{sharp_gaussian_example}. Here the report sequence is fixed before the allowance function is given.
+
+\begin{theorem}[Two masks with density one half]
+Take $s_k=2^k+1$, $I=\log 2$, $v=0$, $\chi=I/4$, $\tau=1/\sqrt{12}$, $\delta=1/1024$ and $g_j=\min\{\log j,Ij/8\}$ for $j\ge1$. For every $A(t)\to+\infty$ there are two masks of density $1/2$ such that
+\[
+ |N_1(t)-N_2(t)|=o(A(t)b(t)),\qquad
+ |N_1(t)-N_2(t)|=o(\sqrt t).
+\]
+The first Gaussian series diverges and the second converges.
+\end{theorem}
+
+\paragraph{The two heights.}
+First prescribe an arbitrary allowance $W(t)\to+\infty$. For each $l\ge0$ choose a disjoint consecutive group of indices $i$ with harmonic mass in $[1,2]$, $\log i\ge\max(2,2^l)$ and $W(t)\ge l+1$ for every $t\ge2^{i-1}$. In that group use the squared heights
+\[
+ z_i^2=2\log i-\log\log i,\qquad \widetilde z_i^2=z_i^2+2(l+1).
+\]
+Outside the groups use $4\log i$ for both. The normal tails in a group are respectively bounded below by $c/i$ and above by $C\e^{-(l+1)}/i$. Outside the groups both are $O(i^{-2})$. Hence the lower heights have a divergent tail sum and the higher ones a convergent sum.
+
+\paragraph{Turning heights into observations.}
+In the block $(2^{i-1},2^i]$ put $m_i=\lfloor 2^{i-2}-(\tau/I)\sqrt{2^i}\,z_i\rfloor_+$ observations, counting $\lfloor rm_i/2^{i-1}\rfloor$ through prefix $r$. Here a negative count is replaced by zero. Both proportions tend to $1/2$ and the rounding rule gives the same limit at all dates. The height gap is at most $(l+1)/\sqrt{\log i}$. Summing the corresponding count differences over preceding blocks costs $O(W(t)b(t))$ by geometric growth and the budget on all later dates. Taking $W(t)=\min\{\sqrt{A(t)},(\log\log t)^{1/4}\}$ gives both little-$o$ estimates.
+
+\paragraph{Why the endpoints suffice.}
+Each endpoint belongs to a singleton test in the next epoch, and all prior profits are nonnegative. The endpoint tail has threshold $z_i+O(2^{-i/2})$ after rounding, preserving summability. For the converse, convergence implies eventual nonpositive endpoint scores almost surely. For large blocks the expected gain over any suffix is at least a fixed positive constant times its length, up to a bounded rounding error. A Gaussian tail estimate and a union bound show that every prefix score exceeds its endpoint by at most $O(i)$ almost surely. Adding report costs and summing over all earlier blocks bounds the score above by $O(i^2)$. This excludes the exponential positive margins of Theorem~1. This argument avoids proving eventual extinction of the earlier profits.
+
+\paragraph{Scope.}
+Theorem~4 concerns the Gaussian series. Inferring opposite conditional output laws requires the coding theorem in [1]. The two masks may have different totals within a block.
+
+\newpage
+\section*{7\quad How much does a cluster of dates cost?}
+Let $J$ be a finite set of positive dates, $V_t>0$ a nondecreasing variance clock, and $X_t$ a centered Gaussian walk on that clock. More precisely, $X_t$ has variance $V_t$, and for $t\le u$ the increment $X_u-X_t$ is centered normal of variance $V_u-V_t$ and independent of the path through $t$. For thresholds $z_t$ and coordinates $x_t$ put
+\[
+ h_t=\max\{1,\lfloor(z_t)_+^2\rfloor\},\qquad
+ \mathcal C(J,z,x)=\sum_{(h,j)\in\{(h_t,\lfloor h_t x_t\rfloor):\,t\in J\}}
+ \bp(\sqrt h).
+\]
+The braces define a set. Repeated visits to a cell make just one contribution.
+
+\begin{theorem}[A finite crossing estimate]
+Take $x_t=\log V_t$. If $|x_t-x_u|\le L$ for all tested dates, some $c_L>0$ depending only on $L$ satisfies
+\[
+ c_L\mathcal C(J,z,x)\le
+ \Prb\{\exists t\in J:X_t>z_t\sqrt{V_t}\}
+ \le 2(\e^2+1)\mathcal C(J,z,x).
+\]
+Thresholds can have either sign. Repeated clock values are allowed.
+\end{theorem}
+\paragraph{Upper bound.}
+At level $h\ge2$ the first crossing within one cell requires a value above $\sqrt{hV_{\min}}$. Conditional on the first crossing, the increment to the last date in the cell is nonnegative with probability at least one half. Thus this cell costs at most $2\bp(\sqrt h\,\e^{-1/(2h)})$. The squared arguments differ by at most one, and translation of the intervening normal interval bounds the ratio by $\e^2+1$. The bound at level one follows from a constant lower bound on $\bp(1)$.
+
+\paragraph{Lower bound.}
+Select one date per cell and count how many of these standardized values exceed $\sqrt{h+1}$. Each success has probability at least $(\e^2+1)^{-1}\bp(\sqrt h)$. For two representatives with levels $h\le k$ and separation $d=|x_t-x_u|$, their joint probability is at most
+\[
+ C_L\bp(\sqrt h)\exp[-c'_L(k-h)-c'_L h d].
+\]
+Indeed the higher threshold gives decay in $k-h$, and the sum of the standardized values has variance $2+2\e^{-d/2}$, giving spatial decay. Combine the bounds by their geometric mean. At level $k$, summing the spatial factor over distinct cells costs $O_L(1+k/h)$. Summing next over $k\ge h$ bounds the second moment by a constant times the expected count. The second moment inequality gives the claim.
+
+\paragraph{Perturbations.}
+A bounded change in squared positive thresholds moves the level by a bounded number of steps. A common translation of the clock and an additional error of order $1/h$ preserve the total up to fixed factors. Indeed one cell then meets only boundedly many cells at comparable levels, in each direction. The series comparison is \code{gaussian_cells_iff}.
+
+\newpage
+\section*{8\quad A full Gaussian criterion at critical density}
+Take $0<\gamma<\chi<I$, $\tau>0$, $v\ge0$, $g_j=\gamma j$, and $c>0$. Write $\theta=\chi/I$, $d=\chi-\gamma$, $\Sigma^2=v\theta+\tau^2$ and $r(t)=\sqrt{\log\log\log t}$ for large $t$. Suppose eventually
+\[
+ s_{i+1}=\left\lfloor\frac{c s_i^2}{\log i}\right\rfloor,\qquad
+ |N(t)-\theta t|\le C\sqrt t\,r(t),\qquad C\ge1.
+\]
+For a fixed $K$ let $J_i$ be the positive integer dates in $[n_i/K,n_i]$. Set
+\[
+ B_i(t)=d s_i-I(N(t)-\theta t),\qquad z_{it}=\frac{B_i(t)}{\Sigma\sqrt t}.
+\]
+\begin{theorem}[Full score and late cells]
+A sufficient choice of $K$ is
+\[
+ K\ge\max\left\{3,\left(\frac{8IC\sqrt c}{d}\right)^2,
+                         \frac{64c(v+\tau^2)}{d^2}\right\}.
+\]
+For every such $K$,
+\[
+ \mathcal D<\infty\quad\Longleftrightarrow\quad
+ \sum_i\mathcal C(J_i,z_i,\log t)<\infty.
+\]
+If two masks satisfy the envelope and their counts differ by $O(\sqrt t/r(t))$, their Gaussian series converge or diverge together.
+\end{theorem}
+
+\paragraph{The clock on the late dates.}
+Fix $i$ and abbreviate $s=s_i$, $n=n_i$. The centered current term and its variance for $t\ge s$ are
+\begin{align*}
+ X_i(t)&=\sqrt v\,[B(N(t))-B(N(s-1))]-\tau H(t),\\
+ V_i(t)&=v[N(t)-N(s-1)]+\tau^2 t.
+\end{align*}
+Only the information walk restarts. Thus $X_i$ has independent increments within this block and distinct blocks may share scale increments. The log-clock diameter on $J_i$ is at most $\log(K(v+\tau^2)/\tau^2)$.
+
+\paragraph{Uniformity.}
+The recurrence gives $\sqrt{n\log i}\le\sqrt c\,s\le2\sqrt{n\log i}$ eventually, and $\frac12\log i\le r(t)^2\le 2\log i$ uniformly throughout the block. In particular all dates in $J_i$ are eventually eligible, $s=O_K(\sqrt t\,r(t))$ and $|z_{it}|=O_K(r(t))$. For $W=\Sigma^2 t$ we have $W=O(V_i(t))$ and $|V_i(t)-W|r(t)^2=O(W)$. Moreover $s^{2/3}r(t)=O(\sqrt W)$, using $r(t)^5\le\sqrt t$. Thus adding an error of size at most $s^{2/3}$ to $B_i(t)$ and dividing by $\sqrt{V_i(t)}$ changes squared positive thresholds by $O(1)$. The log-clock error after translation by $\log\Sigma^2$ is $O(1/r(t)^2)$. Theorem 5 gives the same convergence test for either barrier sign. A change of count within the stated scale moves $z_{it}$ by $O(1/r(t))$, proving the stability comparison for the cell series.
+
+\newpage
+\section*{9\quad Why late dates determine the whole series}
+The remaining step in Theorem 6 is to include the earlier profits and all eligible dates. Put $P_i=\sum_{k\in K_i}U_k$, $s=s_i$ and
+\[
+ D_i=P_i+d s-I N(s-1).
+\]
+The full score at a prefix $t$ of this block is exactly $D_i-B_i(t)+X_i(t)$. In particular the initial information fluctuation is already included in $X_i(t)$.
+
+\paragraph{Controlling the past.}
+Let $R=s^{3/5}$. Except on an event of summable probability over $i$, both walks have absolute value at most $R$ through time $s$. This follows from a Gaussian tail bound and the union bound over integer times. The envelope gives $|N(t)-\theta t|\le C R$ for all $t\le s$ eventually, including any fixed initial segment. Write $b=s_{i-1}$. For large $i$, $b\le(2/\sqrt c)R$ and the preceding block is long.
+
+For the lower estimate, test its endpoint $s-1$. The contribution of $I N(s-1)$ cancels in $D_i$. The initial count is at most $b$ and the scale charge is at most $ds+\tau R$, giving
+\[
+ D_i\ge-Ib-(2\sqrt v+\tau)R.
+\]
+For the upper estimate each earlier profit satisfies
+\[
+ U_k\le\gamma s_{k+1}+(IC+2\sqrt v+\tau)R.
+\]
+Only the preceding block uses $s_{k+1}=s$. All older terms have $s_{k+1}\le b$. Since $I\theta=\chi$, it follows that $|D_i|=O((i+1)R)$. The recurrence implies $s_i\ge2^i$ eventually, so $|D_i|\le s^{2/3}$ on the good event for all sufficiently large $i$.
+
+\paragraph{Early dates.}
+For $s\le t<n_i/K$ the first numerical constraint on $\sqrt K$ makes $B_i(t)\ge3ds/4$. Since $s^{2/3}\le ds/4$ eventually, a positive score requires $X_i(t)>ds/2$. The terminal variance before the cutoff is at most $(v+\tau^2)n_i/K$. Reflection and the second numerical constraint give a probability at most $4/i^8$ eventually.
+
+\paragraph{Two implications.}
+If $\mathcal D$ converges, a union bound within each block gives summability of the probabilities of any positive score. Adding the summable history errors gives summability of the crossing probabilities for the higher late barrier. Section 8 then gives convergence of the cell series. Conversely, if the cells have finite total cost, the lower late barrier is crossed only finitely often almost surely. The early and history errors also occur only finitely often. Thus all positive blocks eventually disappear. Each block intersects only finitely many eligible windows, so Theorem 1 forces $\mathcal D$ to converge. This avoids multiplying a block estimate by a growing number of dyadic epochs.
+
+\newpage
+\section*{10\quad Sharpness with identical block totals}
+A single narrow triangular perturbation suffices. The construction below uses the two height sequences from Section 6. The sign of the $\log\log i$ term is dictated by the cost of one Gaussian tail.
+
+\begin{theorem}[A common calendar and common totals]
+In Section 8 take $\tau=\gamma=(\log2)/4$, $I=4\tau$, $\chi=2\tau$, $v=0$, $c=1/64$ and $C=129$. There exists one reset schedule with $s_0=1$ and $\delta=1/1024$ such that for every $A(t)\to\infty$ there are two masks satisfying the count envelope of Section 8. They agree in cumulative count at every reset and every block end, and have the same number of observations in each block. Yet $\mathcal D_1=\infty$, $\mathcal D_2<\infty$ and
+\[
+ |N_1(t)-N_2(t)|=o\big(A(t)\sqrt t/r(t)\big),\qquad
+ |N_1(t)-N_2(t)|=o(\sqrt t).
+\]
+\end{theorem}
+
+\paragraph{One peak per block.}
+Take the maximum of $s_i+1$ and the prescribed recurrence value, using $s_i+1$ alone when $i<2$. The recurrence wins eventually. Put $p=\lfloor n_i/2\rfloor$, $s=s_i$ and choose a target $2\le z\le2\sqrt{\log i}$. On sufficiently late blocks use
+\[
+ w=\frac{s-z\sqrt p}{4},\qquad
+ N(t)=\left\lfloor\frac t2+\left(w-\frac{|t-p|}{2}\right)_+\right\rfloor.
+\]
+Use $\lfloor t/2\rfloor$ on the initial blocks. The count before rounding has slopes $1/2,1,0,1/2$. The triangular addition vanishes at both ends, since $0\le2w\le s$ and $s/n_i\to0$. Rounding therefore gives steps zero or one, including between blocks. On the support $t\ge n_i/3$ and $w\le s/4\le4\sqrt{n_i\log i}$ eventually. Thus $1+w\le129\sqrt t\,r(t)$ there. Elsewhere rounding costs at most one.
+
+\paragraph{The cost of a peak.}
+On $|t-p|\le2w$, the barrier $z_{it}$ is at least $z$. This follows from $|\sqrt t-\sqrt p|\le |t-p|/\sqrt p$. At $p$ the barrier is at most $z+4/\sqrt p\le\sqrt{z^2+1}$. The support has logarithmic length at most $2s/(p-s)\le1/z^2$. An interval of length $l$ with barriers at least $b\ge2$ costs at most $C(2+b^2l)\bp(b)$, by counting at most $2+hl$ cells per level and summing their geometrically decreasing weights. Outside the support the barrier is at least $2z$, so the remaining cost is $O_K(\bp(z))$. The center alone gives a matching lower bound. Thus the series test reduces to $\sum_i\bp(z_i)$.
+
+\paragraph{Choosing the two targets.}
+In Section 6 choose the allowance $W(t)=\min\{\sqrt{A(t)},\sqrt{r(t)}\}$ for large $t$. Use one target sequence for each mask. Now the count gap costs at most one plus the difference of widths. For late dates on the support, $r(t)\asymp\sqrt{\log i}$ and the group index plus one is at most $W(t)$. Hence the gap is bounded by $2W(t)\sqrt t/r(t)$ eventually. Take $K$ as in Theorem 6 to finish the proof.
+
+\paragraph{Interpretation.}
+A noiseless half-circle observation gives $I=\log2$ and $v=0$. A uniform log multiplier on $[\chi-\sqrt3\tau,\chi+\sqrt3\tau]$ has mean $\chi=2\tau$ and variance $\tau^2$. In particular the lower endpoint is positive. This identifies a candidate coding model for the example. The step from the two Gaussian series to two conditional output laws uses Theorem 8 of [1] and remains outside this verification.
+
+\newpage
+\section*{11\quad Rounding the negative margin}
+Here and in Section 12 we consider the real cumulative paths $F,S$ from Section 5, conditional on the stated coupling. Suppose each observed log likelihood increment is bounded above by $M\ge0$. Let $0\le\gamma<\chi$, $g_j\le\gamma j$ and $4\delta(1+\chi+M)<\chi-\gamma$.
+
+\begin{theorem}[All prefixes]
+If $\mathcal D<\infty$, then almost surely the following holds for every visible scale path $V$ with $|V(t)-S(t)|=O(\log(2+t))$. Define
+\begin{align*}
+ R_k&=\max\left\{0,\left\lceil\max_{s_k\le t\le n_k}
+ \{F_{s_k:t}-(V(t)-G_k)_+\}\right\rceil\right\},\\
+ A_k&=\sum_{j<k}R_j.
+\end{align*}
+For all sufficiently large $k$ and every $t\in[s_k,n_k]$,
+\[
+ A_k+F_{s_k:t}-V(t)\le-t^{1/3}.
+\]
+This sum includes short blocks. The assertion uses the reset list supplied to the test.
+\end{theorem}
+\paragraph{Scale limit and short prefixes.}
+Concentration of the independent bounded scale copies and summability of the copy errors give $S(t)/t\to\chi$. Thus $V(t)/t\to\chi$. If $t+1-s_k<\delta t$, the letter bound and the choice of $\delta$ imply
+\[
+ \gamma s_k+F_{s_k:t}-V(t)\le-2t^{1/3}
+\]
+eventually. For a wholly short block, use $t\ge(1-\delta)n_k$ and $G_k\le\gamma(n_k+1)$ to conclude separately that $R_k=0$ eventually.
+
+\paragraph{Eligible prefixes.}
+Each long block adds at least $\delta/2$ to $\log s_{j+1}-\log s_j$. Thus the number of previous long blocks is $O(\log(2+s_k))$. Rounding costs at most one per block, and the visible scale contributes at most $O(\log(2+s_k))$ per previous long block. The finitely many short-block charges contribute a constant. The whole error fits inside the negative margin $2T^{9/20}$ with $t^{1/3}$ left over.
+
+\paragraph{The initial excess.}
+Choose a common good starting index $a$. Fix $C=(A_a-\gamma s_a)_+$. The invariant $A_k\le\gamma s_k+C$ propagates without requiring $C$ to fit under the current margin. For an eligible maximizing prefix the new charge leaves at most $\max(A_k,G_k)$. For a short one it leaves at most $\max(A_k,G_k+C)$. Both claims absorb the ceiling by one unit of margin. Only after this induction do we move the cutoff until $C\le t^{1/3}$.
+
+\newpage
+\section*{12\quad Trimming and a conditional separation test}
+\begin{theorem}[Retained score]
+Under the hypotheses of Section 11, if $\mathcal D=\infty$, almost surely the following holds for every $V(t)\le S(t)+D$ with fixed $D\ge0$. Delete any fixed initial blocks. Infinitely many eligible pairs admit a selection of earlier long blocks and a terminal prefix satisfying the rule below.
+\end{theorem}
+Use $b_k=n_k$ for earlier blocks and $b_i=T$ for the terminal block. In each prefix ending at $u_k$, trim the first $\lceil b_k^{3/20}\rceil$ dates. Retain it only if at least $b_k^{3/10}$ observations remain. Write $L$ for the earlier retained blocks and $F_k^*$ for the score after trimming. An unused terminal prefix contributes zero letters and zero score but retains its scale charge. Put $p_k=\lfloor V(u_k)\rfloor$. The conclusion is
+\[
+ F_i^*+\sum_{k\in L}F_k^* >
+ p_i+\sum_{k\in L}(p_k-G_k)_+ + T^{9/20}.
+\]
+\paragraph{Why the margin survives.}
+The loss in a segment is at most $C b_k^{3/10}$ by the one-letter upper bound, with $C$ enlarged to account for the fixed initial deletion. Earlier segment endpoints are bounded by the corresponding block ends. Each slab costs at most $D$ more than the original scale fee. There are $O(1+\log T)$ earlier long blocks, all with $n_k<2T$. Their losses together with the terminal loss are eventually at most $T^{9/20}$. The incoming surplus is strictly greater than $2T^{9/20}$ by Section 5.
+
+\paragraph{Counting candidate paths.}
+At epoch $\ell$, take at most $\exp(A(\ell+1)^2)$ discrete choices, each specifying at most $A(\ell+1)$ meshes. For $1\le b\le2T$ and $P\ge0$ set $m=b^{-P}\exp(-p)$. At each reverse step suppose the possible integers satisfy $|km-x|\le CT\exp(-G)+m$, with $x$ allowed to depend on all later choices. Their number is at most
+\[
+ (2C+4)(2T)^{P+1}\exp((p-G)_+).
+\]
+The terminal step uses $G=0$ and a nonnegative slab. For fixed discrete choices, let $J$ be the sum of the clipped slab charges. Multiplication along the tree gives at most $\exp(J+B(\ell+1)^2)$ paths.
+
+\paragraph{Conditional conclusion.}
+Use products of nonnegative integrable one-letter factors of reference mean at most one on distinct dates. Test at log threshold $J+T^{9/20}/2$. The sum of reference probabilities is finite by the count above. Apply the count separately for each fixed report. Section 13 specifies which laws can then be separated.
+
+\newpage
+\section*{13\quad Separating laws given the reports}
+Write $b$ for the observed reports and $y$ for the letter stream. The distinction between testing $y$ and testing $(b,y)$ matters. A letter stream can have exactly the reference law even if it is determined by the reports.
+
+\begin{theorem}[Conditional separation]
+Assume Section 12 and $\mathcal D=\infty$. On the coupling space let the measurable record $(b,y)$ have joint distribution $\nu(db)Q_b(dy)$. Let $P=\bigotimes_j p_j$ on a countable alphabet. Fix a deletion of $m$ letters and an initial cutoff of $a$ blocks.
+
+For each report use a candidate family of the form in Section 12, allowing the tree, dates, factors and charges to vary with the report. Assume each epoch's winning event is jointly measurable. For almost every report all candidates eventually use dates at least $m$. Suppose almost surely every sufficiently late eligible pair admitting the retained score after the cutoff gives a winning candidate in its epoch. Then for $\nu$-almost every report,
+\[
+ P\circ D_m^{-1}\ \perp\ Q_b\circ D_m^{-1},\qquad
+ D_m(y)_j=y_{m+j}.
+\]
+\end{theorem}
+\paragraph{Proof.}
+A win requires positive factors on the selected dates and a sum of their logarithms at least the threshold in Section 12. Under the true joint law, Theorem 9 and the coverage hypothesis give wins in infinitely many epochs. Indeed only finitely many eligible pairs lie in any bounded set of epochs. The limsup of winning events is measurable in $(b,y)$ and therefore has $Q_b$-probability one for almost every $b$. This is the only event for which we condition the true-path argument. We never assert that the independent copies remain independent given the reports.
+
+For each such report the products have reference expectation at most one by independence on distinct dates. The count and threshold of Section 12 give a summable bound. Thus the limsup of product threshold crossings is reference-null. It contains the limsup of wins and is measurable on the suffix, since all sufficiently late products use only that suffix. This separates the laws. If the hypotheses hold for every $m$, possibly with different families, intersect the resulting countably many full-measure sets of reports.
+
+\paragraph{A control.}
+Let $b$ consist of independent fair bits and set $y=b$. The marginal law of $y$ equals $P$, whereas every conditional suffix is a point mass on a $P$-null singleton. The marginal test alone cannot justify the coding application. Constructing the covering grids from the observed reports is a separate geometric problem. In the application one should take $V=S$ or justify the terminal slab and phase bounds separately.
+
+\newpage
+\section*{14\quad Thinning without changing the score}
+\begin{theorem}[Exact thinning]
+Put $\rho=1+\delta/2$. Keep $a_0=s_0$. Given $a_k$, take as $a_{k+1}$ the last later reset strictly below $\rho a_k$, using the next reset if there is no such date. Keep the original $g$ and $\delta$. There is a bijection between eligible pairs for the thinned and original schedules. Corresponding scores agree for every realization of both walks. In particular all summands of $\mathcal D$ are preserved. Moreover
+\[
+ a_{k+2}\ge \rho a_k,\qquad
+ \#\{k:a_k\le t\}\le
+ \left(\frac{2}{\log 2}+\frac{2}{\log\rho}\right)\log(2+t).
+\]
+\end{theorem}
+\paragraph{Proof.}
+If a retained gap joins consecutive original resets, its dates and successor charge are unchanged. Otherwise write $a,b$ for the two retained resets. For any $a\le u\le t<b$,
+\[
+ t+1-u\le b-a<\delta a/2<\delta t .
+\]
+No original block within this gap is long and the merged block is short. Neither schedule has an eligible date in this gap. Matching the remaining windows by epoch and physical starting date matches the entire list of earlier long blocks. The observation and scale clocks are unchanged. This proves the pathwise identity.
+
+By maximality the next reset after $a_{k+1}$ is at least $\rho a_k$. Thus each parity subsequence contains at most $1+\log t/\log\rho$ dates up to $t\ge1$. This gives the displayed bound, including the empty case at zero.
+
+\paragraph{The visible scale.}
+For log multipliers $A_j$ with $|A_j|\le K$, reveal every date outside the retained resets and let $V(t)$ be the sum of the revealed increments through $t$. Then
+\[
+ |V(t)-S(t)|\le K\left(\frac{2}{\log 2}+\frac{2}{\log\rho}\right)\log(2+t).
+\]
+Consequently Section 11 applies directly on the thinned schedule. Exact thinning identifies scores. To return to the original information one still needs a measurable projection, treated in Section 15.
+
+\paragraph{Reset indices in Section 8.}
+The quadratic recurrence uses consecutive resets. Its labels matter because of $\log i$. To match a list starting at index one in [1], keep its labels from a sufficiently large $j$ with $s_j>j$ and pad indices $0\le k<j$ by $k+1$. Conversely one may omit index zero from the example. Finitely many initial changes alter later scores by a single almost surely finite random constant from earlier profits. The growing opposite margins in Theorem 1 preclude different classifications. This indexing observation is separate from exact thinning.
+
+\newpage
+\section*{15\quad From retained paths to the conditional law}
+Let $b$ be enlarged reports with law $\nu$ and $f(b)$ the original reports. Let $(b,y)$ be a measurable record on the coupling space with law induced by $\mu$. Suppose $(f(b),y)$ has law $(f_*\nu)(dc)Q_c(dy)$ for a probability kernel $Q$. Use the countable product reference $P$ of Section 13. Assume almost surely $p_j(\{y_j\})>0$ at every index, including any dummy index zero.
+
+\begin{theorem}[Conditional comparison]
+Assume Section 11, measurable increments, bounded log multipliers and $\mathcal D<\infty$. Use Section 14's thinned schedule and visible scale. For all sufficiently large $m$ impose the following estimates, with $k=a_m$, $W=(b,D_k y)$ and $P_m=\nu\otimes(P\circ D_k^{-1})$.
+
+Let $U_n$ be the true paths satisfying the Section 11 cap at all dates in $[k,k+n)$, restarting the sum of completed charges at zero at $k$. There must be integrable functions $H_n,Z_n$ under $P_m$, common to all tests, with $H_0=1$, $H_n\ge0$, $H_{n+1}\le H_n+Z_n$ almost everywhere and
+\[
+ \int_E H_n\,dP_m=\mu(W^{-1}E\cap U_n),\quad
+ \int |Z_n|\,dP_m\le {\bf1}_{n=0}\eta_m+
+ C\e^{-(k+n)^{1/3}/2+C\log^2(2+k+n)}.
+\]
+Here $E$ is any measurable event in all enlarged reports and the first $n$ suffix letters, $\eta_m\ge0$ tends to zero and $C\ge0$ is fixed. Then for almost every original report $c$, $Q_c\ll P$, its completed tail is trivial, and
+\[
+ \sup_E |Q_c(D_j^{-1}E)-P(D_j^{-1}E)|\longrightarrow 0 .
+\]
+\end{theorem}
+\paragraph{Proof.}
+Integrating the recursion on $E$ costs at most the sum of the displayed allowances. The discarded probability is bounded by the probability of any later full-history cap failure, since restarting removes nonnegative charges. This tends to zero by Theorem 8. The innovation series has an eventual inverse-square majorant. Thus the true probability of every such test is at most its reference probability plus a uniform error tending to zero. Approximation by finite letter events extends the bound to every joint event.
+
+Intersect a joint reference-null set with the legal records and allow arbitrary finite changes of letters at fixed reports. This measurable saturation is still null by countability, positivity of every legal finite prefix and Fubini. It can be tested on every suffix. Sending $m$ to infinity gives joint absolute continuity. Projecting by $f$ and disintegrating gives $Q_c\ll P$. Completed-tail triviality follows under domination. For variation, approximate $dQ_c/dP$ in $L^1(P)$ by its conditional expectations on the first $j$ letters. Independence makes the approximation integrate to $P(E)$ on every suffix event $E$. The $L^1$ error bounds the supremum.
+
+\newpage
+\section*{16\quad Scope and reproducibility}
+\paragraph{Where the verification ends.}
+\code{masked_coupled_alternative} transfers both margins to original cumulative paths if their errors through $2T$ are almost surely $O(T^{11/25})$. Constructing the required joint law from the coding model remains open. The bounded independent increment argument above excludes general hidden Markov dependence. Theorems 8, 9, 10 and 12 here are conditional. Section 15 requires independent estimates for the actual filter. The inequalities alone allow witnesses using future letters. Geometric coverage, recovery and uniqueness remain open in Lean. Theorems 6 and 7 above give the Gaussian criterion, stability and sharpness for Theorem~10 of [1]. None of Theorems 8, 10 and 11 of [1] has a complete Lean proof here.
+
+\small
+\paragraph{Reading the formal statements.}
+All the names below are in the namespace \code{Irregular}. The supplement's theorem numbers are local to this note.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Entry point in the Lean sources \\
+\midrule
+Theorem 1 & \code{masked_gaussian_alternative}\\
+Theorem 2 & \code{masked_mass_stability}\\
+Theorem 3 & \code{drift_test}\\
+Theorem 4 & \code{sharp_gaussian_example}\\
+Theorem 5 & \code{gaussian_clock_hit}\\
+Theorem 6 & \code{occupied_criterion}\\
+Stability in Theorem 6 & \code{occupied_stability}\\
+Theorem 7 & \code{full_equal_totals_sharpness}\\
+Theorems 8 and 9 & \code{copied_filter_and_tickets}\\
+Theorem 10 & \code{copied_report_separation}\\
+Theorem 11 & \code{kept_mass}, \code{sparse_date_count}\\
+Theorem 12 & \code{thinned_conditional_comparison}\\
+Suffix variation & \code{ac_suffix_variation}\\
+Candidate count & \code{mesh_paths_epoch}\\
+Local approximation & \code{masked_local_alternative}\\
+Bounded independent copies & \code{masked_copy_alternative}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Independent checks.}
+The file \code{note/controls.py} uses exact arithmetic to compare the maximum over all selections of prefixes with the sum of clipped profits. It also checks the first thirteen blocks of the example on page 4 and the finite family obtained by resetting every date with $\delta=1/8$. These calculations illustrate the formulas. The asymptotic proofs are in the Lean files.
+
+\paragraph{Reproduction.}
+The archive contains the draft [1] and the complete sources for this supplement. Run \code{python replay.py} after installing the specified toolchain and the Mathlib dependencies as described in the README. The script recompiles the sources in an isolated directory, treats warnings as errors, checks the axioms used by the listed results and invokes the Lean checker. The axiom check permits propositional extensionality, classical choice and quotient soundness.
+
+\paragraph{Verification and disclosure.}
+The archive includes the proof sources, version pins for Lean 4.34.1 [2] and Mathlib, replay script and axiom audit. OpenAI tools assisted with proofs, implementation, review and writing.
+
+\par\noindent [1] R. Gounder and S. Schmidt. \emph{Information recovery with irregular precision in random lacunary codings}. Research draft, 18 December 2026.
+
+\par\noindent [2] L. de Moura and S. Ullrich. \emph{\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 Theorem Prover and Programming Language}}. CADE 28, 2021, pp.\ 625--635.
+\end{document}

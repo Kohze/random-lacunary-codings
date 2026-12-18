@@ -1,0 +1,708 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Information recovery with irregular precision in random lacunary codings},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Information recovery with irregular precision}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}Information recovery with irregular precision\\in random lacunary codings}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Research draft for verification}\end{center}
+\begin{abstract}
+We study a point observed through a fixed periodic partition and a finite noisy channel at successive products of independent positive multipliers. The observer receives a bin label for each multiplier. At an arbitrary infinite sequence of times the precision drops below the logarithmic growth rate. We propose a series test for absolute continuity versus singularity of the conditional record. At critical mutual information it reduces to a Gaussian tail with a deterministic correction from previous runs. Above criticality it uses positive parts of correlated Gaussian sums. In the singular regime a second test distinguishes recovery of a corrected point from a trivial tail. For geometric reset times the proposed transition includes equality. At criticality a quadratic spacing scale replaces the geometric one. We extend the test to hidden Markov multipliers and arbitrary deterministic missing outputs. We give two sharp stability scales for observation counts, one uniform in the reset schedule and one for quadratic spacing. Two schedules can agree on the number of observations in every reset block and still give opposite answers.
+\end{abstract}
+\noindent\textbf{Keywords.} Random products, information recovery, quantization, tail sigma-field, Gaussian comparison, intermittent precision.
+
+\section{A timing question}
+Take a point uniform on $[1,2]$ and transmit a binary label determined by the half-circle containing its multiplied phase. Suppose that all but a set of density zero of the multipliers are reported to high precision. Does an infinite suffix of the record determine a continuous random variable? In the model below both answers occur, even with the same multiplier and channel laws. A third possibility is a singular record with a trivial tail. The positions of the low-precision reports and how much uncertainty they leave both matter.
+
+We begin with all channel outputs observed. Theorem~\ref{th:mask} then allows any deterministic set of missing letters. Theorem~\ref{th:uniform} shows that count differences of order $\sqrt{t/\log\log t}$ preserve the classification for every allowed schedule. For the quadratic family the scale increases to $\sqrt{t/\log\log\log t}$. Beyond this scale Theorem~\ref{th:optimal} gives opposite outcomes with identical observation totals in every block even when the two counts differ by $o(\sqrt t)$. The comparison with exact and uniformly rounded multipliers is developed in \cite{GS}. For context on lacunary sequences see \cite{ABT}, on periodic quantization see \cite{Bouf}, and on almost-sure observation maps see \cite{BGS}. The independent-increment tail boundary is a classical problem \cite{BV}. Our question concerns the smaller sigma-field visible after quantization and channel noise. We make no claim of priority.
+
+\section{Model and classification}
+Let $A_j$ be iid with bounded density on $[a,b]\subset(0,\infty)$,
+$\chi=\E\log A_j>0$, $\tau^2=\Var(\log A_j)>0$,
+$R_t=\prod_{j\le t}A_j$, $S_t=\log R_t$, $S_0=0$.
+The independent point $x$ has any probability law on a compact subinterval of $(0,\infty)$. Partition $\T=\R/\mathbb Z$ into finitely many half-open intervals of lengths $p_i>0$, with label map $L$. Conditional on $x$ and the scales, the $Y_j$ are independent with law $W_{L(R_jx)}$ for fixed probability rows on a finite alphabet. Delete unused letters and write
+\[
+ r_y=\sum_i p_i W_i(y),\qquad P=r^{\otimes\N},\qquad
+ \xi=\log(W_i(y)/r_y)\quad\text{with weights }p_iW_i(y).
+\]
+Use only positive weights in this definition. Put $I=\E\xi$, $v=\Var\xi$, and $\sigma^2=v+\tau^2$. Logarithms are natural.
+
+At deterministic times $s_1<s_2<\dots$ the observer sees a coarse bin for $A_s$. Call these times resets. At every other time the observer sees a fine bin. All bins are intervals in deterministic finite or countable partitions. At reset $s$ assume at most $C\e^{g_s}$ bins of length at most $C\e^{-g_s}$, where $g_s$ is nonnegative, nondecreasing along resets and $g_s\le\gamma s$ for a fixed $0\le\gamma<\chi$. At fine times $j$ assume mesh at most $C\e^{-\Gamma j}$ with $\Gamma>\chi$. Thus equal bins with the respective rounded-up counts are allowed. The entire bin sequence $\mathcal C$ is side information. Write $Q_{\mathcal C}$ for the conditional output law and $\mathcal T_Y$ for the completed intersection of the output suffix fields under this law.
+
+A block starts at reset $s$ and ends at $b'=s_{\rm next}-1$. In the sequel write $n$ for this end, $m=n-s+1$ and $G=g_{n+1}$. Choose $0<\delta<1/4$ so small that
+\[
+  4\delta(1+\chi+I+\log(1/\min_y r_y))<\chi-\gamma .
+\]
+List only blocks satisfying $m\ge\delta n$ in chronological order, with subscripts $i$. Their ends grow at least geometrically since $n_{i-1}<s_i\le(1-\delta)n_i+1$. A series over finitely many such blocks converges. Write $u_+=\max(u,0)$ and $\bp(z)=\Prb\{N(0,1)>z\}$.
+
+\begin{theorem}[Proposed irregular precision test]\label{th:main}
+For $I<\chi$ declare the test convergent. For $I=\chi$ use
+\begin{equation}\label{eq:critical}
+ D_i=\sum_{k<i}(G_k-\chi(s_k-1))_+,\qquad
+ \sum_i \bp\left(\frac{\chi(s_i-1)-D_i}{\sigma\sqrt{m_i}}\right).
+\end{equation}
+For $I>\chi$ take independent standard Brownian motions $B,H$ used only to specify finite-dimensional Gaussian probabilities. Put
+\begin{align}
+ X_i&=I m_i-\chi n_i+\sqrt v\,[B(n_i)-B(s_i-1)]-\tau H(n_i),\nonumber\\
+ p_i^*&=\Prb\left\{\sum_{k<i}(G_k+X_k)_+ + X_i>0\right\}.
+ \label{eq:super}
+\end{align}
+Use the series $\sum_i p_i^*$. Then for almost every $\mathcal C$ the following assertions hold.
+\begin{enumerate}
+\item Convergence gives $Q_{\mathcal C}\ll P$, trivial output tail and convergence of the suffix laws to the reference in total variation.
+\item Divergence gives $Q_{\mathcal C}\perp P$. If $\sum_s\e^{-2g_s}<\infty$ over resets, let $c_j=\E[\log A_j\mid \mathcal C_j]$. Then
+\[
+ Z=x\exp\left(\sum_{j\ge1}(\log A_j-c_j)\right)
+\]
+exists, has a conditional density, and $\mathcal T_Y=\sigma(Z)$ modulo null sets.
+\item If $\sum_s\e^{-2g_s}=\infty$, the output tail is trivial in both cases.
+\end{enumerate}
+\end{theorem}
+
+The sum in \eqref{eq:super} uses the same $H$ at every end. Independent endpoint values can reverse the classification, as shown below. The Gaussian integrals use only lengths, endpoints, precisions, means and variances. The reset at $n+1$ determines the resolution at which information from the block ending at $n$ can be retained.
+
+\section{Explicit consequences}
+\begin{corollary}[Two spacing transitions]\label{cor:examples}
+Let $g_s=\gamma s$.
+\begin{enumerate}
+\item For $I>\chi$ and $s_i=\lfloor q^i\rfloor$, $q>1$, ignoring repetitions at the start, singularity holds exactly when
+\[
+ q\ge (I-\gamma)/(I-\chi).
+\]
+\item For $I=\chi$, take $s_{i+1}=\lfloor c s_i^2/\log i\rfloor$ starting sufficiently late and sufficiently large, $c>0$. Singularity holds exactly when
+\[
+ c\ge c_*=(\chi-\gamma)^2/(2\sigma^2).
+\]
+\end{enumerate}
+For positive $\gamma$ these are recovery thresholds. At $\gamma=0$ the tail is always trivial.
+\end{corollary}
+\begin{proof}
+For geometric times the mean of $G_i+X_i$ is $(I-\chi+\gamma-I/q)n_i+O(1)$. The difference between the random sum of positive parts and the sum formed with their means has $L^2$ norm $O(\sqrt{n_i})$ by geometric growth. If the mean coefficient is nonpositive, the last mean in \eqref{eq:super} is strictly negative of linear order, except possibly for $\gamma=0$ at equality. If it is positive, the signed total has deterministic leading coefficient
+\[
+ I-\chi-I/q+\frac{I-\chi+\gamma-I/q}{q-1}
+ =\frac{q(I-\chi)-(I-\gamma)}{q-1}.
+\]
+Negative coefficients give summability by Chebyshev and positive coefficients give divergence. At equality, for $\gamma>0$, dropping positive-part truncation gives a Gaussian lower comparison of mean $O(i)$ and variance at least $\tau^2m_i$. For $\gamma=0$ use $X_i$ alone. If the blocks fail the length cutoff eventually then the inequality is strictly subcritical by the choice of $\delta$. At the exact cutoff one may shrink $\delta$.
+
+In the quadratic example $D_i=\gamma s_i+O(s_{i-1}+i)$ by telescoping for $\gamma>0$, and $D_i=0$ for $\gamma=0$. The normal argument squared divided by two is $(c_*/c)\log i+o(1)$. Mills' inequalities give terms comparable to $i^{-c_*/c}/\sqrt{\log i}$. This includes equality. The specified rounding matters. An arbitrary asymptotic equivalence of the spacing alone need not decide the endpoint.
+\end{proof}
+
+All these schedules have fine-time density one. Conversely, fine runs of sublinear length force convergence since only finitely many blocks enter the test. In particular a density-zero set of fine times cannot yield a nontrivial tail in this model.
+
+\paragraph{A diagnostic example.}
+Let the labels be the two half-circles and use a noiseless channel. Choose $\log A$ uniform on $[\chi-1/2,\chi+1/2]$. For $\chi=3/5$, $\gamma=3/10$ and $I=\log2$, geometric resets with $q=4$ give a trivial tail and $q=5$ give recovery. At $q=5$ the individual mean $I m_i-\chi n_i$ is still negative of linear order. The accumulated earlier terms change the prediction. Keeping $q=5$ but giving no information at resets instead gives convergence. At $q=9$ and unreported resets the law is singular with trivial tail.
+
+\begin{corollary}[A boundary where covariance decides]\label{cor:cov}
+Let $0<\gamma<\chi<I$, $g_s=\gamma s$, $a'=I-\chi$ and $q=(I-\gamma)/a'$. Starting sufficiently late with a sufficiently large integer end, take consecutive block ends
+\[
+ n_i=\left\lfloor q n_{i-1}-d\sqrt{q n_{i-1}\log i}\right\rfloor,\quad
+ s_i=n_{i-1}+1,\quad d>0.
+\]
+Set
+\[
+ D=\frac{a'd}{1-q^{-1/2}},\quad
+ V=v+\tau^2\frac{q(q+1)}{(q-1)^2},\qquad V_0=v+\tau^2\frac{q}{q-1}.
+\]
+Recovery holds exactly for $D^2\le 2V$. Replacing $H(n_k)$ by independent normals of variance $n_k$ in \eqref{eq:super} would instead give $D^2\le 2V_0$.
+\end{corollary}
+\begin{proof}
+All blocks are eventually long. The means of $G_i+X_i$ are positive of linear order, since $I-\chi+\gamma-I/q>0$. Replacing all previous positive parts by their signed arguments therefore costs a nonnegative error of uniformly bounded expectation by Gaussian tails. The probability this exceeds $n_i^{1/4}$ is summable, and a shift of that size in the resulting normal threshold also gives a summable error by its bounded standardized density.
+
+The signed mean changes at each step by $a'(n_i-q n_{i-1})+\gamma$. A sufficiently large start gives geometric growth with lower ratio $(q+1)/2$, hence $n_i/q^i$ tends to a positive constant with exponentially small relative error by the summability of the relative decrements. Summing the increments gives
+\[
+ -D\sqrt{n_i\log i}+O\left(\frac{\sqrt{n_i}}{i\sqrt{\log i}}+i\right).
+\]
+Indeed for lags $j\le i/2$ replace $\sqrt{\log(i-j)}$ by $\sqrt{\log i}$ at cost $O(j/(i\sqrt{\log i}))$ against the weights $q^{-j/2}$. Larger lags are exponentially small after normalization. Replacing $\sqrt{q n_{k-1}}$ by $\sqrt{n_k}$ costs $O(\log k)$ per increment, absorbed in the displayed bound. The information variance is $v n_i+O(1)$, and the scale variance divided by $n_i$ approaches $\tau^2\sum_{j\ge0}(2j+1)q^{-j}$ with exponentially small error, since the covariance uses the earlier end. Independent endpoints would remove $2j$ from this sum. Mills' inequalities now give probabilities comparable to $i^{-D^2/(2V)}/\sqrt{\log i}$ in the shared case and the same formula with $V_0$ in the independent case. This proves both endpoints.
+\end{proof}
+
+\section{The random scores}\label{sec:score}
+Under the true law put $\ell_j=\log(W_{L(R_j x)}(Y_j)/r_{Y_j})$ and
+\[
+ F_{s:t}=\sum_{j=s}^t\ell_j,\qquad
+ X_{s:t}=F_{s:t}-S_t,\qquad M_{s:n}=\max_{s\le t\le n} X_{s:t}.
+\]
+We distinguish this random $X_{s:t}$ from its Gaussian surrogate $X_i$ in \eqref{eq:super}. All true letter scores are bounded almost surely. We use the following elementary coupling from the fixed-input argument of \cite{GS}.
+
+\begin{lemma}\label{lem:copy}
+For each fixed $x$ the cumulative sums of $\ell_j$ and $\log A_j$ can simultaneously be replaced, with almost surely bounded errors uniform in time, by sums of two independent iid sequences of laws $\xi$ and $\log A_1$.
+\end{lemma}
+\begin{proof}
+Partition log scales at time $j$ into $O(j^2)$ intervals of length at most $j^{-2}$. Given the exact past, compare the new bin and phase label with independent draws from their bin and length laws. For bin $D$ on the scale axis the discrepancy for a label is $\int \rho_D(t)h(R_{j-1}xt)\dd t$, with $\rho_D$ the restricted density and $h$ a centered interval indicator. Average its absolute value over $A_{j-1}$. By Plancherel each nonzero harmonic $k$ contributes at most $C\|\rho_D\|_2(R_{j-2}x|k|)^{-1/2}$ before multiplication by the Fourier coefficient. Sum using coefficients $O(1/|k|)$ and Cauchy--Schwarz over bins. The result is $O(j\e^{-c j})$ on $S_{j-2}\ge\chi(j-2)/2$. The complementary event has exponentially small probability by Hoeffding's inequality. All Fourier limits follow by Fejér approximation and bounded convergence.
+
+Maximally couple these pairs successively, then draw each scale from its corresponding conditional distribution, the copy using only its bin. The copied pair law is fixed given the entire previously generated history. Share an independent uniform variable to generate the two channel letters. Only finitely many pairs disagree almost surely and at matched bins the log difference is at most $j^{-2}$. This proves both conclusions.
+\end{proof}
+
+\begin{proposition}[Margins]\label{prop:margin}
+In the convergence case, almost surely, for each sufficiently late block and every $s\le t\le n$,
+\begin{equation}\label{eq:negative}
+ \sum_{k:\ n_k<s}(G_k+M_{s_k:n_k})_+ + X_{s:t} \le -2t^{1/3}.
+\end{equation}
+This remains true with $-t^{1/3}$ on the right if the reset list is thinned as in Section~\ref{sec:ac}, $S$ is changed by $O(\log(2t))$ at each time and the maxima are rounded up. The sum in the thinned version includes all preceding retained blocks.
+
+In the divergence case, almost surely for infinitely many long blocks $i$ there is $s_i\le t\le n_i$ with
+\begin{equation}\label{eq:positive}
+ \sum_{k<i}(G_k+X_{s_k:n_k})_+ + X_{s_i:t} > n_i^{2/5}.
+\end{equation}
+At these crossings $t-s_i+1\ge c n_i^{2/5}$ eventually for a fixed $c>0$.
+\end{proposition}
+\begin{proof}
+We may use the copies of Lemma~\ref{lem:copy}, paying $O(1)$ per block. Uniformly in partial sums through $n$ the centered errors of the copies are $O(\sqrt n\log(2n))$ almost surely by Hoeffding and summation. For any short block, including an artificial one in the thinning, $G+M_{s:n}\le -c_1 n$ eventually. Indeed $G\le\gamma(n+1)$, $s>(1-\delta)n$, and the score per letter is bounded by $\log(1/\min r_y)$. Such terms and finite initial discrepancies cost $O(1)$ in cumulative sums. The additional perturbations allowed in the thinned version cost $O(\log^2(2n))$ through $n$. Below we obtain stronger margins absorbing these errors.
+
+\paragraph{At and below criticality.}
+For $I\le\chi$, $M_{s:n}=-\chi(s-1)+O(\sqrt n\log(2n))$ uniformly, by taking the first step for a lower bound. The deterministic sum $D_i$ in \eqref{eq:critical}, extended to any starting time $s$ by using all long blocks ending before $s$, is at most $\gamma s+O(1)$. Inductively, adding a positive term leaves at most $G_i+O(1)$ because the pre-existing sum is at most $\gamma s_i+O(1)$ and $\chi(s_i-1)\ge\gamma s_i$ eventually. If no term is added the same linear bound persists. The actual previous sum of maxima differs from this deterministic one by $O(\sqrt s\log(2s))$, by geometric growth. For $I=\chi$ the same estimate holds for the endpoint sum. For $I<\chi$ the current partial score has the extra negative drift $-(\chi-I)(t-s+1)$, and the past plus current score is eventually at most $-c_2 t$ uniformly. In that subcritical case this proves the required time-dependent margin directly, as in \eqref{eq:negative}.
+
+For $I=\chi$ and $s>n^{3/5}$ the deterministic deficit $\chi(s-1)-D$ dominates $\sqrt n\log(2n)$ and $n^{2/5}$. The corresponding Gaussian terms on long blocks are summable. On the remaining blocks $m\sim n$ and the previous error and the fluctuation of $S_{s-1}$ are $o(n^{2/5})$. For copied increments let $T_l$ be the sum of the first $l$ centered differences $\xi_j-\log A'_j$ within that block. The threshold for its maximum is $h=\chi(s-1)-D$, up to the errors just bounded.
+
+For any real $z$, $\Prb(\max_{1\le l\le m}T_l>z)$ lies between $\Prb(T_m>z)$ and $C\Prb(T_m>z)$. Indeed after the first strict crossing the probability of a nonnegative remaining sum is bounded below uniformly in the remaining length by the central limit theorem and the finitely many smaller lengths. By Berry--Esseen,
+\[
+ \Prb(T_m>h\pm 3 n^{2/5})=
+ \bp\left(\frac{h}{\sigma\sqrt m}\right)+O(n^{-1/10}).
+\]
+The errors are summable. Apply the first Borel--Cantelli lemma to the lower threshold under convergence and the independent second lemma to the upper threshold under divergence. This proves the claims at criticality.
+
+\paragraph{Above criticality.}
+For $I>\chi$, $M_{s:n}-X_{s:n}=O(\log(2n))$ almost surely, uniformly over the blocks. For copied differences of positive mean an exponential Markov bound on each reversed suffix gives $C\e^{-cu}$ for a drawdown exceeding $u$ after summing the geometric bounds over lengths. The same argument gives $\max_{j\le n}S_j-S_n=O(\log(2n))$.
+
+We justify the Gaussian replacement on the long blocks. Couple the copied information sum on each long block and the log sum on each interval between successive long ends to their respective normal variables, independently across the disjoint intervals and streams. For a bounded iid sum of length $m$ this can be done with expected absolute error $O(\sqrt{\log(2m)})$. Indeed integrate the standardized Berry--Esseen bound over $|z|\le C\sqrt{\log(2m)}$ and the Hoeffding and Gaussian tail bounds outside. Multiply by the standard deviation of the sum and use the one-dimensional quantile coupling identity. A zero-variance stream is exact. Conditional sampling inside each block preserves the original law. The expected accumulated comparison error of the endpoint statistic through $n_i$ is $O(\log^{5/2}(2n_i))$, since each log sum is reused at most $i=O(\log(2n_i))$ times and positive part is 1-Lipschitz. By Markov and geometric summability the error is eventually at most $n_i^{1/4}$ almost surely.
+
+Put $T_i^*=\sum_{k<i}(G_k+X_k)_++X_i$. Conditional on both Gaussian paths through $n_{i-1}$ the last increment has variance at least $\tau^2m_i$. Thus $\Prb(|T_i^*|\le 3n_i^{2/5})=O(n_i^{-1/10})$. The events $E_i=\{T_i^*>0\}$ occur infinitely often almost surely precisely when $\sum p_i^*=\infty$. Here are the dependence details. For $l<i$ condition on standardized independent Gaussian increments of the two streams through $n_l$, denoted by $z$. Write $g(z)=\Prb(E_i\mid z)$. Integrate the last independent normal first. With the intermediate increments held fixed the result is $\Phi(F(z))$, where $F$ has Lipschitz constant at most
+\[
+ \rho_{li}=C(1+i-l)\sqrt{n_l/n_i}.
+\]
+Indeed the terms through $l$ contribute at most $C\sum_{k\le l}\sqrt{n_k}$ in gradient norm before division by the terminal deviation. Each later log term adds at most $\tau\sqrt{n_l}$. Since $\vp^2\le C\Phi$ for the standard normal density and distribution function, Jensen gives $\|\nabla g\|^2\le C\rho_{li}^2 g$ almost everywhere. The Gaussian Poincaré inequality and Cauchy--Schwarz give
+\[
+ |\operatorname{Cov}(\ind_{E_l},\ind_{E_i})|
+ \le C\rho_{li}\sqrt{p_l^*p_i^*}.
+\]
+The lag bound is summable. Hence the variance of the count up to any index is at most a constant times its mean. Apply Chebyshev along a subsequence of means at least $k^2$. Convergence follows directly from the first Borel--Cantelli lemma.
+
+This proves \eqref{eq:positive} and the stronger negative margin on all long blocks. To include short blocks in the latter case, the past sum just before any sufficiently late long block plus its endpoint score is negative. Thus an update with positive profit leaves at most $G_i$. Between updates the sum stays fixed, so it is at most $\gamma s+O(1)$ before each short block. The short-block argument above then gives a linear negative margin. Finally in the divergent case the previous endpoint sum can exceed $\gamma s$ if earlier crossings have occurred. For $I>\chi$ we take $t=n_i$, so length is automatic. For $I=\chi$ the previous bound $\gamma s+O(\sqrt s\log(2s))$, the strong law and bounded information per letter force the stated length.
+\end{proof}
+
+\section{Absolute continuity from a negative margin}\label{sec:ac}
+We first prove the measure comparison needed on the convergence side. Reveal the multipliers at all fine times exactly. Divide the integers into geometric annuli $[(1+\eta)^k,(1+\eta)^{k+1})$, $\eta>0$ so small that $\eta<\delta/4$. Keep only the first and last reset in each nonempty annulus and reveal all other multipliers exactly. A cross-annulus gap between consecutive retained resets is unchanged. Every merged gap within an annulus has length at most $\eta n+2$. All long blocks are preserved. Each dyadic interval has a bounded number of new block ends, so $\sum_{n_i\le N} n_i^\alpha=O_\alpha(N^\alpha)$ for $\alpha>0$, now including the short retained blocks.
+
+Use coordinates
+\[
+ U_t=\log x+\sum_{s\le t\ {\rm retained}}\log A_s,\qquad
+ S'_t=\sum_{k\le t\ {\rm revealed}}\log A_k .
+\]
+The phase is $\exp(S'_t+U_t)$. The reported $S'_t$ differs from $S_t$ by $O(\log(2t))$ uniformly, and $|U_t|\le C\log(2t)$. Given this enlarged side information the hidden increments are independent, with log densities $K_s$ on a fixed compact interval satisfying
+\begin{equation}\label{eq:kernel}
+ \E\|K_s\|_2^2\le C_1\e^{g_s}.
+\end{equation}
+Indeed the unconditioned log density is bounded and the contribution of each nonnull cell after multiplication by its probability is at most that bound.
+
+Start the output suffix at a retained reset $s_0$ after the first one. Use the actual law of the enlarged side and independently sample reference letters of law $r$. Write $\E_0$ for this expectation. The density $f$ of $U_{s_0-1}$ conditional on the side has $\E_0\|f\|_2^2\le C_2$ independently of $s_0$, by the first retained density and convolution with probability measures. At a retained reset convolve with $K_s$ before multiplying by the likelihood. At every letter the likelihood multiplier as a function of the post-transition coordinate is
+\[
+  l_j(u)= W_{L(\exp(S'_j+u))}(Y_j)/r_{Y_j}.
+\]
+Under the reference its mean is one at each coordinate. Use unnormalized densities throughout. On a block $[s,n]$ the coordinate after the reset stays fixed. Let
+\[
+  d_t(u)=\sum_{j=s}^t\log l_j(u)-S'_t,\qquad
+  r_{\rm block}(u)=\left\lceil\max_{s\le t\le n} d_t(u)\right\rceil .
+\]
+Paths of zero likelihood can be discarded. Store the integer $r_{\rm block}$ of each completed block as part of the state and put $A=\sum_{\rm completed}(r_{\rm block}+G)_+$ for each resulting class. At time $t$, just after multiplying by $l_t$, remove the path if
+\begin{equation}\label{eq:cap}
+ A+d_t(u)>-t^{1/3}.
+\end{equation}
+During a block $A$ stays fixed. Assign its new integer only at completion. Densities from different histories in a class add. Nothing in this rule inspects future scales or future observations.
+
+\paragraph{One fresh multiplier.}
+For a bounded mean-zero periodic step function $h$ and any $F$ supported on $[-C\log(2j),C\log(2j)]$,
+\begin{equation}\label{eq:pl}
+ \E_{A_j}\left|\int F(u)h(\e^{S'_{j-1}+u} A_j)\dd u\right|^2
+ \le Cj^C\e^{-S'_{j-1}}\|F\|_2^2 .
+\end{equation}
+Change variables to $y=\e^u$. The squared norm of the transformed density is $\int |F(u)|^2\e^{-u}\dd u$. Plancherel and boundedness of the scale density give an extra factor $C(|k|\e^{S'_{j-1}})^{-1}$ for Fourier mode $k\ne0$. Sum the square roots with coefficients $O(1/|k|)$ and pass from Fejér means by bounded convergence. We apply this with $h=W_{L(\cdot)}(y)/r_y-1$ for the respective letters $y$.
+
+\begin{lemma}[Cost of a completed block]\label{lem:filter}
+Let $f_s$ be a fixed incoming class density just after convolution at $s$ and before its letter. Write $f_n^{[r]}$ for the part retained at the end with integer $r$. For a constant $C$ independent of the class, suffix and block,
+\[
+ \E_0\|K_{n+1}* f_n^{[r]}\|_2^2
+ \le C(2n)^C \exp((r+G)_+)\,\E_0\|f_s\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+For fixed deterministic $r$ impose additionally the online caps $d_t\le r$. The resulting density $h_t$ after time $t$ dominates the requested part at completion, even though it includes other final integers. At the first letter $h_s\le f_s/\min r_y$. For $j>s$, set $\Delta_j=h_{j-1}(l_j-1)$. Removed masses are nonnegative, so
+\[
+ 0\le K_{n+1}* f_n^{[r]}
+ \le K_{n+1}*h_s+\sum_{j=s+1}^n |K_{n+1}*\Delta_j|.
+\]
+For each $j>s$ the multiplier $A_j$ is revealed and independent of past, next kernel and reference letters. Apply \eqref{eq:pl} with $F(u)=h_{j-1}(u)K_{n+1}(z-u)$ and integrate over $z$. Independence and \eqref{eq:kernel} give
+\[
+ \E_0\|K_{n+1}*\Delta_j\|_2^2
+ \le Cj^C\e^G \E_0[\e^{-S'_{j-1}}\|h_{j-1}\|_2^2].
+\]
+The last expectation is at most $\e^r\E_0\|f_s\|_2^2$. Indeed one copy of the retained likelihood product is bounded by $\e^{r+S'_{j-1}}$ and the other is bounded by the uncut product whose mean over the current reference prefix is one. Use $L^2$ contraction for the first term and the squared triangle inequality for the sum. The proof avoids any conditioning on the eventual value of the maximum.
+\end{proof}
+
+\paragraph{Total mass.}
+There are $\exp(O(\log^2(2t)))$ possible tuples of completed integers before time $t$ since nonzero letter likelihoods have bounded logarithms. Iterating Lemma~\ref{lem:filter} gives $\E_0\|f_s\|_2^2\le\exp(A+C\log^2(2s))$ in a fixed class. For the density $f_t$ immediately after the actual cap, the same one-copy bound now gives
+\[
+ \E_0[\e^{-S'_t}\|f_t\|_2^2]\le
+ \exp(-t^{1/3}+C\log^2(2t)).
+\]
+Here we keep the class that entered the current block up to and including its last letter. Further restriction by its completed integer only reduces the norm.
+
+At $t+1$ the change of total mass before discard is the integral of the density against the centered likelihood. For a revealed step use \eqref{eq:pl}. For a reset, integrate first over the conditional $\log A_{t+1}$ inside the bin, moving its translation from the density to the phase. Jensen's inequality followed by averaging over the new bin restores the original fresh multiplier in \eqref{eq:pl}. In either case the expected absolute change, summed over classes, is bounded by
+\[
+ C\exp(-t^{1/3}/2+C\log^2(2t)).
+\]
+For the first letter use the initial norm bound and restrict to $S'_{s_0-1}\ge\chi s_0/2$. The remaining probability tends to zero by the strong law and the one-step cost there is bounded. All estimates are uniform in the terminal horizon.
+
+The discarded mass, averaged under $\E_0$, is precisely the true probability of a first discard, by integration of the likelihood along the hidden trajectory. If $D$ and $\widetilde D$ are the full and retained densities at a finite horizon, then $\E_0|D-1|$ is at most the sum of the expected absolute changes before discard plus twice that probability. This follows by telescoping $\widetilde D-1$ and using $D\ge\widetilde D$. In particular a negative margin as in Section~\ref{sec:score} makes the joint suffix distance from the product of the side law and $P$ tend to zero. Indeed $A$ started at $s_0$ omits only nonnegative terms, so the probability of any discard is bounded by the probability of a violation of the full-history inequality at some $t\ge s_0$.
+
+Pass to infinite suffixes by approximation with finite cylinder algebras. Project back to the original reports. The joint total variation is the integral of conditional variations, by taking suprema over a countable cylinder algebra and choosing a maximizing sign and approximate maximizing event measurably. These conditional variations decrease with the starting index and hence converge to zero almost surely. For a $P$-null set, the collection of suffixes permitting any prefix in that set is null at each fixed deletion since every finite word has positive probability. Thus $Q_{\mathcal C}\ll P$ and the tail is trivial, using Borel tail representatives as in Section~\ref{sec:tail}.
+
+\section{Positive margins and singularity}\label{sec:lower}
+Throughout this section and the next assume divergence of the series. Fix a deletion of finitely many initial letters. All assertions below tolerate this deletion. Write $J_a$ for the label intervals and $J_a^\eps$ for their closed $\eps$-neighborhoods on the circle. For a candidate phase $u$ use
+\[
+ L_\eps(u,y)=\max_{a:\ u\in J_a^\eps} W_a(y)/r_y .
+\]
+We use $\log 0=-\infty$. For exact labels write $L_{\rm ex}(u,y)=W_{L(u)}(y)/r_y$.
+
+\paragraph{Typical estimates.}
+Fix $\gamma<\chi_-<\chi<\chi_+<\Gamma$. Eventually $\chi_- j\le S_j\le\chi_+ j$. With a sufficiently large deterministic $C_0$, eventually for all $u$,
+\[
+ \max_{j\le u}(S_j-S_u)\le C_0\log(2u),\qquad
+ S_u-S_j\ge\chi_-(u-j)\quad (0\le j\le u-C_0\log(2u)).
+\]
+These follow from exponential deviation bounds and summation over the possible lengths. Eventually the true phase has distance greater than $j^{-3}$ from every cut. Indeed conditional on the past with $R_{j-1}\ge 1$, the density modulo one of $A_jR_{j-1}x$ is uniformly bounded, by summing the rescaled density over the possible translates. Use Borel--Cantelli.
+
+For each crossing in \eqref{eq:positive} take the earlier long blocks with positive endpoint profit, starting after any fixed initial block, and include block $i$ itself. Write $K$ for this set of indices, $u_i=t$ and $u_k=n_k$ for $k<i$ in $K$. Set
+\[
+ d_k=s_k+\lceil n_k^{3/20}\rceil,\quad
+ p_k'=\lfloor S_{u_k}\rfloor,\qquad
+ D(K,p')=p_i'+\sum_{k\in K,\ k<i}(p_k'-G_k).
+\]
+All retained segments $[d_k,u_k]$ use fine reports and have length at least $c' n_k^{2/5}$ for a fixed $c'>0$ once the starting index is sufficiently late. The total loss by trimming is $O(n_i^{3/20})$, since the ends grow geometrically. Discarding any fixed number of early blocks costs only a finite amount. Thus eventually along these crossings
+\begin{equation}\label{eq:ticket}
+ \sum_{k\in K}\sum_{j=d_k}^{u_k}\ell_j
+ > D(K,p')+\tfrac 34 n_i^{2/5}.
+\end{equation}
+Here $0\le p_k'\le C n_k$, $p_k'\ge G_k$ for earlier selected blocks, and $p_l'\ge G_k-O(1)$ for $l>k$ selected, by the lower growth bound. These restrictions will also be imposed when enumerating candidates.
+
+\paragraph{Counting trajectories.}
+For each proposed $K,t$ and vector of integer slabs $p'$ obeying these restrictions, consider parameters $z_k$ in $[-C n_i,C n_i]$ satisfying
+\begin{equation}\label{eq:link}
+ |z_k-z_l|\le C n_i\e^{-G_k}\qquad(k<l,\quad k,l\in K).
+\end{equation}
+Round separately on meshes $n_k^{-P_0}\e^{-p_k'}$ for a fixed integer $P_0>C_0+10$. Enumerate the resulting centers, allowing either neighboring grid point. Count backwards from the last segment. Its cost is at most $C n_i^{P_0+1}\e^{p_i'}$. Given a later center, the interval allowed for the preceding center has length at most $C' n_i\e^{-G_k}$, including the rounding uncertainties. It contains at most $C'' n_i^{P_0+1}\e^{p_k'-G_k}$ grid points. Thus the count is at most
+\begin{equation}\label{eq:count}
+ \exp\{D(K,p')+O(\log^2(2n_i))\}.
+\end{equation}
+There are only $\exp(O(\log^2(2n_i)))$ choices of the discrete data, even with a fixed number of further integer slabs of size $O(n_k)$ per block. All constants here and below can be fixed in advance or taken in a countable exhaustion.
+
+\paragraph{Testing against the reference.}
+Use $c_j$ from Theorem~\ref{th:main} in both cases. Put $B_j=\exp(\sum_{h\le j}c_h)$, and take
+\[
+ z_k=\log x+\sum_{h\le n_k}(\log A_h-c_h).
+\]
+The reset errors beyond $n_k$ have size at most $C\e^{-G_k}$ by monotonicity. The remaining fine errors sum to $O(\e^{-\Gamma n_k})$. This proves \eqref{eq:link}. For $d_k\le j\le u_k$, $B_j\e^{z_k}$ differs from $R_j x$ by $O(\e^{-(\Gamma-\chi_+)j})$ because the omitted corrections through $n_k$ are all fine. Replacing $z_k$ by its center costs another $O(n_k^{C_0-P_0})$ in phase by the drawdown estimate. Both errors together are $o(n_k^{-3})$ since $d_k\ge n_k^{3/20}$. Thus the exact labels match on every sufficiently late selected segment.
+
+At fixed reports, for each center vector $z'$ the product over the selected letters of $L_{\rm ex}(B_j\e^{z'_k},Y_j)$ has expectation one under $P$. Seek a product with log exceeding $D(K,p')+\tfrac12 n_i^{2/5}$. By Markov's inequality and \eqref{eq:count} the probabilities are summable over $i$ after the union over all discrete choices and centers. Under the true law the test succeeds infinitely often by \eqref{eq:ticket}. Disintegrating proves $Q_{\mathcal C}\perp P$ almost surely. This argument uses finite-block parameters throughout and needs no limit of $z_k$.
+
+\section{Uniqueness of the recovered point}\label{sec:unique}
+Assume now $\sum_s\e^{-2g_s}<\infty$. The independent centered corrections have summable variances. Thus $Z$ exists and is strictly positive, also conditionally for almost every report sequence. Draw two conditionally independent copies of the latent variables given the reports and the undeleted output suffix. Complete each deleted prefix independently given its latent trajectory. Use a star for the second copy. Both marginal trajectories are typical. Suppose $Z^*\ne Z$. On a countable exhaustion we have, eventually,
+\[
+ z_k=x^*R^*_{n_k}/R_{n_k}\ \longrightarrow\ xZ^*/Z,\qquad
+ x,z_k\in [a_0,b_0]\subset(0,\infty),\qquad |x-z_k|\ge\eta_0>0.
+\]
+Here and below $z_k$ is in ordinary point coordinates. It satisfies \eqref{eq:link} by the same estimate on log differences and the bounded derivative of the exponential on a compact interval. On the trimmed segments $R_jz_k$ shadows $R^*_jx^*$ to exponential accuracy. The score inequality \eqref{eq:ticket} for the starred path holds with the unstarred slabs and with $3/4$ reduced to $2/3$, since $S^*_j-S_j$ is bounded and there are $O(\log(2n_i))$ terms. We will exclude such trajectories under the first marginal, uniformly over the candidates. Fix $x$ for this estimate.
+
+\subsection{Excluding short integer relations}
+Write $h_k=\lceil n_k^{3/25}\rceil$, $p_k^0=\lfloor S_{d_k-1}\rfloor$, and take $B>2+\log b$. For sufficiently late selected segments we claim
+\begin{equation}\label{eq:nonres}
+ |l x+qz_k|>\e^{-p_k^0-Bh_k}
+ \quad (0<|l|+|q|,\quad |l|,|q|\le n_k^6,\quad l,q\in\mathbb Z).
+\end{equation}
+Otherwise $q\ne0$ and $w=-lx/q$ belongs to a slightly enlarged positive compact interval, still separated from $x$ by $\eta_0/2$. Through the first $h_k$ trimmed letters, $R_jw$ then shadows the starred phase to within $o(n_k^{-2})$, by the deterministic bound on growth from $d_k-1$.
+
+We give the uniform separation argument. Since $I\ge\chi>0$, the indicator $f$ of one class of identical channel rows is nonconstant. Let $a_1$ be its first positive nonzero Fourier frequency. For $u=\min(x,w)$, $v'=\max(x,w)$ the integral
+\[
+ \int [f(Tut)-f(Tv't)]\exp(-2\pi\mathrm i a_1Tut)\rho(t)\dd t
+\]
+tends uniformly to $\widehat f(a_1)\ne0$ as $T\to\infty$, where $\rho$ is the scale density. Indeed approximate by Fejér means, with uniform integrated error by the bounded folded densities. For fixed degree use Riemann--Lebesgue. Every nonzero coefficient of the faster phase at a positive frequency has frequency at least $a_1v'$, separated from $a_1u$ by a fixed gap. Therefore different rows occur with probability bounded below. Distinct probability rows have Hellinger affinity strictly below one. Consequently for $\eps=n_k^{-2}$, conditional on the past with $T=R_{j-1}$ sufficiently large,
+\[
+ \E\left[\left(\frac{L_\eps(R_j w,Y_j)}
+ {L_{\rm ex}(R_jx,Y_j)}\right)^{1/2}\ \middle|\ \text{past}\right]\le 1-\kappa
+\]
+for some $\kappa>0$. The enlargement changes the expectation by $O(\eps)$ using bounded folded densities and the finite positive entries of $W$.
+
+Insert the past growth indicator at each step, iterate, and apply Markov's inequality. Except with probability $O(n_k^{12}\e^{-c h_k})$, every such rational candidate has log score at least $c h_k$ \emph{below} the true one on the initial $h_k$ letters whenever the growth conditions hold. The probabilities are summable. Yet both true and starred average scores on these deterministic intervals tend to $I$ by Lemma~\ref{lem:copy} and Hoeffding, and the enlarged candidate likelihood dominates the starred likelihood there. This proves \eqref{eq:nonres}.
+
+\subsection{The remaining candidates}
+Round $z_k$ as in \eqref{eq:count} and call the resulting center $w_k$. The gap in \eqref{eq:nonres} survives with a factor $1/2$, because $S_{u_k}-S_{d_k-1}\ge c''n_k^{2/5}$ eventually. The phases $R_j w_k$ are within $n_k^{-2}$ of the starred phases. Retain only letters from $d_k+\lceil C_1h_k\rceil$ through $u_k$ with $C_1$ large and fixed. On these letters
+\[
+ S_{j-1}\ge p_k^0+2Bh_k
+\]
+eventually by the interval growth estimate. The additional loss in starred score is at most $O(n_i^{3/25})$. In enumerating we fix $p_k^0$ as further discrete data, require the reduced gap for the centers, and insert a factor $\ind_{\{S_{j-1}\ge p_k^0+2Bh_k\}}$ at each retained letter. The centers are now deterministic given $x$ and the discrete data.
+
+We bound the expectation of the product of the enlarged likelihoods with these indicators under the true law. In a single segment abbreviate $n=n_k$, $h=h_k$, $p^0=p_k^0$, $w=w_k$, $\eps=n^{-2}$. Average first over the output letter. The factor before the growth indicator is bounded by the function of two phases
+\[
+ \sum_{a,d}\left(\sum_y W_a(y)W_d(y)/r_y\right)
+      \ind_{J_a}(R_j x)\ind_{J_d^\eps}(R_j w).
+\]
+With independent uniform arguments and no enlargement its integral is one. Majorize each indicator by the Fejér mean of degree $n^6$ of the indicator enlarged by a further $\eps$, divided by the mass of the kernel within $\eps$ of zero. That mass is $1-O((n^6\eps)^{-1})$ by the elementary kernel bound. The resulting polynomial has constant coefficient at most $1+C n^{-2}$ and bounded coefficients.
+
+Let $P_j$ denote the expectation of the product through this step, including earlier segments. For the first retained letter use the trivial constant bound times the previous expectation. Thereafter integrating $A_j$ costs, for each nonconstant mode,
+\[
+ |\widehat\rho(R_{j-1}(lx+qw))|.
+\]
+Drop the current indicator in this error bound and bound the preceding likelihood by a constant, retaining its indicator. Given the scales through $j-2$, the preceding indicator ensures $R_{j-2}|lx+qw|\ge \tfrac12\e^{Bh}$. Cauchy--Schwarz and Plancherel in $A_{j-1}$ now bound the averaged modulus by $C\e^{-Bh/2}$. Thus within each segment
+\[
+ P_j\le(1+C n^{-2})P_{j-1}+C n^{12}\e^{-Bh/2}P_{j-2}.
+\]
+The running maximum increases by a bounded factor per segment since there are at most $n$ steps. The full expectation is at most $\exp(O(\log(2n_i)))$. Markov's inequality with threshold $\exp(D(K,p')+\tfrac12 n_i^{2/5})$ and \eqref{eq:count} again give summable probabilities. This contradicts the starred crossings. The first marginal estimate holds for each fixed $x$ and all the enumerated choices, so it applies even to a second path selected conditionally on the first.
+
+We have proved posterior agreement $Z=Z^*$ for each fixed deletion. Conditional variances of indicators of rational intervals therefore vanish. Equivalently $Z$ is measurable modulo null sets from each suffix with the reports fixed, for almost every report sequence. Taking all deletions gives the asserted lower inclusion.
+
+\section{What can remain in the tail?}\label{sec:tail}
+Use independent uniforms to produce the channel letters. An event measurable modulo null sets at every deletion has a Borel tail representative by taking the limsup of one representative from each suffix. We work at fixed reports outside the exceptional sets.
+
+\paragraph{Summable squared widths.}
+Write $D_j=\log A_j-c_j$. The law of $Z$ together with the multipliers from time two onward and all uniforms is dominated by Lebesgue measure times the law of these latter variables. Indeed, conditional on them and on $x$, varying $A_1$ gives a density. The phase at $j$ is given by
+\[
+ R_j x=B_j Z\exp\left(-\sum_{h>j} D_h\right).
+\]
+For each fixed value of $Z$ this defines the output suffix as a function of the later multipliers and uniforms, with a tail-measurable default if the corresponding series fails to converge. Each section of a Borel output tail event has probability zero or one under the product law by Kolmogorov's theorem. Integrating and using domination proves $\mathcal T_Y\subseteq\sigma(Z)$ modulo null sets. With Section~\ref{sec:unique} this proves equality under divergence of the score test.
+
+\paragraph{Nonsummable squared widths.}
+Use $w_j=\e^{-g_j}$ at resets and $\e^{-\Gamma j}$ otherwise. Let $V_N=\sum_{j\le N}w_j^2\to\infty$. At a reset call the reported bin good if its probability is at least $c w_j$. The count bound gives probability at least $1/2$ of this for small fixed $c$. Almost surely the sum of $w_j^2$ over good resets through $N$ is eventually at least $V_N/4$. Indeed the centered weighted sum has variance at most $V_N$, so use Chebyshev at first passages of $k^2$ by $V_N$ and interpolate by monotonicity.
+
+At good bins the conditional log increment, translated and divided by $w_j$, has bounded density in a fixed compact interval. For each fixed $K<\infty$ this implies, with $\phi_j$ the characteristic function of the unscaled conditional log increment,
+\[
+ |\phi_j(t)|\le\exp(-c_K w_j^2 t^2),\qquad |t|\le K.
+\]
+In fact the difference of two independent normalized draws has bounded density and compact support. For small frequencies use $1-\cos u\ge c'u^2$ locally and the uniform positive second moment of the difference. On a compact range of frequencies away from zero, uniformly little probability lies in sufficiently small neighborhoods of the finitely many possible zeros of $1-\cos$ in the scaled range. Apply the difference identity for the squared modulus.
+
+Fix any initial time $a'\ge1$. The law $\nu_N$ of the sum of log increments from $a'+1$ through $N$ has variance $O(V_N)$, and for each fixed $K$ its characteristic function is bounded by $\exp(-c'_K V_Nt^2)$ on $[-K,K]$ eventually. For any two probability densities $f,g$ we have
+\begin{equation}\label{eq:smoothing}
+ \|(f-g)*\nu_N\|_1\longrightarrow0.
+\end{equation}
+To see this, first convolve both densities with a fixed approximate identity member whose Fourier transform has compact support, for example a scaled normalized squared sinc. The approximation error in $L^1$ is uniformly small by contraction. Fourier inversion for the smoothed difference gives a supremum bound $o(V_N^{-1/2})$ by setting $t=u/\sqrt{V_N}$ and using $(\widehat f-\widehat g)(0)=0$. Restrict to the interval of radius $M\sqrt{V_N}$ about the mean of $\nu_N$. Outside it the mass is $O(M^{-2})+o(1)$ by Chebyshev and tightness of the fixed smoothed densities. Let $N$, then $M$, tend to infinity and remove the approximation.
+
+The state $\log x+S_{a'}$ has a density, even after conditioning on a positive-probability event of the finite past including $x$ and the channel uniforms through $a'$, by domination. Apply \eqref{eq:smoothing} to the original and conditioned densities. Outputs after $N$ are obtained by a common probability kernel from the new state. Every tail event is thus independent of every finite past, hence of itself. This finishes Theorem~\ref{th:main}.
+
+\section{A hidden Markov environment}\label{sec:markov}
+The shared scale fluctuation has a further consequence. We can allow dependence that persists across block boundaries, even when the observer never sees the states.
+
+\begin{theorem}\label{th:markov}
+Let $(T_j)$ be a stationary finite-state Markov chain with strictly positive transition matrix $P_T$. Given its entire path the multipliers are independent, each with a bounded density on $[a,b]$ depending on $T_j$. The point and channel uniforms are independent of this construction. Retain the reporting assumptions. Then Theorem~\ref{th:main} and Corollary~\ref{cor:examples} hold with $\chi=\E\log A_1>0$,
+\[
+ \tau^2=\Var(\log A_1)+2\sum_{l\ge1}\operatorname{Cov}(\log A_1,\log A_{1+l}),
+ \qquad c_j=\E[\log A_j\mid\mathcal C].
+\]
+The centering uses the entire sequence of reports.
+\end{theorem}
+
+\begin{proof}
+Write $D_j'=\log A_j-\chi$ and $f(t)=\E[D_j'\mid T_j=t]$. Positivity gives a common transition component of mass $\lambda>0$ in every row, so dependence across a gap of length $l$ decays in total variation as $O((1-\lambda)^l)$ by coupling. The covariance series converges absolutely with exponential decay. The variance of a sum of length $m$ is $m\tau^2+O(1)$, and $\tau^2>0$ by the independent emission variances. For uniform exponential bounds solve $(1-P_T)u=f$ by summing $\sum_{l\ge0}P_T^lf$. The sum of $D_j'$ over any interval is a bounded endpoint difference plus a sum of bounded martingale differences
+\[
+ D_j'-f(T_j)+u(T_{j+1})-(P_Tu)(T_j).
+\]
+Use the filtration just before each emission with current state known. Azuma's inequality gives subgaussian bounds, also for nonstationary starts. This proves the growth and drawdown estimates, including those with the independent information stream subtracted. Conditional on the whole state path the proof of Lemma~\ref{lem:copy} uses a finite family of densities, with bad growth estimated after averaging over the states. The copied information stream is iid and independent of both states and copied scales. The latter have the original hidden Markov law.
+
+\paragraph{Normal approximation on separated intervals.}
+Given any past up to the start of a length $m$ interval, the centered log sum can be coupled to a normal of fixed conditional law $N(0,m\tau^2)$ with conditional expected absolute error
+\begin{equation}\label{eq:normalmark}
+ O(m^{1/4}\log(2m)).
+\end{equation}
+Divide the interval into $\lfloor\sqrt m\rfloor$ consecutive pieces of nearly equal lengths. Omit the first $\lceil C\log(2m)\rceil$ entries of each piece, treating bounded small $m$ separately. The sum of omitted centered terms has second moment $O(\sqrt m\log(2m))$ uniformly in the initial state, by bounding each cross moment using exponential decay of $P_T^lf$. Couple each remaining piece to an independent stationary piece by the common component during its preceding gap. With $C$ sufficiently large the total mismatch probability is $O(m^{-3})$. The independent retained sums have third absolute moments $O(m^{3/4})$ each by the exponential bounds. Their total variance is $m\tau^2+O(\sqrt m\log(2m))$. The independent-summand Berry--Esseen inequality gives standardized error $O(m^{-1/4})$. Integrating as in Section~\ref{sec:score} costs $O(m^{1/4}\sqrt{\log(2m)})$ in unscaled distance. For the tails the independent sums also have subgaussian decay on scale $\sqrt m$ by concatenating the martingale estimates, with total endpoint error $O(\sqrt m)$. Adjusting the normal deviation costs $O(\log(2m))$. This proves \eqref{eq:normalmark} by the triangle inequality. The same bound holds for the difference with the independent centered information sum and the corresponding variance $\sigma^2$.
+
+Use successive conditional quantile couplings in chronological order, sampling each remaining segment path from its conditional law given the sum. This is a construction on the copied processes, with the original trajectory reattached by disintegration. Above criticality the total expected error through $n_i$ is at most $C n_i^{1/4}\log^3(2n_i)$ by \eqref{eq:normalmark}, including repeated uses. It is eventually below $n_i^{1/3}$ almost surely by Markov and geometric growth. The Gaussian argument is unchanged. At criticality the maximum comparison still holds, since given a first crossing the remaining centered sum has probability uniformly bounded below of being nonnegative for all sufficiently large remaining lengths by \eqref{eq:normalmark}. For shorter lengths allow a fixed constant loss in the terminal threshold, using bounded increments. Terminal probabilities at the shifted thresholds differ from their Gaussian values by a summable error, using Markov at $n_i^{1/3}$ and the normal density bound when $m_i\sim n_i$. For divergence couple the terminal sums on these disjoint blocks successively to independent normals by \eqref{eq:normalmark}, filling gaps by their conditional laws. Crossings of the normals with an extra $n_i^{1/3}$ margin still have divergent probability sum. This proves the margin proposition.
+
+\paragraph{Observation estimates.}
+For Section~\ref{sec:ac} reveal the entire state path as further side information. All estimates there hold uniformly conditional on it except for the growth and true discard probabilities, which are estimated under the joint law as before. Project to the reports. Section~\ref{sec:lower} uses only within-bin bounds on log differences, valid for the new $c_j$. For Section~\ref{sec:unique} condition the first trajectory on its states for the Fourier, Hellinger and likelihood estimates. Riemann--Lebesgue is uniform over the finite family and the estimates use common constants. The candidates still range over all centers. No assumption that the two latent paths have the same states enters the argument.
+
+\paragraph{Conditioning on the reports.}
+At fixed reports the state chain remains Markov with uniformly contracting transitions. Indeed for a finite observation horizon its transition from $a$ to $b$ is proportional to $P_T(a,b)v(b)$ for a nonnegative vector of future likelihoods $v$ including the report at the new time. The normalized rows all dominate $\min_{a,b}P_T(a,b)$ times $v/\sum_b v(b)$. Pass to infinite reports by martingale convergence of conditional finite-dimensional laws, taking subsequential limits of the normalized vectors at each step. Rows at impossible states can be filled by the same formula. Given the states and reports the increments are independent with the state-specific restricted laws. Two conditional chains can therefore be coupled to coalesce after a geometrically bounded time and thereafter use common emissions. This gives tail triviality for the state, emission and uniform sequence at fixed reports by comparison from any two finite histories.
+
+In the square summable case the centered $D_j=\log A_j-c_j$ have absolute size $O(w_j)$. With $\mathcal F_j$ generated by states and emissions through $j$ at fixed reports, put
+\[
+ U_j=\sum_{l>j}\E[D_l\mid\mathcal F_j].
+\]
+The coupling bound gives $\|U_j\|_\infty\le C\sum_{l>j}\rho^{l-j}w_l$ for some $\rho<1$, hence $\sum_j\|U_j\|_\infty^2<\infty$. With $U_0=0$ the terms $D_j+U_j-U_{j-1}$ are martingale differences of summable second moments. Thus the correction converges almost surely. The density domination in Section~\ref{sec:tail} holds by conditioning also on the states and using the first emission. The tail section argument uses the conditional tail triviality just proved.
+
+In the nonsummable case call a bin good using its probability under the actual state. Conditional on the states, good reset indicators are independent with probability at least $1/2$. Thus almost every joint path has the weighted lower bound in Section~\ref{sec:tail}. At almost every fixed report sequence it holds for almost every posterior state path, including after conditioning on any finite history event of positive probability. Compare the original law and such a tilt by coupling their posterior states from the end of the history to coalescence. This coupling uses only states and reports after the history. Given the coupled paths, the two log states at coalescence have densities by the first emission and domination under a positive-probability tilt, for almost every pair of paths. Future emissions are conditionally independent with identical laws in the two experiments. Given both complete state paths and the coalescence time, apply \eqref{eq:smoothing} to the log states at time $N$ using the common future good bins. The suffix after $N$ uses the same kernel in both experiments once coalescence occurs before $N$. Integrate the resulting total variation bound by dominated convergence. As before all output tail events are independent of every finite history. This proves the theorem.
+\end{proof}
+
+\paragraph{Identical one-step laws, different tails.}
+Let $\chi=\log2$, $\gamma=\chi/2$, with the noiseless half-circle channel, and $\log A_j=\chi+0.1 T_j+U_j$, where $U_j$ are independent uniforms on $[-0.2,0.2]$, independent of the stationary symmetric sign chain $T_j$ with holding probability $p$. The one-step law is independent of $p$ and the emission supports overlap. Since the sign correlation at lag $l$ is $(2p-1)^l$, one gets
+\[
+ \tau^2=0.04/3+0.01\,p/(1-p).
+\]
+At $p=1/2$ the critical spacing coefficient $c_*$ is approximately $2.574$, whereas at $p=0.9$ it is approximately $0.581$. Thus $c=1$ in Corollary~\ref{cor:examples} gives absolute continuity in the first experiment and recovery in the second.
+
+\section{Arbitrary missing output times}\label{sec:free}
+So far the reports varied and all channel letters were available. Now retain the same reports and choose \emph{any deterministic set} $\mathcal O\subseteq\N$ of output times. At every other time use a single dummy symbol with likelihood one. The reference uses $r$ on $\mathcal O$ and the dummy elsewhere. The following gives a common test for irregularity in both records. It applies to either multiplier model, using the long-run variance in Theorem~\ref{th:markov} when appropriate.
+
+Write $N(t)=\#(\mathcal O\cap[1,t])$. With independent standard Brownian motions $B,H$ put
+\[
+ \widehat F_{s:t}=I(N(t)-N(s-1))+\sqrt v\,[B(N(t))-B(N(s-1))],
+ \quad \widehat S_t=\chi t+\tau H(t).
+\]
+For a completed long block $k$ use the profit
+\begin{equation}\label{eq:profit}
+ \widehat U_k=\max_{s_k\le u\le n_k}
+ \left(\widehat F_{s_k:u}-(\widehat S_u-G_k)_+\right)_+ .
+\end{equation}
+The inner positive part matters. If the useful observations end while the next report is still precise enough to preserve their entire score, that score is all we can charge. For $T=2^l$ and a block $[s,n]$ form the integer set
+\[
+ J_{l,s}=\{t\in[s,n]\cap[T,2T):t-s+1\ge\delta t\}.
+\]
+Use only nonempty sets. The block is then long. Define
+\begin{equation}\label{eq:mask}
+ \widehat M_{l,s}=\sum_{k:n_k<s}\widehat U_k+
+ \max_{t\in J_{l,s}}(\widehat F_{s:t}-\widehat S_t),\qquad
+ \mathcal D=\sum_{l,s}\Prb\{\widehat M_{l,s}>0\}.
+\end{equation}
+The sum inside $\widehat M$ includes only long blocks. Each probability is a finite Gaussian integral, including when a block spans many dyadic intervals.
+
+\begin{theorem}[Joint irregularity]\label{th:mask}
+For deterministic $\mathcal O$ use $\mathcal D$ as the convergence or divergence test in the conclusions of Theorem~\ref{th:main}. All three conclusions hold with the stated masked reference, using the appropriate centering. In particular zero asymptotic output density gives absolute continuity even if the fine reports have density one.
+\end{theorem}
+\begin{proof}
+Write $F$ for the actual score with zeros outside $\mathcal O$, and $U,M$ for the unhatted analogues. We first justify almost sure comparisons at the dyadic scale.
+
+\paragraph{Uniform Gaussian approximation.}
+The copy coupling makes only finitely many letter errors even after restricting to $\mathcal O$. After that coupling, partition each interval $[T,2T)$ into $\lceil T^{3/20}\rceil$ consecutive pieces of nearly equal lengths. Couple the centered log sums successively to normal increments with the appropriate variances using \eqref{eq:normalmark}, which applies also to the iid case. Independently couple information sums on the observed indices of each piece by the iid estimate in Section~\ref{sec:score}, with empty sums exact. Complete the Gaussian paths inside pieces by independent bridges, for information on its observation clock. Conditional laws within the pieces restore the original copied processes. The expected sum of absolute endpoint errors in this dyadic interval is bounded by
+\[
+ C T^{3/20+(17/20)/4}\log(2T).
+\]
+By Markov and dyadic summability it is eventually at most $T^{21/50}$. The maximum centered fluctuation within any piece of either stream, real or Gaussian, is almost surely $O(T^{17/40}\log(2T))$ by the subgaussian bounds and a union bound over integer prefixes. Sum the endpoint errors over smaller dyadic intervals. Thus both cumulative processes through $2T$ have uniform errors $O(T^{11/25})$ almost surely. Summing the induced errors on completed long blocks costs $O(T^{11/25})$ by geometric growth of their ends. In particular this is $o(T^{9/20})$.
+
+\paragraph{Gaussian dependence.}
+There are $O_\delta(1)$ nonempty sets per dyadic interval by disjointness, since all but possibly the first occupy at least $\delta T$ integer times of the original blocks within that interval. For $t_0=\min J_{l,s}$ the final maximum contains the common additive term
+$-\tau(H(t_0)-H(t_0-\lfloor\delta T\rfloor))$.
+It is independent of the remaining statistic because the increment lies within the current block and ends before or at every tested time. Thus the probability of $|\widehat M_{l,s}|\le 4T^{9/20}$ is $O(T^{-1/20})$ for large $T$.
+
+For completeness consider an earlier event at dyadic index $j\le l-2$ and condition on the two Gaussian streams through physical time $2^{j+1}$, meaning through $N(2^{j+1})$ on the observation clock. The common normal just used lies later since $\delta<1/4$. Integrate it first. As a function of the independent standardized past increments, the normalized threshold has Lipschitz constant at most
+\[
+ C(1+l-j)\sqrt{2^{j+1}/T}.
+\]
+Each earlier profit contributes at most $C\sqrt{\min(n_k,2^{j+1})}$ before normalization, by the gradient bounds for prefixes and preservation of Lipschitz constants under maxima and positive parts. Sum using geometric growth. The final maximum contributes at most $C\sqrt{2^{j+1}}$. The argument with $\vp^2\le C\Phi$ and Gaussian Poincaré in Section~\ref{sec:score} now gives the same summable covariance bound. Use Cauchy--Schwarz alone for the same and neighboring dyadic intervals. Thus under divergence there are infinitely many $M_{l,s}>2T^{9/20}$ almost surely, and under convergence eventually all $M_{l,s}<-2T^{9/20}$.
+
+\paragraph{Short prefixes and the upper bound.}
+When $t-s+1<\delta t$, the deterministic per-letter bound and the growth of $S_t$ imply $F_{s:t}-S_t\le-\gamma s-c t$ eventually for some $c>0$. Entirely short blocks therefore have zero profit eventually, since $G\le\gamma(n+1)$ and the maximum of $F_{s:t}-S_t+G$ on such a block is negative of linear order by the choice of $\delta$. Thinning as in Section~\ref{sec:ac} preserves every long block. The omission of any finite early profits, the $O(\log t)$ log-scale approximation and ceiling errors on completed blocks change the scores by $O(1+\log^2(2t))$. The ceilings of negative maxima in the argument below are taken before positive parts.
+
+Under convergence let $A$ be the sum of previous rounded profits on the thinned list, with the visible $S'$ in place of $S$. Eventually at every eligible prefix $A+F_{s:t}-S'_t\le-t^{1/3}$. Before any sufficiently late block $A\le\gamma s+C$ by induction with a finite random initial constant. Indeed, at an eligible prefix adding its candidate profit leaves at most $\max(A,G)$, since
+$F_{s:t}-(S'_t-G)_+\le F_{s:t}-S'_t+G$ and the margin absorbs rounding. At a short prefix the same update leaves at most $\max(A,G+C)$ by $A\le\gamma s+C$ and the short-prefix deficit. Taking the maximum preserves the bound for the next start $n+1$. Hence the negative margin holds at all prefixes.
+
+In the filter of Section~\ref{sec:ac} keep the same discard rule but store the integer
+\[
+ r=\left\lceil\max_{s\le t\le n}\left\{\sum_{j=s}^t\log l_j-(S'_t-G)_+\right\}\right\rceil
+\]
+and increase $A$ by $r_+$. For a fixed integer impose its corresponding online cap. The one-copy estimate is now
+\[
+ \E_0[\exp(-(S'_{j-1}-G)_+)\|h_{j-1}\|_2^2]
+ \le \exp(r)\E_0\|f_s\|_2^2 .
+\]
+In Lemma~\ref{lem:filter} split each increment by the past event $S'_{j-1}\le G$. On this event use $L^2$ contraction under convolution and bounded likelihoods. On its complement use \eqref{eq:pl} and \eqref{eq:kernel} as before, giving the factor $\exp(G-S'_{j-1})$. Thus the lemma holds with cost $\exp(r_+)$ times the polynomial. Dummy letters give zero increments. The total mass proof is unchanged. For zero density, the total previous profits are at most $\log(1/\min r_y)N(s-1)$ since the blocks are disjoint, and the current information adds at most the same constant times $N(t)-N(s-1)$. Hence there is a linear negative margin directly, ruling out divergence by the almost sure comparison. Here we use unrounded profits. Rounding on the thinned list adds only $O(\log(2t))$. More generally $U_k\le I[N(n_k)-N(s_k-1)]+O(\sqrt{n_k}\log(2n_k))$ almost surely by the copy coupling and maximal bounds. Thus $M_{l,s}\le\max_{t\in J_{l,s}}(I N(t)-\chi t)+O(\sqrt{T}\log(2T))$ by geometric growth. Divergence therefore requires $I\ge\chi>0$, as used in the separation argument.
+
+\paragraph{The lower bound with missing letters.}
+Take the crossings above and a maximizing terminal $t\in[T,2T)$. For each earlier long block $k$ of positive profit take any maximizing $u_k$ in \eqref{eq:profit} for the actual processes. Put $u_i=t$ for the terminal block and use size parameters $b_k=n_k$ for earlier blocks, $b_i=T$ for the terminal block. There are $O(\log(2T))$ blocks with $\sum_k b_k^\alpha=O_\alpha(T^\alpha)$ for every $\alpha>0$. Delete any fixed initial blocks and trim the first $\lceil b_k^{3/20}\rceil$ times from each segment. Omit earlier segments with fewer than $b_k^{3/10}$ remaining observations, including empty segments. Each costs at most $O(b_k^{3/10})$ in profit since profit never exceeds the positive part of the letter sum. If the terminal segment has too few observations retain its parameter and slab for counting but use no letters from it. Its removed information costs at most $O(T^{3/10})$. The retained letter score exceeds
+\begin{equation}\label{eq:maskedticket}
+ p_i'+\sum_{k<i\ {\rm retained}}(p_k'-G_k)_+ + T^{9/20},
+ \qquad p_k'=\lfloor S_{u_k}\rfloor ,
+\end{equation}
+eventually. This also holds for a starred crossing with unstarred slabs in the finite squared-width case, because the changes are bounded per block.
+
+In Sections~\ref{sec:lower} and \ref{sec:unique} keep the earlier parameters anchored at $n_k$, even if their tested segments stop earlier. Anchor the terminal parameter at $t$ itself, since its block end may be arbitrarily large compared with $T$. In the reverse count use meshes $b_k^{-P_0}\e^{-p_k'}$. A later slab still satisfies $p_l'\ge G_k-O(1)$ by growth. For the preceding center the interval enlarged by the \emph{later} rounding error has length at most $C T\e^{-G_k}$. Allowing two neighboring grid points at the preceding mesh costs at most
+\[
+ C (2T)^{P_0+1}\exp((p_k'-G_k)_+)
+\]
+choices, including when that mesh is larger than the interval. Thus the logarithmic count is bounded by the slab part of \eqref{eq:maskedticket} plus $O(\log^2(2T))$, also allowing all segment ends. The denominator of the Markov estimate can use half the displayed extra margin. Phase shadowing, avoidance of cuts and the reference test apply as before. An unused terminal parameter carries no likelihood constraint. This proves singularity.
+
+For uniqueness take $h_k=\lceil b_k^{3/25}\rceil$ and let $v_k$ be the time of the $h_k$-th observed letter after trimming in a segment carrying likelihood. Use $p_k^0=\lfloor S_{v_k}\rfloor$ in \eqref{eq:nonres}, with $b_k$ in place of $n_k$. A failure shadows the rational candidate on the first $h_k$ observed letters by the drawdown bound through $v_k$, even if there are long gaps among these letters. Hellinger comparison iterates at observed times by conditioning on the entire preceding past. Both score averages converge to $I$ there by the copy coupling and Hoeffding. These prefixes are deterministic given the block and size, and summability holds even after a polynomial union over possible endpoints. This excludes short relations. Since $u_k-v_k\ge b_k^{3/10}-h_k$, rounding preserves the gap by the interval growth estimate. Skip through $v_k+\lceil C_1 h_k\rceil$ before the product estimate, losing at most $O(h_k)$ observed letters. On all remaining integer times insert the same growth indicators, even at dummy symbols. The averaged dummy likelihood is one, so the recurrence of Section~\ref{sec:unique} holds also at these times, with no Fourier error there. The preceding growth indicator needed for Plancherel is always present after the first step. The total loss is absorbed in \eqref{eq:maskedticket}. Thus distinct corrected points are excluded as before. The two tail upper bounds apply without change to the reduced output. All conditional arguments for the hidden chain in Section~\ref{sec:markov} remain valid.
+\end{proof}
+
+\subsection{A second transition at fixed observation density}
+Here the nominal information rate is critical after thinning. We determine how small a change in the observation clock can decide recovery.
+
+\begin{corollary}\label{cor:thin}
+Let $I>\chi$, $\theta=\chi/I$, $0<\gamma<\chi$, $g_s=\gamma s$, $s_{i+1}=\lfloor c s_i^2/\log i\rfloor$ as in Corollary~\ref{cor:examples}, and $\Sigma^2=\theta v+\tau^2$. Put $L(t)=\log\log\log t$ for sufficiently large $t$. Suppose eventually
+\[
+ N(t)=\left\lfloor\theta t+\sqrt t\,h(L(t))\right\rfloor,\qquad
+ |h(y)|+|h'(y)|\le C\sqrt y .
+\]
+Then recovery is equivalent to divergence of
+\[
+ \sum_i\bp(z_i),\qquad
+ z_i=\frac{(\chi-\gamma)\sqrt{(\log i)/c}-I h(L(n_i))}{\Sigma}.
+\]
+In particular for $h(y)=d\sqrt y+\eta(\log y)/\sqrt y$ put
+\[
+ d_*=\frac{(\chi-\gamma)/\sqrt c-\sqrt2\Sigma}{I},
+ \qquad \eta_*=-\frac{\Sigma}{2\sqrt2 I}.
+\]
+There is recovery for $d>d_*$, or $d=d_*$ and $\eta\ge\eta_*$. All other cases give absolute continuity. Every such schedule has limiting observation density $\theta$.
+\end{corollary}
+\begin{proof}
+The real clock inside the floor has derivative tending to $\theta\in(0,1)$, so it gives a realizable count after filling an initial segment. Write $s=s_i$, $n=n_i$. The recursion gives $\log s_i\sim C'2^i$ for a positive constant by summing the logarithmic recurrence divided by $2^i$ from a sufficiently large start. Thus $L(n)=\log i+\log\log 2+o(1)$ and $\sup_{s\le t\le n}|L(t)-L(n)|=O(1/i)$.
+
+Work with the Gaussian events in \eqref{eq:mask}. The previous profits sum to $\gamma s+O(\sqrt s\log(2s)+s_{i-1})$ almost surely. Indeed $\widehat F_{s_k:u}-\widehat S_u$ is bounded above by $-\chi(s_k-1)+O(\sqrt{n_k}\log(2n_k))$ uniformly and has this size to the same error at the endpoint. This follows from Gaussian maximal bounds and the clock formula. Add $G_k$ for the upper estimate, and use $\widehat S_{n_k}>G_k$ eventually at the endpoint for the lower estimate. The immediately preceding block gives the leading term and all earlier blocks contribute $O(s_{i-1})$.
+
+The centered current differences from $s$ onward have the law of a Brownian motion sampled at
+\[
+ V(t)=v[N(t)-N(s-1)]+\tau^2(t-s+1).
+\]
+These processes are independent across the disjoint blocks. A hit requires this Brownian motion to exceed the barrier
+\[
+ (\chi-\gamma)s-I\sqrt t\, h(L(t)) + O(\sqrt s\log(2s)+s_{i-1}).
+\]
+This includes the fluctuation of $\widehat S_{s-1}$. The almost sure error can eventually be bounded in absolute value by the deterministic $s^{2/3}$. At $n$ the barrier with either deterministic error sign divided by $\sqrt{V(n)}$ is $z_i+o(1/\sqrt{\log i})$. Since $|z_i|=O(\sqrt{\log i})$, these changes preserve tail probabilities up to bounded factors. Divergence gives infinitely many independent endpoint exceedances of the upper deterministic barrier. Each endpoint is eligible eventually.
+
+For convergence $z=z_i\to\infty$. Let $r=1+1/(z\sqrt{\log i})$ and split the current block into backward bands $n/r^{j+1}<t\le n/r^j$, $j\ge0$. The largest clock on such a band is bounded by $\Sigma^2 n r^{-j}(1+O(\sqrt{\log i/s}))$ by the formula for $N$. The smallest deterministic lower barrier divided by the square root of this upper clock is at least
+\[
+ z+c_1 j/z-C_1/z
+\]
+for constants $c_1,C_1>0$. Indeed the first term of the barrier after scaling is at least $(A\sqrt{\log i}-o(1/\sqrt{\log i}))r^{j/2}$ with $A=(\chi-\gamma)/(\Sigma\sqrt c)>0$, using the recursion and $s^{-1/3}\log i\to0$. The other term is bounded below by $-I h(L(n))/\Sigma-O(1/z)$, since the argument of $h$ varies by $O(1/i)$ and $1-r^{-1/2}=O(1/(z\sqrt{\log i}))$. Use $r^{j/2}\ge1+c_2j/(z\sqrt{\log i})$ for large $i$. By reflection and Mills' bounds the sum of band probabilities is at most $C\bp(z)$, since the successive upper bounds decay as $C\exp(-c_3 j)\bp(z)$. Thus almost surely only finitely many Gaussian events occur. The equivalence proved for \eqref{eq:mask} establishes the criterion.
+
+At $d=d_*$ one has $z_i=\sqrt{2\log i}-(I\eta/\Sigma)(\log\log i)/\sqrt{\log i}+O(1/\sqrt{\log i})$. The summands are comparable to
+$i^{-1}(\log i)^{\sqrt2 I\eta/\Sigma-1/2}$. This gives the second endpoint, with the strict first-order cases following directly from the leading coefficient.
+\end{proof}
+
+\paragraph{Same density, opposite outcomes.}
+With a noiseless half-circle, $\chi=(\log2)/2$, $\gamma=\chi/2$, take $\log A$ uniform on $[\chi-1/2,\chi+1/2]$. Then $\theta=1/2$, $\Sigma^2=1/12$. Set $c=(\chi-\gamma)^2/(2\Sigma^2)$, so $d_*=0$ and $\eta_*\approx-0.14725$. With $d=0$ a clock having $\eta=-0.2$ gives absolute continuity, while $\eta=-0.1$ gives recovery. Both clocks eventually observe slightly fewer than half the letters. The difference in their counts is $o(t^{1/2})$.
+
+\subsection{An optimal stability scale with identical block totals}
+We now drop all smoothness of the observation clock. The main point is that two schedules can agree at every reset and every block end and still fall in different regimes. We first give a deterministic test avoiding the Gaussian integrals in this range.
+
+Keep the parameters of Corollary~\ref{cor:thin}, but assume only
+\begin{equation}\label{eq:rough}
+ N(t)=\theta t+O(\sqrt{t L(t)}).
+\end{equation}
+Fix a sufficiently large constant $K>2$ depending on the bound in \eqref{eq:rough}. Use a common $K$ when comparing two schedules. For integers $n_i/K\le t\le n_i$ define
+\[
+ z_{it}=\frac{(\chi-\gamma)s_i-I(N(t)-\theta t)}{\Sigma\sqrt t},
+ \qquad h_{it}=\max(1,\lfloor (z_{it})_+^2\rfloor).
+\]
+For each $h$ let $M_{ih}$ count occupied cells $[j/h,(j+1)/h)$ of $\log t$ with $h_{it}=h$. Only occupied cells count, irrespective of the number of integer times in one cell.
+
+\begin{theorem}[Stability and sharpness]\label{th:optimal}
+Under \eqref{eq:rough}, recovery is equivalent to
+\begin{equation}\label{eq:occupied}
+ \sum_{i,h} M_{ih}\bp(\sqrt h)=\infty .
+\end{equation}
+Two such count functions differing by $O(\sqrt{t/L(t)})$ give the same outcome. This order is optimal in the following sense. For any function $A(t)\to\infty$, there are parameters and two deterministic schedules satisfying \eqref{eq:rough} which agree in their cumulative counts at every reset and every block end, and satisfy
+\[
+ |N_1(t)-N_2(t)|=O(A(t)\sqrt{t/L(t)}),\qquad
+ |N_1(t)-N_2(t)|=o(\sqrt t),
+\]
+yet one gives recovery and the other gives absolute continuity.
+\end{theorem}
+
+\begin{proof}
+The Gaussian profit and initial fluctuation estimates in Corollary~\ref{cor:thin} used only \eqref{eq:rough}. Thus the deterministic upper and lower barriers can be taken as
+\[
+ (\chi-\gamma)s_i-I(N(t)-\theta t)\ \pm s_i^{2/3}.
+\]
+For $s_i\le t<n_i/K$ the lower one is at least $(\chi-\gamma)s_i/2$ for large $K$. The variance clock is at most $C n_i/K$ there. Reflection gives a summable bound $O(i^{-c_1 K})$ after increasing $K$. On the remaining times all prefixes are eligible eventually. Both barriers divided by $\sqrt{V(t)}$ differ from $z_{it}$ by $o(1/\sqrt{\log i})$ uniformly, since $V(t)=\Sigma^2 t+O(s_i+\sqrt{t L(t)})$ and $|z_{it}|\le C_K\sqrt{\log i}$. The log clock $\log V(t)$ differs from $\log t+\log\Sigma^2$ by $o(1/\log i)$.
+
+We include the scalar Gaussian estimate behind this reduction. For standard Brownian motion $B$ the process $U(x)=\e^{-x/2}B(\e^x)$ has covariance $\e^{-|x-y|/2}$. On any interval of bounded length test it at finitely many points with arbitrary thresholds. Assign levels and cells as above, now using the actual thresholds and the coordinate $x$. The probability of at least one strict crossing is comparable to the sum of occupied-cell weights $\bp(\sqrt h)$, with constants depending only on interval length. Indeed for $h\ge2$ one cell costs at most $2\bp(\sqrt h\,\e^{-1/(2h)})$ by Brownian scaling and reflection. Level one is immediate. For the reverse bound take one representative per cell and ask for a crossing of $\sqrt{h+1}$ there. Each such probability is comparable to the cell weight. For two representatives at $x,y$ of levels $h\le j$, their joint probability is at most
+\[
+ C\bp(\sqrt h)\exp(-c_2(j-h)-c_2 h|x-y|).
+\]
+Use the higher tail alone for decay in $j-h$, and the tail of the sum of projections, of variance $2+2\e^{-|x-y|/2}$, for decay in separation. Take the geometric mean and use Mills' inequalities. For fixed $x$ the spatial exponential sums over level $j$ to $O(1+j/h)$ by the cell lengths. Summing over $j\ge h$ bounds the second moment of the representative count by a constant times its mean. Cauchy--Schwarz proves the lower bound.
+
+Changing squared positive thresholds by a bounded amount shifts levels by a bounded number of integers, preserving weights up to fixed factors. Translating the clock and perturbing it by $O(1/h)$ on each level also preserves the weighted count up to factors, since each old cell can meet only boundedly many new cells at comparable levels and conversely. These observations apply to both deterministic barriers. Independent Brownian processes in the disjoint blocks and Borel--Cantelli therefore give \eqref{eq:occupied}, using the equivalence for Gaussian events in \eqref{eq:mask}. A change in the count of order $\sqrt{t/L(t)}$ shifts $z_{it}$ by $O(1/\sqrt{\log i})$, hence changes its squared positive part by $O(1)$. This proves stability.
+
+\paragraph{Construction for sharpness.}
+Take $c$ small enough that $(\chi-\gamma)/(\Sigma\sqrt c)>3\sqrt2$. Begin with the real clock $\theta t$ and round down after the following modifications. Select disjoint consecutive groups of block indices, with gaps allowed between groups. In group $l$ require $\log i\ge2^l$, $A(t)\ge l$ for $t\ge n_i/3$, and choose the group length so $1\le\sum_{i\ {\rm in\ group}}1/i\le2$. Such groups exist by harmonic divergence. Leave all other blocks unchanged. In a chosen block abbreviate $n=n_i$ and put
+\[
+ z^2=2\log i+\log\log i,\qquad z_+^2=z^2+2l
+\]
+with positive roots, using $z_+$ here as a label for the larger root. Let $\psi$ equal one on $[n/2,3n/4]$, taper linearly to zero over distance $n/\log i$ on each side, and vanish elsewhere. In both experiments add
+\[
+ \psi(t)\big((\chi-\gamma)s_i-\Sigma z_+\sqrt t\big)/I .
+\]
+Inside its plateau add $\phi(t)\Sigma(z_+-z)\sqrt t/I$, where $\phi$ uses the same taper length but equals one on $[0.55n,0.70n]$ in the first experiment and $[0.55n,0.55n+n/\log i]$ in the second. Start sufficiently late so both supports are inside the first plateau. The derivative perturbations on each smooth piece are $O((\log i)^{3/2}/\sqrt n)=o(1)$, so the floors are cumulative counts with steps zero or one. They agree off these supports, in particular at every block boundary. Their difference is $O(1+l\sqrt n/\sqrt{\log i})$, giving both asserted bounds. Both satisfy \eqref{eq:rough}.
+
+Without a modification the standardized barrier is at least $3\sqrt{2\log i}$ on the late interval, up to a vanishing error, and gives summable cost. On the broad inner plateau the first experiment has threshold $z+O(1/\sqrt n)$. It occupies order $\log i$ cells of comparable weights, so its cost is at least a constant times $1/i$ by Mills' inequalities. In the second experiment the narrow inner patch including tapers has log length $O(1/\log i)$ and threshold at least $z-O(1/\sqrt n)$. Its cost is $O(1/(i\log i))$. Outside this patch the threshold is at least $z_+-O(1/\sqrt n)$ on the entire late interval, costing at most $O(\e^{-l}/i)$. For these upper estimates one may sum $C(1+h\,\text{length})\bp(\sqrt h)$ over all levels starting one below the indicated squared height, a geometric tail up to the polynomial factor. Summing by groups proves divergence for the first clock and convergence for the second. Both have exactly the same number of observed letters in each block.
+\end{proof}
+
+\subsection{A uniform stability theorem across reset schedules}
+A different logarithm appears when no spacing law is imposed on the resets.
+\begin{theorem}\label{th:uniform}
+For any fixed admissible multiplier, channel and report model, two deterministic observation clocks with
+\[
+ |N_1(t)-N_2(t)|=O\left(\sqrt{t/\log\log t}\right)
+\]
+give the same classification in Theorem~\ref{th:mask}. For any $A(t)\to\infty$ one can multiply this order by $A(t)$ and find a common model and two clocks of limiting density $1/2$ obeying that enlarged bound with opposite classifications.
+\end{theorem}
+\begin{proof}
+Use the same Gaussian paths for both clocks. Through $2T$ with $T=2^l$, the absolute differences of their Brownian information terms are at most $T^{2/5}$ except with summable probability, by a Gaussian tail bound for increments of variance $O(\sqrt T)$ and a union over integer times. The drift differences through $2T$ are $O(\sqrt{T/\log l})$. Over previous long blocks the corresponding drift bounds sum to the same order by geometric growth, splitting first at $\sqrt T$ to handle the smaller logarithms. The centered errors cost $O(T^{2/5}\log(2T))$. Consequently the two statistics in \eqref{eq:mask} differ by at most $C\sqrt{T/\log l}$ outside summable errors. Both use exactly the same eligible sets.
+
+The common fresh normal shift in the proof of Theorem~\ref{th:mask} has deviation at least $c\sqrt T$. For a standard normal tail and $|\Delta|\le C/\sqrt{\log l}$,
+\[
+ \bp(z+\Delta)\le C'\bp(z)+O(l^{-2})
+\]
+uniformly in $z$, by Mills' inequalities up to $3\sqrt{\log l}$ and the tail bound beyond. Conditioning off the fresh shift and applying this estimate to the two deterministic enlargements of the event threshold bounds either series by a constant times the other plus a finite error.
+
+For sharpness take a noiseless half-circle with $I=\log 2$, $v=0$, $\chi=I/4$, $\log A$ uniform on $[\chi-1/2,\chi+1/2]$. Use consecutive ends $n_i=2^i$, $s_i=n_{i-1}+1$ after a finite prefix, and $g_s=\log s$ eventually. In block $i$ spread
+\[
+ m_i'=\left\lfloor(\chi n_i-\tau\sqrt{n_i}z_i)/I\right\rfloor
+\]
+observations evenly, using the floor of the proportional count at each prefix, where $1\le z_i\le 3\sqrt{\log i}$ eventually. These are realizable, with block fractions tending to $1/2$.
+
+The endpoint score $\widehat F_{s_i:n_i}-\widehat S_{n_i}$ exceeds zero with probability $\bp(z_i+O(n_i^{-1/2}))$. Thus divergence of $\sum_i\bp(z_i)$ gives divergence in \eqref{eq:mask}. Conversely the within-block maximum exceeds the endpoint by at most $O(\log n_i)$ almost surely, since a reversed suffix of length $r$ has mean score increment at least $c r-O(1)$ and Gaussian variance $\tau^2 r$. Summing the exponential drawdown bound over lengths proves the assertion. Also $G_i=O(\log n_i)$. Under convergence the endpoint scores are eventually below $-(\log n_i)^2$ almost surely, by the normal density bound and geometric growth. Hence all later profits vanish, the past sum stays bounded and there are only finitely many Gaussian hits. The Gaussian event equivalence establishes convergence in \eqref{eq:mask}.
+
+Choose disjoint finite groups of successive indices as in Theorem~\ref{th:optimal}, with harmonic mass between one and two, $\log i\ge2^l$ in group $l$, and $A(t)\ge l$ for all $t\ge2^{i-1}$ there. Outside the groups take $z_i^2=4\log i$ for both clocks. In group $l$ take squared heights $2\log i-\log\log i$ and $2\log i-\log\log i+2l$. The respective tail weights are comparable to $1/i$ and $\e^{-l}/i$ there, giving recovery and absolute continuity. Within a group the counts added by the two clocks differ at any block prefix by at most $C l\sqrt{n_i/\log i}$. At any later time $t$ all previous group numbers are at most $A(t)$ by construction. Summing by geometric growth gives the asserted enlarged bound. Both cumulative fractions tend to $1/2$ by the uniform proportional distribution within blocks.
+\end{proof}
+
+\section{Scope}
+The schedules here are fixed in advance. Adaptive sampling could introduce dependence between the mask and the observations. We have used monotone coarse precision in counting candidate paths, and strict exponential separation from $\chi$ in both types of report. The proof leaves nonmonotone uncertainty and precision exactly at the growth rate outside this test. The correction $Z$ is generally distinct from $x$.
+
+\paragraph{AI disclosure.} OpenAI models assisted with conjectures, proof development, adversarial checks and writing. The arguments are research drafts for independent verification.
+\begin{thebibliography}{9}
+\bibitem{ABT} C. Aistleitner, I. Berkes and R. Tichy.
+Lacunary sequences in analysis, probability and number theory.
+\href{https://arxiv.org/abs/2301.05561}{arXiv:2301.05561}.
+\bibitem{BGS} K. Barański, Y. Gutman and A. Śpiewak.
+A probabilistic Takens theorem.
+\href{https://arxiv.org/abs/1811.05959}{arXiv:1811.05959}.
+\bibitem{BV} T. Berendschot and S. Vaes.
+Bernoulli actions of type $\mathrm{III}_0$ with prescribed associated flow.
+\emph{Journal of the Institute of Mathematics of Jussieu} 23 (2024), 71--122, Section 3.1.
+\bibitem{Bouf} P. T. Boufounos.
+Universal rate-efficient scalar quantization.
+\href{https://arxiv.org/abs/1009.3145}{arXiv:1009.3145}.
+\bibitem{GS} R. Gounder and S. Schmidt.
+A tail dichotomy for random lacunary codings.
+\href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.1.0}{Research manuscript and supporting material, version 1.1.0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Gaussian series test for irregularly observed random products},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Masked Gaussian test}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}A Gaussian series test for irregularly observed random products\\[3pt]{\large Conditional absolute continuity and singularity on every suffix}}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Coupling supplement $\cdot$ Version 9}\end{center}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+
+\noindent\textbf{Abstract.}
+For a random product of independent positive multipliers we couple its phase labels and log increments to two independent sequences. At each date we match the label and a fine bin of the increment together. The probabilities of failure are summable, while matching bins cost at most the inverse square of the date in log coordinates. We give the construction on one infinite path space. We extend this coupling to finite channel outputs. A Gaussian smoothing argument supplies a logarithmic bound on the cost of coupling each finite sum. Together with [2] this proves conditional absolute continuity, tail triviality and suffix convergence for the summable masked test. Under divergence and the report diameter bounds, we prove conditional singularity on every suffix.
+
+\noindent\textbf{Keywords}\quad Random products, maximal coupling, disintegration, lacunary sequences, Lean.
+
+\section*{1\quad Statement}
+Let $m$ be a probability law with bounded measurable density supported on $[a,d]$, $0<a\le d$. Suppose $\chi=\int\log t\,dm(t)>0$. Let $\mu_0$ be a probability law on $\R$ bounded below in support. Divide $[0,1)$ into a finite nonempty family of half-open intervals. Write $p_i$ for their lengths and $\lambda$ for the measurable label function, extended measurably to $\R$. Denote fractional part by $\{\,\cdot\,\}$.
+\begin{theorem}[Coupling on a common probability space]
+There exist independent $W,A_1,A_2,\ldots$ of respective laws $\mu_0,m,m,\ldots$ and an iid sequence $(A'_t,I'_t)_{t\ge1}$ of law $m\otimes p$ on the same space. With $P_t=\exp(W)\prod_{j=1}^t A_j$,
+\[
+ \sum_{t=1}^\infty
+ \Prb\!\left\{\lambda(\{P_t\})\ne I'_t
+       \ \text{or}\ |\log A_t-\log A'_t|>1/t^2\right\}<\infty .
+\]
+\end{theorem}
+The two coordinates of the copied sequence are independent, including across dates. Each copy can depend on the underlying physical trajectory. The sum controls errors on one common realization. In particular, by the first Borel--Cantelli lemma the labels eventually agree almost surely, and the cumulative absolute error in the log increments is finite almost surely.
+
+\newpage
+\section*{2\quad Matching finite observations}
+\begin{lemma}[Measurable lifting]
+Given two fixed sampling laws on nonempty standard Borel spaces and measurable maps from parameter and sample to a common finite set, there is a measurable coupling kernel with the prescribed sampling marginals. The probability of unequal observations at each parameter equals half the sum of the absolute differences of their masses.
+\end{lemma}
+\begin{proof}
+Write the two observed masses as $u_i,v_i$. Place $r_i=\min(u_i,v_i)$ on the diagonal. For $e=1-\sum_i r_i>0$, add $(u_i-r_i)(v_j-r_j)/e$ to entry $(i,j)$. For $e=0$ add zero. The residual vectors have disjoint support, so the total off the diagonal is $e=\frac12\sum_i|u_i-v_i|$. The entries are measurable and have the required row and column sums.
+
+At each parameter form the joint law of the finite observation and its sample. Disintegrate each such kernel over its finite observation, then sample the two conditional laws independently given the paired observations. Each projected observation and sample has its original graph law. In particular, sampling from a conditional kernel at a null label cannot affect the conclusion. Project to the pair of samples. This is \code{FinitePair.match_observations}.
+\end{proof}
+
+\paragraph{Applying the lemma.}
+For a bin map $\beta$ and parameter $w$, the first law is $m$, observed through $t\mapsto(\beta(t),\lambda(\{wt\}))$. The other law is $m\otimes p$, observed through $(t',i)\mapsto(\beta(t'),i)$. Write $F(w)$ for the failure probability of their joint observation. Matching each of the two marginals alone would not give this probability.
+
+Writing $D_k=\{\beta=k\}$, the difference of the joint masses at $(k,i)$ is
+\[
+ \int_{D_k}(\ind_{\{\lambda(\{wt\})=i\}}-p_i)\,dm(t).
+\]
+For $w=\exp(s)x$, its absolute value equals the discrepancy in Section 31 of [2] by change to log coordinates. That estimate, first summed over the bins and then combined over the finitely many labels by Cauchy--Schwarz, gives
+\[
+ \left(\int F(\exp(s)x)\,dm(x)\right)^2
+ \le N C\exp(-s)
+\]
+for $N$ bins and a constant independent of the bin map. The averaging variable $x$ is essential. In Lean the identity is \code{BandLaw.discrepancy_eq} and the resulting step is \code{BandLaw.phase_coupling}.
+
+\newpage
+\section*{3\quad A single trajectory}
+\begin{proof}[Proof of Theorem 1]
+Let $H=\max(|\log a|,|\log d|)$. At date $t=j+2$, use the code $\lfloor(\log x+H)t^2\rfloor$ on the support, extending it by clipping to $[0,\lfloor 2Ht^2\rfloor]$ on other inputs. There are at most $(8H+1)(j+1)^2$ possible codes. Agreement on the support implies $|\log x-\log x'|\le t^{-2}$.
+
+Apply Section 2 for each $j$ before generating the trajectory. Use the initial law $\mu_0$ for $W$ and an independent pair of law $m\otimes p$ as unused copy coordinates at time zero. At date one draw the physical multiplier and the copied pair independently. At date $j+2$ use the kernel with incoming parameter $P_{j+1}$. The Ionescu--Tulcea construction produces a probability law on the full trajectory. Each physical marginal transition equals $m$ at every past, and each copied pair has marginal transition $m\otimes p$ at every past. Factoring the last date in each finite cylinder proves both independence assertions.
+
+Put $S_j=W+\sum_{k=1}^j\log A_k$. At date $j+2$ the failure probability is $\E F_j(\exp(S_j)A_{j+1})$. This identity follows from the joint distribution of the prefix and next step. Independence of $S_j$ and $A_{j+1}$ allows the preceding averaged estimate. Splitting at $S_j=\chi j/2$ gives the bound
+\[
+ \Prb(S_j<\chi j/2)+\sqrt{C(8H+1)}(j+1)\exp(-\chi j/4).
+\]
+The first term is summable by the bounded-increment concentration estimate and the lower bound on $W$. The second is summable by geometric decay. The product phase equals $\exp(S_j)A_{j+1}A_{j+2}$ at that date almost surely. The unmatched first date adds at most one to the sum. This proves the theorem.
+\end{proof}
+
+
+\paragraph{Indexing.}
+In \code{Irregular.BandLaw.copy_stream}, time zero stores the initial log point. A separate random draw will supply the unused multiplier at time zero. The summability statement includes an extra term at zero, with division interpreted in Lean's total convention.
+
+\newpage
+\section*{4\quad From labels to information scores}
+Let $W_i$ be probability measures on a nonempty finite alphabet $\cA$. Assume that $q_*=\sum_i p_i W_i$ has full support. At dates $t\in O$ report a letter from row $W_{\lambda(\{P_t\})}$. At $t\notin O$ use an arbitrary law $q_t$, which may be a point mass. Given the physical trajectory all letters are independent. Write $Y_t$ for the reported letter. Put
+\[
+    g(i,y)=\log\frac{W_i\{y\}}{q_*\{y\}},
+    \qquad \eta=\sum_i p_i\sum_{y\in\cA} W_i\{y\}\,\delta_{g(i,y)}.
+\]
+Define $g(i,y)=0$ when $W_i\{y\}=0$. Such terms have weight zero in $\eta$.
+
+\begin{theorem}[Output coupling]
+The experiment admits two mutually independent iid sequences $U_t,L_t$ with respective laws $(\log)_\# m$ and $\eta$, and measurable events $E_t$ with $\sum_t\Prb(E_t)<\infty$. Off $E_t$,
+\[
+ |\log A_t-U_t|\le t^{-2}\quad(t\ge1),\qquad
+ g(\lambda(\{P_t\}),Y_t)=L_t\quad(t\in O).
+\]
+\end{theorem}
+\begin{proof}
+Independently of Theorem 1, draw a table $(D_{ti})_i$ of law $\bigotimes_i W_i$ and a letter $V_t$ of law $q_t$ at every date, independently over dates and between the table and letter. Take $q_t=q_*$ on $O$. At observed dates use $Y_t=D_{t,\lambda(\{P_t\})}$ and elsewhere use $V_t$. The conditional law of the entire letter sequence is the specified product. An ancillary independent multiplier of law $m$ fills the unused coordinate zero of the scale sequence.
+
+Set $U_t=\log A'_t$ and $L_t=g(I'_t,D_{t,I'_t})$. Conditional on $I'_t=i$ the selected entry has law $W_i$, giving exactly $\eta$. In Lean the latter law is represented as the image of $p\otimes\bigotimes_i W_i$. The tables are independent of the trajectory, so the joint law of the score sequences is the product of the two infinite product laws. The first assertion off $E_t$ is Theorem 1 with its failure events lifted to the enlarged space. At observed dates the matching labels select the very same table entry, proving the second assertion.
+\end{proof}
+
+\paragraph{Formal details.}
+The theorem is \code{SequenceLaw.output_coupling}. The half-open convention gives the exact interval preimages on $[0,1)$ and determines $p$ by pushforward of uniform measure. No regularity of the label extension outside this interval is needed. The proof checks the observation law and the joint score law as separate projections of one measure.
+
+\newpage
+\section*{5\quad Separating the Gaussian approximation}
+Let $D=\R^{\N}\times\R^{\N}$ and write $\rho$ for the joint law of $(U,L)$ in Section 4. Let $G$ be a sequence of independent standard normals. Suppose a candidate joint law $R$ on $D\times\R^{\N}$ has first marginal $\rho$ and second marginal the law of $G$.
+
+\begin{lemma}[Transfer to the physical experiment]
+There is an extension of the experiment in Theorem 3 on which the joint law of $((U,L),G)$ is $R$. Both the observation law and the failure probabilities of Theorem 3 are preserved.
+\end{lemma}
+\begin{proof}
+Write $Q$ for the probability law constructed in Section 4 on the enlarged sample space $\Omega$, and $F=(U,L)$. Disintegrate $R(ds,dg)=\rho(ds)K(s,dg)$. The space of Gaussian sequences is standard Borel, so a probability kernel exists. Define
+\[
+      T(d\omega,dg)=Q(d\omega)K(F(\omega),dg).
+\]
+Its first marginal is $Q$. For any measurable set $B$ of score and Gaussian paths, the probability of $(F(\omega),g)\in B$ under $T$ is
+\[
+    \int K(F(\omega),B_{F(\omega)})\,dQ(\omega)
+      =\int K(s,B_s)\,d\rho(s)=R(B).
+\]
+Here $B_s$ is the section at $s$. In particular the two endpoint error expectations under $R$ are unchanged by lifting.
+\end{proof}
+
+\paragraph{Consequence for convergence.}
+The Lean theorem \code{Irregular.RowModel.score_reduction} applies Section 30 of [2] under its geometric, side-information and summability hypotheses. It replaces the physical coupling assumptions by $R$ with the two endpoint estimates of Section 27 of [2]. It yields joint absolute continuity and, for almost every side value, conditional absolute continuity, triviality of the completed tail and convergence of the suffix laws in total variation. Section 6 constructs such a law from a family of one-dimensional couplings. The divergent and recovery assertions of [1] are outside this reduction.
+
+\newpage
+\section*{6\quad A reduction to finite sums}
+For $l\ge 0$ let $d_l=\lceil 2^{17l/20}\rceil$. For a law $p$ on $\R$ of bounded support and mean $m_p$, define the following estimate at scale $a$. For some $K\ge2$ and every $0\le n\le d_l$, the laws of
+\[
+ B_n=\sum_{j=1}^n (Y_j-m_p),\qquad H_n=a\sum_{j=1}^n Z_j
+\]
+admit a coupling $J_{l,n}$ on $\R^2$ with
+\begin{equation}\label{eq:one}
+     \int |x-y|\dd J_{l,n}(x,y)\le K(l+1)2^{17l/80}.
+\end{equation}
+Here the $Y_j$ are iid with law $p$ and the $Z_j$ are iid standard normals in their respective marginal models. The coupling only concerns their two scalar sums. It may be different for every pair $(l,n)$. There is no independence requirement between the coupled variables.
+
+\begin{theorem}[Finite sums suffice]
+Assume \eqref{eq:one} for the log law at scale $\sigma$ and the information law at scale $\sqrt v$, with possibly different constants. For every deterministic observation set $O$ there is a joint law $R$ as in Section 5 with both required endpoint estimates. Consequently the remaining assumptions of the convergence implication in [2] suffice together with these two scalar estimates.
+\end{theorem}
+\begin{proof}[Proof of Theorem 5]
+Consider the information law first. Put $N(t)=\#(O\cap[1,t])$. For each full piece $(s,t]$ with $s=2^l+k d_l$, $t=s+d_l$ and $0\le k<\lfloor 2^l/d_l\rfloor$, let $n=N(t)-N(s)$. Then $n\le d_l$. Lift $J_{l,n}$ to a pair of infinite sequences by disintegrating each product law over its first $n$ terms' sum, with centering and scaling as above. The two projections have their exact product laws and the first $n$ terms realize the coupled sums. This lifting works also for $n=0$ and $a=0$.
+
+Draw independent such pairs for all full pieces and an extra pair for unused indices. The rank intervals $[N(s),N(t))$ are disjoint because $N$ is nondecreasing. Give each rank in such an interval its own coordinate of that piece's pair, starting at zero. Assign remaining ranks to distinct even coordinates of the extra pair. At positive observed dates $j$ the information score uses rank $N(j-1)$. All other dates use distinct odd coordinates of the extra score sequence.\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\newpage
+\section*{7\quad Combining the two clocks}
+\begin{proof}[Proof of Theorem 5, continued]
+Within each marginal the assigned coordinates are distinct. Each therefore gives an iid sequence. The identity for the masked sum follows by induction on the date, since $N$ increases by one exactly at observed positive dates. In a full piece, subtraction of the two prefix sums leaves exactly the first $n$ assigned coordinates of its row. The Gaussian sum on the rank interval uses the corresponding $n$ Gaussian coordinates. Thus the absolute difference of the increments has expectation bounded by \eqref{eq:one}. This argument requires no approximation of the rank clock by a continuous function.
+
+Repeat independently for the log law with all dates observed, so $N(t)=t$. The resulting two score sequences have joint law $\rho$. Interleave the two Gaussian sequences, placing the information normals at even indices and the log normals at odd indices, starting at zero. The combined normal sequence is iid. The image of this product of the two constructions gives $R$. Both endpoint bounds hold under $R$ by the integral change of variables. Section 5 then transfers the construction to the physical experiment.
+\end{proof}
+
+\paragraph{Inputs to the reduction.}
+The statement \code{Endpoint.Estimate} expresses the scalar hypothesis \eqref{eq:one}. The intermediate theorem \code{Irregular.RowModel.sum_reduction} assumes two such estimates. It verifies the support bounds and uses the means of the actual laws. The constants in \eqref{eq:one} must be uniform over $l,n$. A central limit theorem with no rate would leave this step open.
+
+\paragraph{A sufficient rate.}
+For example, a coupling with $\E|B_n-H_n|\le C(1+n)^{1/4}$ suffices, because $1+n\le3\cdot 2^{17l/20}$. This observation is a numerical comparison. It supplies no coupling by itself. We next give a criterion for this coupling using real-valued test functions.
+
+\newpage
+\section*{8\quad From expectations to a coupling}
+A single test function suffices to realize the absolute transport cost on the line, including for discontinuous distribution functions. This supplies the conversion from the quantitative bound in Section 10 to the hypothesis in Section 6.
+
+\begin{proposition}[Monotone coupling]
+Let $P,Q$ be probabilities on $\R$ of finite first moment, with distribution functions $F,G$. There is a coupling $(X,Y)$ of these laws and a $1$-Lipschitz function $h$ with $h(0)=0$ for which
+\[
+       \E|X-Y|=\int h\,dP-\int h\,dQ.
+\]
+\end{proposition}
+\begin{proof}
+Use a common uniform random variable $u\in(0,1)$. Set $X=\inf\{x:F(x)\ge u\}$, and likewise define $Y$ using $G$. The sets are nonempty and bounded below by the two limits of a distribution function. Right continuity puts each infimum in its set. Thus $X\le t$ exactly when $u\le F(t)$, and similarly for $Y$. This proves measurability and the two marginal laws.
+
+Take the oriented integral
+\[
+ h(x)=\int_0^x \bigl(2\ind_{\{F(t)<G(t)\}}-1\bigr)\dd t.
+\]
+The integrand has absolute value one. Hence $h$ is $1$-Lipschitz and the two expectations exist. If $Y<t<X$ then $F(t)<u\le G(t)$, so the integrand equals one throughout this interval. If $X<t<Y$ it equals minus one. In both cases $h(X)-h(Y)=|X-Y|$ pointwise. Integration proves the identity. Since $h(x)-h(y)\le|x-y|$ for every pair, this coupling minimizes expected absolute difference.
+\end{proof}
+
+\paragraph{Formal scope.}
+See \code{Transport.transport}. Theorem \code{Transport.dual_to_estimate} uses it with the laws of $B_n$ and $H_n$. For any score law of finite first moment it suffices to bound $\E h(B_n)-\E h(H_n)$ by the right side of \eqref{eq:one} for all $1$-Lipschitz $h$ vanishing at zero. Sections 9 and 10 supply this bound. The optimality observation follows directly from the pointwise inequality and is not needed by the Lean reduction.
+
+\newpage
+\section*{9\quad A Gaussian smoothing estimate}
+Write $Z$ for a standard normal and $c=\E|Z|$. For $b\ne0$ define the two operators
+\[
+    P_bf(x)=\E f(x+bZ),\qquad D_bf(x)=\E[Z f(x+bZ)] .
+\]
+If $f$ has Lipschitz constant $L$, the two functions have Lipschitz constants at most $L$ and $cL$ respectively, by using the same draw at both arguments.
+
+\begin{lemma}[Two smoothings]
+Let $f$ be $1$-Lipschitz and $H=P_b(P_b f)$. For all real $x,t$,
+\[
+  \left|H(x+t)-H(x)-H'(x)t-\tfrac12 H''(x)t^2\right|
+       \le \frac{c^2}{b^2}|t|^3 .
+\]
+\end{lemma}
+\begin{proof}
+Shifting the standard normal density gives
+\[
+ P_bf(x+bu)=\E[\exp(uZ-u^2/2)f(x+bZ)].
+\]
+For $|u|\le1$ the derivative of the integrand is bounded in absolute value by
+$(|f(x)|+L|b|)\exp(3|Z|)$, an integrable random variable. Differentiate at zero and change variables to obtain $(P_b f)'=D_b f/b$. This holds for every Lipschitz $f$.
+
+For the double smoothing, differentiate the inner smoothed function first. Its derivative is bounded by one, so dominated differentiation gives $H'=P_b(D_b f)/b$. Applying the preceding identity to $D_b f$ now gives
+\[
+ H''=D_b(D_b f)/b^2,\qquad
+ |H''(x)-H''(y)|\le c^2|x-y|/b^2.
+\]
+On $[-|t|,|t|]$ the remainder after subtracting the quadratic polynomial at $x$ has second derivative bounded by $c^2|t|/b^2$. Both the remainder and its first derivative vanish at zero. Two applications of the mean value bound finish the proof.
+\end{proof}
+The uses of differentiation under the integral, including the dominating function, are checked in \code{Heat.moving} and \code{Heat.twice}. The remainder is \code{Heat.heat_cubic}. The nonoptimal constant avoids any need for a third derivative of the test function.
+
+\newpage
+\section*{10\quad Replacing one summand at a time}
+\begin{theorem}[Scalar estimate]
+Let $X$ have mean zero, variance $a^2$ and finite third absolute moment. For $n\ge1$ let $S_n$ be a sum of $n$ independent copies of $X$ and let $T_n$ have law $\NN(0,na^2)$. Their laws admit a coupling with
+\[
+                 \E |S_n-T_n|\le C(1+\log n)
+\]
+for a finite constant depending on the summand law and $a$. In particular \eqref{eq:one} holds for each bounded score law with its own standard deviation.
+\end{theorem}
+\begin{proof}
+If $a=0$, the centered summand is zero almost surely. Suppose $a\ne0$, set $Y=aZ$ and fix a $1$-Lipschitz function $f$. Write $A_n(x)=\E f(x+S_n)$ and $B_n(x)=\E f(x+T_n)$. For $n\ge1$, $B_n=P_b(P_b f)$ with $b=a\sqrt{n/2}$ by Gaussian addition. The expectations of the linear and quadratic terms in the preceding lemma agree for $X$ and $Y$. Therefore
+\[
+ \left|\E B_n(x+X)-\E B_n(x+Y)\right|\le \frac{D}{n},
+ \qquad D=\frac{2c^2}{a^2}\big(\E|X|^3+\E|Y|^3\big).
+\]
+Independence expresses $A_{n+1}(x)$ as $\E A_n(x+X)$ and $B_{n+1}(x)$ as $\E B_n(x+Y)$. A uniform upper bound for $A_n-B_n$ thus increases by at most $D/n$. At $n=1$ the triangle inequality gives $\E|X|+\E|Y|$. Choose
+\[
+ C=\max\{1,\E|X|+\E|Y|,2D\}.
+\]
+Since $1/n\le2\log(1+1/n)$, induction gives $A_n(x)-B_n(x)\le C(1+\log n)$. Section 8 applied at $x=0$ yields the coupling. For $1\le n\le d_l$, $1+\log n\le2(l+1)$, so $K=2C$ works in \eqref{eq:one}. At $n=0$ both sums vanish.
+\end{proof}
+The proof uses standard one-dimensional transport and Gaussian replacement arguments. The formal bound for centered increments is \code{Heat.global_estimate}. The specialization \code{Heat.bounded_estimate} supplies the two input estimates to Section 6. No assertion of novelty is made for this rate.
+
+\newpage
+\section*{11\quad The physical convergence theorem}
+Use Sections 1 and 4 with a fixed deterministic mask $O$ on positive dates. Take $W$ to be the log of the initial point, supported on a bounded interval. Put $I=\int y\,d\eta(y)$, $v=\int(y-I)^2\,d\eta(y)$ and $\tau^2=\int(\log t-\chi)^2\,dm(t)>0$. Choose $M\ge0$ with $\log(1/q_*\{y\})\le M$ for all $y$. Let $s_0<s_1<\cdots$ be positive integer dates, $0\le g(t)\le\gamma t$ and $0\le\gamma<\chi$. Take $0<\delta<1/4$ with $4\delta(1+\chi+M)<\chi-\gamma$.
+
+Set $n_i=s_{i+1}-1$ and $G_i=g(s_{i+1})$. Call block $i$ long if $n_i+1-s_i\ge\delta n_i$. For independent standard Gaussian walks $B,H$ on integer times put
+\[
+ F_{i,t}=I[N(t)-N(s_i-1)]+\sqrt v\,[B(N(t))-B(N(s_i-1))],
+ \qquad S_t^*=\chi t+\tau H(t).
+\]
+Use $N$ from Section 6. Define the previous gains and the current windows by
+\[
+ U_i^*=\max_{s_i\le t\le n_i}\big(F_{i,t}-(S_t^*-G_i)_+\big)_+,\qquad
+ J_{l,i}=[s_i,n_i]\cap[2^l,2^{l+1})\cap\{t:t+1-s_i\ge\delta t\}
+\]
+on integer dates. The series tested in the theorem is
+\[
+ \mathcal D=\sum_{l,i:J_{l,i}\ne\varnothing}
+ \Prb\left\{\sum_{k<i:\,k\ {\rm long}} U_k^*
+            +\max_{t\in J_{l,i}}(F_{i,t}-S_t^*)>0\right\}.
+\]
+The walks are shared by all terms within the event. This is \code{maskedMass} summed over the eligible index type for the original schedule.
+
+\paragraph{Side information.}
+Retain $s_0$. After retaining $s_i$, let $j$ be the first index with $s_j\ge(1+\delta/2)s_i$ and retain $s_{\max(i+1,j-1)}$ next. At each retained date $s$ fix a measurable finite report with at most $C_0\exp(g(s))$ possible values. A measurable side variable $V$ of the multiplier sequence must be unchanged by replacing any one retained multiplier by another with the same report, holding all other coordinates fixed. This must hold pointwise on real paths, with the bins extended consistently off support. It may reveal all other multipliers. In particular a sequence of coordinate reports obeys this condition when its retained reports are the specified ones. The test itself continues to use every original block.
+
+\newpage
+\section*{12\quad Conclusion and formal scope}
+\begin{theorem}[Summable masked series]
+Under Section 11, suppose $\mathcal D<\infty$. Let $\nu$ be the law of $V$ and $P=\bigotimes_t q_t$, where $q_t=q_*$ on $O$. Then the joint law of $(V,Y)$ is absolutely continuous with respect to $\nu\otimes P$. There is a conditional probability kernel $Q$ of $Y$ given $V$ such that for $\nu$-almost every $w$,
+\[
+ Q_w\ll P,\qquad \mathcal T_Y\ \text{is trivial under }Q_w,\qquad
+ \lim_{n\to\infty}\|(Q_w)_{\ge n}-P_{\ge n}\|_{\TV}=0.
+\]
+Here $\mathcal T_Y$ is the intersection of the completed suffix fields and the norm denotes the supremum of absolute probability differences over events.
+\end{theorem}
+\begin{proof}
+The two score laws have bounded support by compactness of the multiplier interval and finiteness of the alphabet and label set. The information law may have variance zero. Section 10 gives \eqref{eq:one} in both cases. Sections 6 and 7 construct the joint approximation on the two clocks, and Sections 4 and 5 realize it with the physical experiment. The readout and side hypotheses are those of the filter theorem in Section 30 of [2]. Its application gives the conclusions.
+\end{proof}
+
+\paragraph{Lean statement.}
+The convergence declaration is \code{Irregular.RowModel.physical_convergence}. Its parameter $\sigma$ denotes the log standard deviation $\tau$ here. The radius parameter can be enlarged by the maximum absolute log multiplier to include the initial support. Lean indexes sequences from zero. To represent the paper's positive dates, exclude zero from $O$, use a fixed dummy letter at zero and ignore the unused multiplier. For erased dates use a point mass at a fixed existing symbol.
+
+\paragraph{Scope.}
+The conclusion concerns each fixed deterministic mask and iid multipliers. The exceptional set may depend on the mask. Hidden Markov multipliers are outside the proof. Sections 13–16 treat divergence. This supplement does not identify the recovered variable or justify a substitution of a simpler endpoint-only series for $\mathcal D$.
+
+\newpage
+\section*{13\quad What divergence forces on the physical paths}
+Write $A(t)=\sum_{j=1}^t\log A_j$ and $F(t)=\sum_{j\in O,\ 1\le j\le t}g(\lambda(\{P_j\}),Y_j)$. For a segment $[s,u]$ of size parameter $b$ and a fixed threshold date $m$, let
+\[
+ d=s-1+\lceil b^{3/20}\rceil,\qquad
+ R_m(s,b,u)=
+ \begin{cases}
+ F(u)-F(d),&s\ge m,\ N(u)-N(d)\ge b^{3/10},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Call the segment retained in the first case. Use the original schedule throughout.
+
+\begin{proposition}[Conditional path crossings]
+Assume the model and numerical bounds of Section 11, with $\mathcal D=\infty$. For almost every physical trajectory the following holds. For every real sequence $V$ with $\sup_t(V(t)-A(t))<\infty$, put $p_t=\lfloor V(t)\rfloor$. For each fixed $m=s_a$ there are infinitely many eligible pairs $(l,i)$ with $t\in J_{l,i}$, a subset $L$ of the earlier long blocks and retained segments $[s_k,u_k]\subseteq[s_k,n_k]$ of size $n_k$ for $k\in L$ such that
+\[
+ \begin{split}
+ R_m(s_i,2^l,t)+\sum_{k\in L}R_m(s_k,n_k,u_k)
+   > p_t+\sum_{k\in L}(p_{u_k}-G_k)_+ +2^{9l/20}.
+ \end{split}
+\]
+For a fixed measurable report of the scales into a standard Borel space, the same assertion holds almost surely under the conditional full-path law for almost every report value. The conditional law is supported on the corresponding report fiber.
+\end{proposition}
+\begin{proof}
+Apply the divergent half of \code{copied_filter_and_tickets} from the Gaussian library using the two couplings above. On unobserved dates use the copied letter score itself in the comparison. Its value disappears from the masked sum. The deterministic upper bound on observed log likelihoods is $M$. The cited result allows every indicated choice of $V$ and every deletion threshold on one event of full measure.
+
+To transfer this event to the physical space, disintegrate the joint graph law of the physical projection and the coupled sample. Almost every conditional sample lies in the appropriate fiber and satisfies the event, so the projected path has the asserted property. This avoids an uncountable intersection of exceptional sets. Apply the same disintegration to the report. The declarations are \code{Rows.physical_crossings} and \code{Rows.conditional_crossings}.
+\end{proof}
+\noindent The paths and the slab prices remain latent. Singularity requires a family of tests determined by the report and observed letters, with summable error under the reference law.
+
+\newpage
+\small
+\section*{14\quad An observable test from endpoint estimates}
+Fix one conditional law on full paths satisfying Proposition 10. Let $R_j$ be a fixed real sequence for this law. A test may use $R$, the schedule and the mask. It may look at output letters from a specified suffix. The quantities $D,p$ below witness the success of a test and need never be supplied to the observer.
+
+\begin{theorem}[Sufficient conditions for suffix singularity]
+Fix $P_0,C\ge0$ and integers $H\ge2$, $J\ge4/\delta$. Assume the actual ratios are positive at observed outputs almost surely. On almost every path suppose there exist sequences $D_j\in\R$, $p_j\in\N$ with $\sup_j(p_j-A(j))<\infty$ satisfying the following for all sufficiently large deletion indices $a$. For $T=2^l$, let $h(u)=T^{-P_0}\exp(-p_u)$ and $d_t=h(t)\lfloor D_t/h(t)\rfloor$.
+\begin{enumerate}
+\item For $t\le2T$, $p_t\le HT$ and $|D_t|\le CT$.
+\item If $a\le k<i$, $s_k\le u\le n_k$ and $s_i\le t\le 2T$, then
+\[
+ |D_u-d_t|\le CT\exp\{-\min(p_u,G_k)\}.
+\]
+\item If $k\ge a$ and $s_k\le j\le u\le \min(n_k,2T)$, every $x$ with $|D_u-x|\le h(u)$ gives the true channel row at $j$ when the phase is predicted as $\exp(R_j+x)$.
+\end{enumerate}
+Then for every $m$ the conditional law of the letters from $m$ onward is mutually singular with the corresponding product reference law.
+\end{theorem}
+\begin{proof}
+Enumerate a terminal triple $(i,t,p_t)$ and at most $J(l+1)$ earlier triples $(k,u,p_u)$. Each entry takes at most $(H+1)T$ values. The logarithmic bound on the number of long blocks follows by summing $\log(s_{k+1}/s_k)\ge\delta/2$ on them. Hence the logarithm of the number of lists is $O((l+1)^2)$.
+
+Encode $d_t$ first. Encode each earlier residual $D_u-d_t$ independently by rounding down to the mesh $h(u)$, then add $d_t$ back. The errors are bounded by $h(u)$ even if a later endpoint has a coarser mesh. For each fixed list the log count of its rounded coordinates is at most
+\[
+ p_t+\sum_{k\in L}(p_{u_k}-G_k)_++O((l+1)^2).
+\]
+This follows by dividing twice each allowed radius by its mesh and adding three. The factor left after charging the displayed prices is polynomial in $T$ per triple.
+
+Use the product of predicted likelihood ratios over the union of retained dates after deletion at $m$. Each fixed prediction has reference expectation one. Test at the displayed price without the overhead, plus $T^{9/20}/2$. Sum the false alarm bounds first within each list at its own price, then over the lists. The resulting series is finite. On a true path choose $a$ large with $s_a\ge m$. Eventually the terminal block starts beyond $s_a$. The selected earlier blocks also start beyond it, so changing the deletion from $s_a$ to $m$ leaves the selected dates unchanged. Their disjoint scores add exactly. Proposition 10 with $V(j)=p_j$ yields infinitely many successes. The limsup of the success events separates the laws.
+\end{proof}
+\noindent\code{Irregular.Observer.observer_separation} checks this implication for a fixed conditional law. The hypotheses on $D,p,R$ are verified in Sections 15 and 16.
+
+\newpage\normalsize
+\section*{15\quad Uniform control on late blocks}
+\begin{lemma}[Fluctuations and boundaries]
+Let $A(t)$ denote the accumulated log multiplier as in Section 13. For every $\eps>0$ there is a deterministic $K>0$ such that almost surely for all sufficiently large $t$ and all $0\le j\le t$,
+\[
+ |A(t)-A(j)-\chi(t-j)|\le\eps(t-j)+K\log t.
+\]
+Also, almost surely for all sufficiently large $j$, changing the physical phase $P_j$ by at most $j^{-2}$ leaves the channel row unchanged.
+\end{lemma}
+
+\begin{proof}
+A centered sum of $r$ bounded iid increments has two-sided tail at most $2\exp(-x^2/(Dr))$ for some $D>0$ when $r>0$. Put $K=2D/\eps$. For $x=\eps r+K\log t$ the exponent in absolute value is at least $4\log t$. Summing over all starts $j<t$ costs at most $2t^{-3}$. The zero-length interval is automatic. In particular, eventually
+\[
+ (\chi-2\eps)t\le A(t)\le(\chi+2\eps)t.
+\]
+
+For the second assertion keep the initial log and all multipliers except the first fixed. Put $U_j=\exp(W)\prod_{i=2}^j A_i$. The first multiplier has density bounded by $M_0$ on $[a,d]$. For a fixed endpoint $c$, when $U_j\ge1$ we have
+\[
+ \Prb\{|\{U_j A_1\}-c|\le\eta\mid W,A_2,A_3,\ldots\}
+ \le 2M_0(d+1)\eta .
+\]
+Indeed there are at most $\lfloor U_jd\rfloor+1$ integer parts and each inverse interval has length at most $2\eta/U_j$. Sum this with $\eta=j^{-2}$ over dates and all partition endpoints. Since $\chi>0$, the first assertion with a smaller tolerance implies $U_j\ge1$ eventually. Both endpoints of the occupied half-open interval are protected, including the possible wrap at an integer. The proof allows atoms in the initial distribution.
+\end{proof}
+
+\paragraph{Why a late start matters.}
+A stronger assertion including every early block would fail. For example take uniform multipliers on $[2,3]$, initial point one, a first block $[1,2]$ and a half-circle partition. Round the second multiplier in bins of width $0.01$, using $2.005$ for the first bin. Even an exact endpoint correction at date two predicts $A_1A_2/2.005$ at date one. On
+\[
+ 2.498<A_1<2.499,\qquad 2.009<A_2<2.010
+\]
+the true phase is below $2.5$ and the predicted phase above it. Increasing the epoch cannot remove this error. Section 14 allows a path-dependent late start while keeping the tested suffix fixed.
+
+\noindent The Lean results are \code{Observer.all_intervals}, \code{Observer.protect} and \code{Observer.stabilized}. The numerical example is a separate check of the quantifiers.
+
+\newpage
+\small
+\section*{16\quad Divergence for the reported product}
+\begin{theorem}[Singularity of every suffix]
+Assume the product model and numerical inequalities of Section 11 with $\mathcal D=\infty$. Take $g$ nondecreasing on the reset dates. Let $f$ be a measurable report of the multipliers in a standard Borel space. For paths in $[a,d]^{\N}$ with identical reports, suppose the coordinate differences are at most $C\exp(-g(s))$ at every reset $s$ and $C\exp(-\Gamma j)$ at every other positive date $j$, with $C>0$ and $\Gamma>\chi$. Then there is a conditional output law $Q$ given the report such that
+\[
+ \text{for almost every report }v,\qquad
+ (Q_v)_{\ge m}\perp P_{\ge m}\quad\text{for every }m.
+\]
+\end{theorem}
+\begin{proof}
+Choose $\eps>0$ so $\gamma+3\eps\le\chi$ and $\chi+3\eps\le\Gamma$. Use Proposition 10 and disintegrate the full-measure conclusions of Section 15 as well. The actual output has positive row mass almost surely at every observed date. Fix a report with all these properties and any one typical multiplier path $y$ in its fiber. No joint choice across reports is required. Let $R_j=\sum_{i=1}^j\log y_i$ and put
+\[
+ D_j=W+A(j)-R_j,\qquad p_j=\lfloor\max(A(j),0)\rfloor,\qquad P_0=2K+10.
+\]
+The positive drift gives $\sup_j(p_j-A(j))<\infty$. Bounded support gives the linear bounds of Theorem 11 with fixed constants.
+
+Log differences are at most the coordinate differences divided by $a$. Within a block, for $j\le u$ the fine increments after $j$ give $|D_u-D_j|\le C_1\exp(-\Gamma j)$. From $n_k$ to a later terminal $t\le2T$ all log differences are at most $(C/a)\exp(-G_k)$. For sufficiently late blocks $p_u\le\Gamma u$ and $p_t\ge G_k$ by the two slope bounds. Rounding the terminal costs at most $\exp(-p_t)$. These three estimates give condition 2 of Theorem 11.
+
+For condition 3, $A(j)-A(u)\le K\log u$ by Section 15. For late $j\le u\le2T$, $\log u\le2\log T$, and hence
+\[
+ T^{-P_0}\exp(-p_u)\le\exp(-A(j))j^{-4},
+ \qquad C_1\exp(-\Gamma j)\le\exp(-A(j))j^{-4}.
+\]
+The predicted log position differs from the true one by at most twice this bound. Using $|\exp h-1|\le2|h|$ for $|h|\le1$ gives phase error at most $4\exp(W)j^{-4}\le j^{-2}$ eventually. Apply Section 15 and then Theorem 11.
+\end{proof}
+
+\noindent\code{Irregular.Rows.physical_divergence} proves this result. For the full bin sequence satisfying both report hypotheses, Theorems 9 and 13 give the masked dichotomy. Singularity alone does not determine the output tail field.
+
+\small
+\paragraph{Acknowledgment.}
+OpenAI tools assisted with proof development, implementation, review and writing.
+
+\par\noindent [1] R. Gounder and S. Schmidt. \emph{Information recovery with irregular precision in random lacunary codings}. Research draft, 2026.
+\par\noindent [2] R. Gounder and S. Schmidt. \emph{Energy estimates for irregular precision}. Lean addendum, version 6, 2026.
+\par\noindent [3] L. de Moura and S. Ullrich. \emph{\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 Theorem Prover and Programming Language}}. CADE 28, 2021, pp.\ 625--635.
+\end{document}

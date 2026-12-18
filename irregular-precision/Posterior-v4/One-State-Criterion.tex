@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A one-state criterion for conditional tail triviality},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Hidden Markov emissions}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}A one-state criterion for conditional tail triviality\\[2pt]in hidden Markov codings}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Formalization supplement $\cdot$ Version 2}\end{center}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\begin{abstract}
+A reporting device partitions each multiplier into bins. For each hidden state, sum the cubes of its bin probabilities over labels and dates. If this series diverges for even one state, the coded output has trivial completed tail conditional on almost every report sequence. The criterion applies to finite chains with strictly positive transitions, bounded emission densities on a compact positive band and arbitrary independent starting positions. It requires neither stationarity nor a bound on the number of bins. For square-summable log diameters we prove convergence with full-report centering, conditional density of the limit position and an upper bound on the output tail.
+\end{abstract}
+\noindent\textbf{Keywords.} Hidden Markov chains, conditional distributions, cubic collision probability, tail sigma-fields, Lean.
+
+\section{A deterministic test}
+Let $T_0,T_1,\ldots$ be a chain on a finite set $S$ with arbitrary initial law and transition probabilities $P_{st}\ge c>0$. Conditional on the path, the $A_j$ are independent with laws $M_{T_j}$. Each $M_s$ has a bounded density on a common interval $[a,b]\subset(0,\infty)$ and vanishes outside it. The observer sees $C_j=g_j(A_j)$ for countably valued Borel maps $g_j$. Define
+\[
+ p_{j,s}(u)=M_s\{g_j=u\},\qquad
+ H_j(s)=\sum_u p_{j,s}(u)^3,\qquad H(s)=\sum_{j\ge1} H_j(s).
+\]
+Thus $H_j(s)$ is the probability that three independent draws from state $s$ give the same label at date $j$.
+
+Independently choose $x>0$ with any probability law. At each observed positive date $n$, the fractional part of $x\prod_{j=1}^n A_j$ selects a cell of a fixed finite interval partition of $[0,1)$. Its index selects a row of a finite channel. Draw the output letters $Y_n$ independently given the trajectory. Put a fixed dummy letter at dates outside a deterministic observation set. Use the row and partition conventions of the main paper, removing unused letters. The completed tail is the intersection over all suffix lengths of the completed suffix sigma-fields.
+
+\begin{theorem}\label{thm:one}
+Almost surely, $\sum_{j\ge1}H_j(T_j)<\infty$ if and only if $H(s)<\infty$ for every $s$. If some $H(s)=\infty$, then for almost every complete report $w$, every event in the completed output tail has conditional probability zero or one.
+\end{theorem}
+The equivalence concerns the two series. The implication for the tail is one-way. For instance, a channel with identical rows always gives a trivial tail.
+\newpage
+\section{Why one state suffices}
+Fix $s$ and deterministic $0\le v_j\le1$ with $\sum_j v_j=\infty$. Write $B_j=v_j\ind_{\{T_j=s\}}$ and $R_k=\sum_{j\le k}B_j$, starting with $R_0=0$. For each integer $N\ge0$, let $E_N=\{\sup_k R_k\le N\}$. The event $\{R_{j-1}\le N\}$ is known before transition $j$. Hence
+\[
+ \E[B_j\ind_{\{R_{j-1}\le N\}}]
+ \ge c v_j\Prb(R_{j-1}\le N)
+ \ge c v_j\Prb(E_N).
+\]
+On each path the sum of the stopped charges is at most $N+1$, since the final charge can overshoot the level by at most one. Consequently
+\[
+ c\Prb(E_N)\sum_{j=1}^k v_j\le N+1
+\]
+for every $k$, forcing $\Prb(E_N)=0$. Taking $v_j=H_j(s)$ proves the difficult direction of the series equivalence. For the other direction bound $H_j(T_j)$ by $\sum_s H_j(s)$ and use finiteness of $S$.
+
+\subsection*{What the bin count can miss}
+Use two states on the same interval $[2,3]$, with densities $1$ and $2(x-2)$, respectively. They have the same null sets. At date $j\ge 1$ put $r_j=(j+1)^{-1/3}$. Make $[2,2+r_j)$ the first bin and divide the remainder into $(j+1)^2$ equal bins, assigning the right endpoint to the last bin. Every bin has positive probability under both states. The first bin has probabilities $r_j$ and $r_j^2$, so
+\[
+ H_j(1)\ge r_j^3=\frac{1}{j+1},\qquad
+ H_j(2)\le r_j^6+\frac{4}{(j+1)^4}
+ =\frac{1}{(j+1)^2}+\frac{4}{(j+1)^4}.
+\]
+Indeed, each remaining bin has probability at most $2/(j+1)^2$ under state 2, and the sum of their cubes is bounded by the square of that maximum. Thus only the first state has a divergent series. The tail conclusion holds even if that state is rare.
+
+The total count $m_j=1+(j+1)^2$ gives the lower bound $m_j^{-2}$, whose sum is finite. No single scale controls both the count and the mesh up to fixed factors, since $m_jr_j\to\infty$. This example therefore lies outside the main paper's simultaneous count and mesh hypotheses.
+
+\subsection*{Reset clocks}
+In the main model, each reset $r$ uses at most $C\e^{g_r}$ labels. Convexity gives $H_r(s)\ge C^{-2}\e^{-2g_r}$ for every state. Therefore $\sum_r\e^{-2g_r}=\infty$ suffices for conditional tail triviality, independently of the precision between resets. The Lean count proof uses a weaker constant with the same consequence.
+
+\paragraph{Boundary case.} Strict positivity matters for the one-state inference. An absorbing second state, started there, would never charge the divergent series in the example. This observation concerns the equivalence of series and makes no prediction about the channel.
+\newpage
+\section{From collisions to the output tail}
+Here is a proof using the independent-coordinate drift theorem of the recovery supplement. The formal proof handles the same dependence on the initial position by averaging an additive event over a unit interval.
+
+\paragraph{Conditioning.}
+Given the states, the random variables $V_j=p_{j,T_j}(C_j)^2$ are independent, lie in $[0,1]$, and have conditional means $H_j(T_j)$. If the sum of those means diverges, so does $\sum_j V_j$ almost surely. Indeed, the variance of a partial sum is at most its mean. Apply Chebyshev along a subsequence with means at least $k^2$, then use monotonicity. Disintegrate to fix a report $w$ for which almost every posterior path $t$ satisfies
+\[
+ r_j=p_{j,t_j}(w_j)>0\quad(j\ge1), \qquad \sum_j r_j^2=\infty .
+\]
+Conditional on $w,t$, the multipliers are independent with laws $M_{t_j}$ restricted to $g_j^{-1}(w_j)$ and normalized. This follows on rectangles by conditioning independent coordinates, then by uniqueness of disintegration. The formal argument verifies invariance under refreshing each coordinate from its restricted law and identifies the infinite product by induction on cylinder size.
+
+\paragraph{The posterior state tail.}
+For a past event $E$ before a cut and a future event $D$ starting at the cut, conditioning on a finite report word gives the bound
+\[
+ \Prb(E\cap D\mid\text{word})\ge c^2
+ \Prb(E\mid\text{word})\Prb(D\mid\text{word}).
+\]
+Indeed, absorb each part of the word into the corresponding event. The unnormalized probabilities are bilinear forms $u^\top P v$ with nonnegative vectors. Bound the joint mass and the normalizer below using $c$, and the two marginal numerators above using $1$. Lévy convergence on countably many state cylinders passes the inequality to the whole report. Extend first in the future event. For a completed tail event use a suffix representative beyond each prescribed past cylinder, then extend in the past event and take a complement. This forces its probability to be zero or one.
+
+\paragraph{The initial position.}
+Let $K$ bound all emission densities. The conditional mass of a log interval of radius $\delta r_j$ is at most $2bK\delta$. Thus every suffix satisfies the independent-coordinate drift theorem. Represent a completed output tail event by the limsup of Borel suffix representatives. Given $w,t$, its probability is zero or one. To see why this value is a tail function of $t$, cut after $n$ and mix the law of the current log position equally with a point mass at zero. The future emissions are independent of this starting value. The drift theorem gives zero or one for the mixture, forcing both components to agree. The zero-start probability is measurable in the state suffix alone. Here the dummy letter at time zero may be inserted afresh after each cut. The limsup representative is unaffected by that letter or any other finite prefix. Thus the conditional probability, as a function of $t$, has a state-suffix version for each deletion. Applying the posterior zero--one law to its level sets makes the value constant almost surely. Integrating over $t$ proves Theorem~\ref{thm:one}.
+
+\newpage
+\section{Centering by the entire report}
+Suppose the diameter in log coordinates of each bin at date $j$ is at most $\delta_j$ on $[a,b]$, with $\sum_j\delta_j^2<\infty$. Put $\mathcal C=\sigma(C_j:j\ge1)$ and $c_j=\E[\log A_j\mid\mathcal C]$. All means here condition on the full infinite record.
+\begin{theorem}\label{thm:mean}
+The sum $\sum_{j\ge1}(\log A_j-c_j)$ converges almost surely, including under the conditional law at almost every report.
+\end{theorem}
+\begin{proof}
+Take a reference probability with bounded density on the band dominating all state laws, for instance the uniform law. Let $b_j(u)$ denote its conditional log mean in bin $u$, with arbitrary values on null bins. Set $G_j=\log A_j-b_j(C_j)$. We may clip this function of $A_j$ to $[-\delta_j,\delta_j]$ without changing it almost surely. Write $f_j(i)=\int G_j(a)\,M_i(da)$, where $G_j(a)$ denotes the clipped function.
+
+Fix an anchor state $o$. Every row of $P$ dominates $c$ times the point mass at $o$. Hence $P$ contracts oscillations by at most $\rho=1-c$. Define
+\[
+ v_j(i)=\sum_{k\ge0}\big[(P^k f_{j+k})(i)-(P^k f_{j+k})(o)\big],
+ \qquad w_j=2\sum_{k\ge0}\rho^k\delta_{j+k}.
+\]
+Then $|v_j(i)|\le w_j$ and $\sum_j w_j^2<\infty$. Indeed $w_j=2\delta_j+\rho w_{j+1}$ gives $w_j^2\le4\delta_j^2/c+\rho w_{j+1}^2$. Sum over a finite interval and use boundedness of $w$ at the last endpoint. Write $u_j=Pv_{j+1}$ and $a_j=f_j(o)+u_j(o)$. Shifting the series gives $v_j+a_j=f_j+u_j$.
+
+In the joint history of the states and emissions,
+\[
+ D_j=G_j-f_j(T_j)+v_j(T_j)-u_{j-1}(T_{j-1})
+\]
+has conditional mean zero given the past. Its absolute value is at most $2\delta_j+2w_j$. Consequently $M_n=\sum_{j=1}^n D_j$ is a martingale bounded in $L^2$. It converges almost surely and its running absolute maximum is integrable by Doob's inequality. The identity
+\[
+ B_n:=\sum_{j=1}^n(G_j-a_j)=M_n+u_0(T_0)-u_n(T_n)
+\]
+gives convergence of $B_n$ with an integrable supremum, since $w_{n+1}\to0$. Both $B_n$ and $\sup_n |B_n|$ are functions of the scales alone.
+
+Disintegrate the convergence and the integrable bound over $\mathcal C$. Dominated convergence inside each typical conditional law gives convergence of $\E[B_n\mid\mathcal C]$. The preliminary centers cancel exactly in
+\[
+ B_n-\E[B_n\mid\mathcal C]=\sum_{j=1}^n(\log A_j-c_j).
+\]
+This avoids the need to estimate transitions of a chain conditioned on an infinite report.
+\end{proof}
+\newpage
+\section{What the output tail can contain}
+Fix a report $w$ and write $Q_w$ for the conditional law of the entire physical experiment, including $x$, the scales and the channel output. Let $S_n=\sum_{j=1}^n\log A_j$. The next statement needs no divergence assumption.
+
+\begin{proposition}\label{prop:upper}
+For almost every $w$, simultaneously for every real sequence $d_n$ and measurable function $L$ of the scale path for which $S_n-d_n\to L(A)$ almost surely under $Q_w$, the law of $Z_*=\log x+L(A)$ under $Q_w$ is absolutely continuous. Every completed output tail event agrees $Q_w$-almost surely with $\{Z_*\in B\}$ for some Borel set $B\subseteq\R$.
+\end{proposition}
+
+\paragraph{Proof outline.}
+At a fixed target value $z$, the reconstruction argument of the recovery supplement replaces the initial part of a trajectory so as to keep its limiting log position equal to $z$. The resulting event section is unchanged by finite changes to the scales. The mixed scale tail is trivial. Indeed, conditional on a state path the emissions are independent, and the probability of a scale tail event has a representative depending only on the state suffix after each cut. Apply posterior state tail triviality as above. Selecting the values $z$ for which the section has positive probability gives a measurable set $B$.
+
+Fubini yields a Lebesgue-null exceptional set of targets for almost every scale path. Substituting the random target directly would require justification. Instead condition further on the states, hold the initial point fixed, and refresh the first scale using its restricted law. The new target is
+\[
+ \log x+L(A)-\log A_1+\log A'_1 .
+\]
+Its conditional law given the old path has a density. The exceptional section is unchanged by this refresh, and the refreshed path has the original conditional distribution. This proves the asserted inclusion and, by testing fixed null sets, the density statement. The argument allows an atomic initial law.
+
+\paragraph{Formal scope.}
+In \code{Irregular.Posterior}, see \code{screen_transition}, \code{cubic_iff}, \code{markov_one_state}, \code{markov_reset_series} and \code{markov_centered_limit}. Use a constant date-zero report and an existing letter as the dummy. The initial measure is the law of $\log x$. A uniform reference law on $[a,b]$ dominates every state law. The example on page 2 and the alternate mixture argument on page 3 are explanatory calculations.
+
+By Theorem~\ref{thm:mean}, take $d_n=\sum_{j\le n}c_j$. The corrected point $\exp Z_*$ also has a conditional density. A single measurable version of $Z_*$ is the limsup of the corrected log positions. See \code{markov_square}, \code{markov_summable_resets} and \code{select_limit}. Recovery of that point from the output and the dependent classification estimates remain separate problems. No priority claim is made.
+
+\paragraph{Proof dependencies.} The independent drift input is \code{drift_fiber} in \code{RecoveryApplication}. The formal proof uses its underlying translation estimate in \code{mixed_constant}. The reconstruction input is \code{event_model}. See \code{PosteriorMarkov} for the conditional state law, \code{PosteriorOutput} for the emission and output kernels, \code{PosteriorSeries} for the one-state reduction, and \code{PosteriorCenter} for Theorem~\ref{thm:mean}.
+
+\smallskip\noindent\textbf{AI assistance.} OpenAI tools assisted with the mathematics, Lean formalization, review and writing.
+\end{document}

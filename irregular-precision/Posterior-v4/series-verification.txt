@@ -1,0 +1,23 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+257a85d4f26554d1d0d62b7ee41990f2a1fe950d67e6b0592db0581f7b4d6706 TailLaw.lean
+47a4b034bf262dc6cc97b0f523e50b20771145d20ab925282a2980417844e4fb PosteriorMarkov.lean
+3e8c323561578c195dd6dfcfeb3d5039702665a466058681519da3747883003c RecoveryApplication.lean
+eb6741abc9cbe9bed290800a6d75380c5fb22a00b4eb346e521f440cbaf5178c PosteriorOutput.lean
+2ef87027abb873ff4277d5c72661fc5ded4f5fd7791571dfa8fe9ddc886b1063 PosteriorSeries.lean
+'Irregular.Posterior.iterate_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.screen_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.state_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.alive_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.hits_diverge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.cubic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.one_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.markov_one_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.markov_reset_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.markov_centered_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying PosteriorSeries
+
+Posterior replay passed. 12

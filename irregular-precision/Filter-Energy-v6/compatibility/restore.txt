@@ -1,0 +1,8 @@
+﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+cd2d314a8ac16bbb58e001f50f402cee4c718bac59c72794c5d4dff6a5d3c201 RestoreLegal.lean
+'Irregular.restore_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.restore_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying RestoreLegal
+
+Prefix restoration kernel replay passed.

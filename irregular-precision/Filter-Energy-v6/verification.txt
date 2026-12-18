@@ -1,0 +1,1232 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+f45efcdd51e25318f86c7a6d0910a5ef486587266ad88ff64134ac51d9af9303 Audit.lean
+5124a1dd964479d5c35ce8bb2adc276ee4e85f2a4e2334a5b11a7378ddebdede AveragedKernel.lean
+500cabe434c8726622a023bfce49a6f6aded980297453dbd41f873803d7f7a81 BandEnergy.lean
+34d0e839ec8b4534eaec31596c3bd8b9d83ff748168f9eca95e4aaf271d50ebe BinEnergy.lean
+ebecfdf5aca456d1749854a8b47efa68972195e8c9e79fcc948b4cafeca42197 BinMass.lean
+0d83f3b10b25559c165e16b22e118e1e9aad80d54b3eee0b98a6eac1510cd57b BlockApplication.lean
+8033c021b92ff8bfb3299ab37652d0f35652c5d2f2284d4783f9ae58d48695c3 BlockPartition.lean
+bc70b56a67722ee31214593aabf5aa00099839673c7329d865df14c4ebc373c3 BlockSquare.lean
+4b22b798d85cf76ff8345e6b596c7b28b83abd16c99f48e4abcdf5276ce61995 BoundResponse.lean
+5a51b8dd863d390d7acd54a4033ba4bd117ebeaa2197abd164a5a842e653b0dd BudgetEnergy.lean
+9fdb52d1a55e217a2c16b0b45575a30602721f2143829c784d9569b5d26c2373 CappedInnovation.lean
+308c96eba1d2320b34bc5cf1a3aa75b35c6de5a96b9ccea66e6727f60cdd5c18 ChainAC.lean
+9a447254576cd0de2bc76f67905ab7e2389cd494318ee0252930effa6e2715fc ChainExperiment.lean
+8e7daa11ef68d0d1050c3d570ea142a5b7810f7195ffa334a8f782a745cbb544 ChainGate.lean
+bef05be42c83aa0705d32eb30ea45a92784337596fdbfd4ced07c2e02324218b ChainInnovation.lean
+95ae0af6554f535daf8deac1ed2dc4abc78a2dfdc395d2f2df876c25a06847a1 ChainSignal.lean
+9db4fa27fb09f96d8f30e32f50847b61633844c2c8509a6254c0e91f9deb54bc ChainTail.lean
+9eaf2c59114712ef1f4d3563653a9a8562290445a92ce19b2d52dafb1d9f6ad3 ChannelKernel.lean
+4382782ef7b4e3bf2f21dd739e4fd34c4c6a2af4a285b0c87cbc46362adf2a74 ChannelOscillation.lean
+8fee33e6f7ce28d7d73ceedda2b9bd64ac8726e87e9e370a2f7808b7ca13f71f ChannelStep.lean
+ca3ae44041f5015c50898cb1120066a01e819940f5c4cd9985416d7a1534ac0f ClassBounds.lean
+81539ff4246950834b722e173bd59732148fa67a16bc5b49cf9bd49537ab71d4 ClassCancel.lean
+5c399f067da57133079967ac9b971a0cb43959fee4a292bf7cd78d753013fc12 ClassHistory.lean
+f432c18d979df6a0d7e26fe0a40a56767d66d144a3afa83bb0c6797aeaf2d52f ClassMajorant.lean
+7d4da896777c5901beac6d9a19288d2a126037768582ed0f4aef1f17ec96bf28 ClassRange.lean
+9e8ddaa94ab56cc3f98ce708c49881c618ba63bad69ce4ebc0aa55f103f70500 ClassSpread.lean
+82e373cf643603343267d525e39e532d78d5dfb53d453a2876f395c3e757b1bf ClassSum.lean
+0b38a10b7c612c49f5d0ec705acd77efe2585642d0e16539209273680af732ba ClippedKernel.lean
+d52eb0a6ee5bf9d7b1459cf80a65444b244a117dd0152b0e8b0f8278c57c846a CompleteClass.lean
+a0e0f66676e7e1e38fe7dd22816717e8704ef60d9496d4fa4bb69c29698a2c91 ConditionalOutcome.lean
+768532b3f7374d52f5f98d93dfcb3bc0dc046ec05e64fde3121b3964298fec25 CutEnergy.lean
+fb7a19f27538b4d60ae8e93bbf78983cac1fbbc0c801e988721fe39cf4793b7e CutPast.lean
+f2af89587ad5963cda5c4bf6d677986c8cf4a79772bd7ee1e354a1782d76d27d CutSpread.lean
+f1b3851fe23456ba2489a830d2333e7d645addcd8084aee784ff4226789d5fbc CutUpdate.lean
+72ab1d166f24a4d33bbcdd2082ace2cb3210fc25e44b52623934e4724bb6c80a DecayEstimate.lean
+598e7fec201b3c3fac5553f2120788e8dff34233380fd3f7b3a92a70397bcd00 DecayWeight.lean
+b8a111a48e265ecdd432105ac1b3ad23f82b59b694ee9d1778aa875c3d600064 Dilation.lean
+95945201b3aa7a53234956ae1cff37d3b8cbe75a3043a2f4a6e3cdfadcad7c8e DirectKernel.lean
+d4480ff515fefad0a4a723ac7bfd6143047c7d04c357f0b35f9d8385f766648b DirectResponse.lean
+cb7fb7ba4612424ce4dcaa1a058a7e372c67eb1dcb72c0ff0bf855d140b81836 EnergyDecay.lean
+00f439c92e2cf04c216295ddc7ac145659a168655cbeee385a3315e3a018fdd7 ExperimentBound.lean
+77565812ab5ed16e8b56a1fc7c5b953b558a39fb3ebc4fbd490cf147479d9753 FiberSum.lean
+37125a1354af00aff294828dc1d05866ade2b863a83f49d76e807258402c76fd FiberUpdate.lean
+98a94669dc1750c7e931e03389e38487997e5f675c0e6026dc31c422ce5e15ad FilterAdvance.lean
+9e5e20c21a2253b4c8959b10cda465429d507f470a133bf65472b342d8b97d06 FilterChain.lean
+5b7afc3389c1f614f3a11fd579c626c21aaf6f66bc2ec2d6dc3cb2dcc0b1013b FilterData.lean
+c56f06e60e7261685f1ea704dc5f1b3d7f912154ec475c82794dfbe2f81d184a FilterIteration.lean
+af2919ef8427f19f4a452bbe17c2d3bd6ef48c1968e1c55b900c0c144773928f FilterLimit.lean
+2aaf294fe28c354ebb4a911d929788e13427912e257c0f25680b2e0c58f4e488 FilterMeasurable.lean
+d07358ab1f125d0bc02fe60191eac4a225b349b8504ddab1c66e6c52da1a7764 FilterPath.lean
+fd886a39177eef1657b922de715636c0fea9a98632d0328e010db77f29389ffe FirstCost.lean
+27cc19082673d0fb3a3cb6726cfc4966c82252d45bb81fd0a427e1da30a122b6 FirstDelta.lean
+45795690778c94975d587990767a2e67caf469489dfb6fdacfb501d91ac175cb FreshCost.lean
+7770d5141743c1eb760e2c5120e4417415beaf96f9be3666627cda66536e5c59 FreshLetter.lean
+f0a59314bc963b19965997a4351bc15f71561ffc766d7ffacc9ae0f7f742fb09 FreshReadout.lean
+2bfc772b90ac286b08005aed34435b212dd31d49a635c58346355f0782e41f5f HarmonicEnergy.lean
+9b39b7233e00fe2593ba7623c4c5b2b9f92e88fd986ff04b41c8f32beb08f48a HistoryEnergy.lean
+effbbdfca2ec51a21ebd9b26e4048989e33fa381bc42d905297610daa43d00ac HistoryLaw.lean
+f1711c05f64cbe07f8f898b7faf7493234eb497cd13ba159eadb8059d1fbcb20 HistoryTransfer.lean
+66a053a751626d1eef8e6ac3d4f2b99727370ef666dd950b4a762e87b7f590dc InnovationTail.lean
+1dec107321164d13057934bd19718e543b259a3881bef43240790546e1216d9b IntegrateSquare.lean
+4d2bd057c60e9d1715a6a670649d4895a390b8b0e550f70df224f14b7a967a0b JointCylinder.lean
+6d18551f488436bdbd6b56fdfd11cc87a912c3b52376ff5f466cdb7b99fd5339 JointFilter.lean
+3a02987bfc17516b2f008a5d305a341b891d2b81b2dad4e3932174600a3dd032 JointSaturation.lean
+68ad492d74d43d18a468ddcfb1571eedbf420ba7ffdf0b7392db599fc6404309 KernelEnergy.lean
+8cedd11ff917e6adf5de9e758c23db550f19e504fa37578e165c585151436a35 LabelPartition.lean
+ffa7117b32763356884d2765dd5b8e866ebe61af0bc02c04a10b8f2473cc9e08 LatentTilt.lean
+436aacaa40b82a8dad27430a97d18e7d7e0d1ed4f8d14ac7c8ed839e382a6e3c LetterCancel.lean
+91d7ef76c0b7af2f2b20e46cbcb284393bf285cd2a125924e4f36d9f8cddd870 LetterTilt.lean
+1eb110c836235be3b0325083f57fd202a45bf41eca6e6b816f3c1818205348f7 LinearBlock.lean
+d69b7ade675d2267e5b0c83be16c25b8af85a051d7db185071ad09f8733dbb70 LinearClass.lean
+b626277740cfa93bf1ff7305d3c12536a69cfc994a1900fa46ca1ef9a7ac820b LiveMeasurable.lean
+cf906a725a2cf4da244ddbb86a6da3b6be4c85ba6a4dc698ae785ea507e0a809 LivePrefixUse.lean
+c151f807266ccc8d64040b908d336e15a128dd9b1b9678e535780966d3372a67 LiveRecord.lean
+e2f1812b9017996c7a5266e94cd5cdb68f8c5bd9fa3d8ff95cc389de37bc9043 LogBins.lean
+91e06af5a57b25d379133bfb4589fac54931ddc7dea8d17f60904c87636a279c LogInput.lean
+23c2c76e1700fa5d4a3de8f5af486d75cacd3813943f6c215f1c393d10ec25ed LogOscillation.lean
+8e24460c7df416a4d8341abb9b17790960e63f19f9278fbef29ef1dfae20f9ed MaskedAC.lean
+3b5aae5121317f787cbfa96ab6a11d138bb27595eb78fb7f79802b6052882b7b MassChange.lean
+50533f1616a893e2674295b1fdce79872d4af8fc6e4ddcec591057f173b90a8a MatchedBound.lean
+926d5ca86ca02570519cd9fcb7a34b9095fdb3a58cbd7c1f7fcc1e99ad4751ef MatchedMass.lean
+4d64d95acef0f95a675c84079113bd5c0e87707e545e800d520e9e9bd214a826 ModeEnergy.lean
+fe332ed17e851cadf104d4847eb3e9c2fcc074b580d6219262af56d85948dc5b ObservableComparison.lean
+ca01652e95304e2bf6be80beb3856d163884c24ff157f411f79ff6a34c6a18da ObservableSuffix.lean
+28658b3a2d4ac0f82f8fc50497985aa642490c78a4b44077162db45f63aea09b OneCopy.lean
+08605fa0e499ef81419c4f6b49ab9ef3ed40e8c8738c7c286c7c6cfec02e2dc5 OnlinePath.lean
+9567f13a2f837136fae6ddb89af7ce7dbc3cc06c9089c0e36cb8d2b8c4f132fa OpeningBound.lean
+b99a451cb6f0a8a003460393c7e22ec127504fd87aab0288ca4697306c7b4d67 Overhead.lean
+09b37b59edbf1370915901e5839561b47ce6065c87493f16ce1801509c563426 PairRefresh.lean
+2c51533f913373cc5240ae6a804d37ff0d74e78b53f6d7689e44da3f66fd0087 PairReset.lean
+330bd5442dd214f7e24922fb7004bd5f8ead2b48484cf1b04a5ea435d7d97e48 PairValue.lean
+9bf9d682f861b7078271e2dfced58505c7bf6e3c6ca532b77408e9fc34e2350d PeriodicEnergy.lean
+46cf7bc18733944d3fd3529b4b105dc66533ad216e483a4595fad730e03cc163 PrefixCancel.lean
+2d388976fbdad2f30c7a6332d3bf82791cc0f2165040774bd79360cdc24f21cd ProductBlock.lean
+d6224a6159bd5b047c3d9998f51af962390270d10c59eb63c35e2ff99f8ec808 ProductChannel.lean
+4962ab236591902ffdb4f63f270acc29fbae30c8f2dbd9802379b8a67aa727c2 ProductLikelihood.lean
+b019c464e6fdf1964e95ba21211be651226e497a08303067ea516b153895f46a ProfileCover.lean
+bb038e147c2b6f71e29549294cf685161dd3c9b4dff69e2280439658cae4322f ProfileMass.lean
+ca75764861524cc3389f2f91571cba13c3fc46ab88463d500a8b4a3dd471e664 RandomSpread.lean
+0652c1a3f7ca13cde5fa33689da5f0af3f247fd46dee21521dd3ca1d158eaa99 RawIntegral.lean
+a760af87e982927fb324c1616d7f811bd8c8baafb15ac7c6693eaa5d7feb68a2 RawSteps.lean
+1df0c101b3e65ceec300d3192722a396f2e8c981a289090e7d4b387a78db69ae Reading.lean
+d2ceba45956f0db760b69e23fce36cb924d914acdf6d6b018aa6e683329b1972 ReadingUnit.lean
+904950250ab3fec4160d273e35ed2f0f27d431faa12e915e238f55b8b374f63e RealInnovation.lean
+4e48caa5ff9d77802517aa833fe09226b3c636eaea6d60db451dd4490a115611 RecordBound.lean
+c4baa64c8776453ecefc6763d448a016a46d323cca5393232fb13214f2f84ba3 ReportAverage.lean
+92fbea947e8a27aaa1114387a6a28d2792d199a7dca9e6173b7a05af8a3f1d67 ReportsStep.lean
+f3ad5070e4aca8c65dd0304b1579cbea1bae3af75a523aeeb376bb6bb458d9f2 ReportSystem.lean
+94794c5176ce3f294ecdb6d46074fa4669ec6e4f035d77f0b8d78a17e76bbea8 ResetEnergy.lean
+9e3a12890099fc3cbf46719772494a580bc4ca8d2894a1f8d13918e726ff10ab ResetIdentity.lean
+ff4e5344bdb1bd437401dde707ec9a0976a82b91bc80b291e48176712ece31f5 ResetJensen.lean
+d77cef5ed85d1ea00ffafaebdb89a22eebacc7bfb1732cc96c4371cd3da9cde2 ResidualCoeff.lean
+742920598d22d7ffaaef8062840390d84651a37b440d8ac7f217650348ed1f62 ResidualEnergy.lean
+33fe11c4b9e6b69cb0a535985227f3718a97087564e3e230bc6e63c9fc80db94 ResponseFatou.lean
+8f1300f5db99954232751f97c76a5a955debfca88d460c1006d7bfd50bd4f583 RetainedIdentity.lean
+7320fe2045436c11cef6209c0162b2ae596cc1825e488a7fe9f12d5405b36d06 RetentionRecursion.lean
+6639770683105efbbe5a48c6d15c98e530c37345c1eb447db77631a50248738b RetentionStep.lean
+26b5aab8192e7522ba34041d4827c24f05e28f54113ebd1c3d7f05d76a66be3e SampledEnergy.lean
+eece63cac6efbc75ae0a5a1bf81074971a5ea33d4f3485daa59a7ed1a950fd38 ScalarInnovation.lean
+73001ec33c0cd31cdefb198c30fe9437c1195a40ac46eb4b1f2e70599e7d3b74 SectionEnergy.lean
+9d79191d0befb85ca2f15c4ceb7c740b1325e4a1c1b33ce6bc5da6527ebaac5d SeedIdentity.lean
+096987ed32186a48c9b371a6d30ae801be6aabbb77c58fd1a3253fd1fa68e3ba SeedOpening.lean
+7b2d11dc0a7106f1254cdbd7c30bf5ed7f09dbb6e8d0dfaece69df12c25d640f SeedReset.lean
+3a460aa1a29b4c72f4465119304ad809cbc12bfb4a50401dbdbf9ff124b62dcc SeedTilt.lean
+d0fd8a6e2352178969545304a5401264b0fb8dcbe2b70b0ca07226bf416ca934 ShiftedEnergy.lean
+9c6284aa77cda3c6501310d40fd054d6eb18a4701b7e061de9a99b9272c5f6c2 SplitWords.lean
+eb69ae591df01017a40d002408f24e3cc38f5d25eb67ce91700439d360cea509 SpreadTest.lean
+295d98380f4ccd584f027cba1e55a5b1f9353724b0cac6ffc1eee3fcd39d1fda SpreadTransition.lean
+1ec1f31c6ae1559e396b04ce33756b8cdeae33ed72dc0e577b2c584e8b8a1a7c SpreadUpdate.lean
+5750462d0417273c901c760e33664f7c1791d97df316c11cc45ee5ce8ee887fb StartBound.lean
+018eb52d7d181c6f2c64b0342b6dcc1bd6e92e4c72cec8a769abb495ef6cbc61 Startup.lean
+2e6d1dc2327de07c5a0a0526c64c80026ff960ddf524e438f969df39e1bcaa5c StepFourier.lean
+4b085efb0b27c2905e1defb6b8e0da4ae3e158c2d9ed86e21de57fbe72b11014 StreamBlock.lean
+4c0246d10c042364778f4a6f2488c22ed2186e1d3135bfab7c2f087a9b80bc78 StreamBound.lean
+e5edca12d373a6b17552433e1c25512b8878998c4217baeaa790e3d969779bb5 StreamIdentity.lean
+257a85d4f26554d1d0d62b7ee41990f2a1fe950d67e6b0592db0581f7b4d6706 TailLaw.lean
+1269bee4d4c9b318e5ce7d79deb0e39e33cdcac35988f123c56cdd83da0c254b TerminalProfile.lean
+9a917e664fea47978a117c299a185371bdc6a10d235ae89e86ccd26605b5c92e TotalEnergy.lean
+8269f8161df5e59dc97941757d197ad0fab759b8a30cf27a6be770a03a143dbb TotalProfile.lean
+42687bb3d8cdb6df7f9f597625dbb04245588467d6b5ae34258f0b8b2df71f4d TotalTransition.lean
+4f25c8198c28e68a3bd940dd373f01da62336a687b7804736ea9dae7448e46a7 TraceEvent.lean
+91a77409da4525ea72951244f02493040470aa4e46d9b961d0ac5c0b1c2a02ca TraceSum.lean
+59113e04d1ab9433722f2b0d8a6b9b0d6e66fcff963e1dbe5fc60ea4e040baa8 TripleRefresh.lean
+285d03480bd1142f2b1e8914ce2f2605115d70bd6ee0f431e70ea427112da150 TrueGate.lean
+c6d1688040164dbb11736667e648bd6494ef7fd2611ff1ac48264feda2fc2252 UniformChain.lean
+e82cd843d0b894588c7c7aba4e33c89c89568c873ef47f92f7199c571b7243c5 WaveLimit.lean
+81bee337e634d11be251c86907bde88588d7c0ef8b7b79ed5cc7f8a8b9455a24 WaveResponse.lean
+Running lean -j3 -DwarningAsError=true -o BlockSquare.olean BlockSquare.lean
+Running lean -j3 -DwarningAsError=true -o DecayWeight.olean DecayWeight.lean
+Running lean -j3 -DwarningAsError=true -o LinearBlock.olean LinearBlock.lean
+Running lean -j3 -DwarningAsError=true -o LogBins.olean LogBins.lean
+Running lean -j3 -DwarningAsError=true -o MaskedAC.olean MaskedAC.lean
+Running lean -j3 -DwarningAsError=true -o PrefixCancel.olean PrefixCancel.lean
+Running lean -j3 -DwarningAsError=true -o ResetEnergy.olean ResetEnergy.lean
+Running lean -j3 -DwarningAsError=true -o SampledEnergy.olean SampledEnergy.lean
+Completed DecayWeight.lean in 11.2 seconds
+Completed BlockSquare.lean in 11.8 seconds
+Completed LogBins.lean in 12.0 seconds
+Completed PrefixCancel.lean in 12.0 seconds
+Running lean -j3 -DwarningAsError=true -o TripleRefresh.olean TripleRefresh.lean
+Completed SampledEnergy.lean in 12.2 seconds
+Running lean -j3 -DwarningAsError=true -o BandEnergy.olean BandEnergy.lean
+Running lean -j3 -DwarningAsError=true -o StepFourier.olean StepFourier.lean
+Completed MaskedAC.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o JointCylinder.olean JointCylinder.lean
+Running lean -j3 -DwarningAsError=true -o JointSaturation.olean JointSaturation.lean
+Running lean -j3 -DwarningAsError=true -o ProductLikelihood.olean ProductLikelihood.lean
+Completed LinearBlock.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o TailLaw.olean TailLaw.lean
+Completed ResetEnergy.lean in 13.2 seconds
+Completed TripleRefresh.lean in 12.5 seconds
+Completed JointSaturation.lean in 12.3 seconds
+Completed StepFourier.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o ChannelStep.olean ChannelStep.lean
+Completed ProductLikelihood.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o BinEnergy.olean BinEnergy.lean
+Running lean -j3 -DwarningAsError=true -o OneCopy.olean OneCopy.lean
+Completed JointCylinder.lean in 12.7 seconds
+Completed BandEnergy.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o ModeEnergy.olean ModeEnergy.lean
+Running lean -j3 -DwarningAsError=true -o WaveResponse.olean WaveResponse.lean
+Completed TailLaw.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o ConditionalOutcome.olean ConditionalOutcome.lean
+Running lean -j3 -DwarningAsError=true -o FilterLimit.olean FilterLimit.lean
+Completed ChannelStep.lean in 12.1 seconds
+Completed OneCopy.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o CutEnergy.olean CutEnergy.lean
+Completed WaveResponse.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o Dilation.olean Dilation.lean
+Running lean -j3 -DwarningAsError=true -o LogInput.olean LogInput.lean
+Running lean -j3 -DwarningAsError=true -o ResidualCoeff.olean ResidualCoeff.lean
+Completed ModeEnergy.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o HarmonicEnergy.olean HarmonicEnergy.lean
+Completed BinEnergy.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o BinMass.olean BinMass.lean
+Completed ConditionalOutcome.lean in 12.6 seconds
+Completed FilterLimit.lean in 13.4 seconds
+Running lean -j3 -DwarningAsError=true -o InnovationTail.olean InnovationTail.lean
+Running lean -j3 -DwarningAsError=true -o JointFilter.olean JointFilter.lean
+Completed CutEnergy.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o ClassBounds.olean ClassBounds.lean
+Completed ResidualCoeff.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o ResidualEnergy.olean ResidualEnergy.lean
+Completed Dilation.lean in 13.3 seconds
+Completed BinMass.lean in 13.0 seconds
+Completed LogInput.lean in 14.3 seconds
+Completed JointFilter.lean in 13.2 seconds
+Completed HarmonicEnergy.lean in 14.3 seconds
+Running lean -j3 -DwarningAsError=true -o ResponseFatou.olean ResponseFatou.lean
+Running lean -j3 -DwarningAsError=true -o WaveLimit.olean WaveLimit.lean
+Completed InnovationTail.lean in 14.4 seconds
+Completed ResidualEnergy.lean in 12.7 seconds
+Completed ClassBounds.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o CutUpdate.olean CutUpdate.lean
+Completed ResponseFatou.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o PeriodicEnergy.olean PeriodicEnergy.lean
+Completed WaveLimit.lean in 12.6 seconds
+Running lean -j3 -DwarningAsError=true -o DecayEstimate.olean DecayEstimate.lean
+Completed CutUpdate.lean in 12.9 seconds
+Completed DecayEstimate.lean in 11.8 seconds
+Running lean -j3 -DwarningAsError=true -o LogOscillation.olean LogOscillation.lean
+Completed PeriodicEnergy.lean in 12.2 seconds
+Running lean -j3 -DwarningAsError=true -o ChannelOscillation.olean ChannelOscillation.lean
+Completed LogOscillation.lean in 12.7 seconds
+Completed ChannelOscillation.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o ShiftedEnergy.olean ShiftedEnergy.lean
+Completed ShiftedEnergy.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o KernelEnergy.olean KernelEnergy.lean
+Completed KernelEnergy.lean in 13.1 seconds
+Running lean -j3 -DwarningAsError=true -o AveragedKernel.olean AveragedKernel.lean
+Running lean -j3 -DwarningAsError=true -o DirectResponse.olean DirectResponse.lean
+Completed AveragedKernel.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o LabelPartition.olean LabelPartition.lean
+Completed DirectResponse.lean in 13.4 seconds
+Running lean -j3 -DwarningAsError=true -o DirectKernel.olean DirectKernel.lean
+Running lean -j3 -DwarningAsError=true -o SpreadUpdate.olean SpreadUpdate.lean
+Completed LabelPartition.lean in 12.3 seconds
+Completed DirectKernel.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o ClippedKernel.olean ClippedKernel.lean
+Completed SpreadUpdate.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o CutSpread.olean CutSpread.lean
+Running lean -j3 -DwarningAsError=true -o LetterCancel.olean LetterCancel.lean
+Running lean -j3 -DwarningAsError=true -o RealInnovation.olean RealInnovation.lean
+Completed ClippedKernel.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o ChannelKernel.olean ChannelKernel.lean
+Completed RealInnovation.lean in 12.4 seconds
+Completed CutSpread.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o ClassSpread.olean ClassSpread.lean
+Completed LetterCancel.lean in 13.0 seconds
+Completed ClassSpread.lean in 12.9 seconds
+Running lean -j3 -DwarningAsError=true -o ClassRange.olean ClassRange.lean
+Running lean -j3 -DwarningAsError=true -o CompleteClass.olean CompleteClass.lean
+Completed ChannelKernel.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o FreshCost.olean FreshCost.lean
+Completed CompleteClass.lean in 14.5 seconds
+Running lean -j3 -DwarningAsError=true -o OnlinePath.olean OnlinePath.lean
+Completed ClassRange.lean in 15.0 seconds
+Completed FreshCost.lean in 15.0 seconds
+Running lean -j3 -DwarningAsError=true -o HistoryEnergy.olean HistoryEnergy.lean
+Completed OnlinePath.lean in 12.9 seconds
+Running lean -j3 -DwarningAsError=true -o ClassCancel.olean ClassCancel.lean
+Running lean -j3 -DwarningAsError=true -o ClassMajorant.olean ClassMajorant.lean
+Running lean -j3 -DwarningAsError=true -o StartBound.olean StartBound.lean
+Completed HistoryEnergy.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o CappedInnovation.olean CappedInnovation.lean
+Completed ClassCancel.lean in 11.6 seconds
+Running lean -j3 -DwarningAsError=true -o LinearClass.olean LinearClass.lean
+Completed StartBound.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o RandomSpread.olean RandomSpread.lean
+Completed ClassMajorant.lean in 12.0 seconds
+Completed CappedInnovation.lean in 11.6 seconds
+Running lean -j3 -DwarningAsError=true -o ClassHistory.olean ClassHistory.lean
+Completed LinearClass.lean in 11.9 seconds
+Completed RandomSpread.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o ProductBlock.olean ProductBlock.lean
+Completed ClassHistory.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o FreshLetter.olean FreshLetter.lean
+Completed ProductBlock.lean in 12.3 seconds
+Completed FreshLetter.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o CutPast.olean CutPast.lean
+Running lean -j3 -DwarningAsError=true -o FreshReadout.olean FreshReadout.lean
+Completed CutPast.lean in 11.9 seconds
+Completed FreshReadout.lean in 12.1 seconds
+Running lean -j3 -DwarningAsError=true -o ResetJensen.olean ResetJensen.lean
+Running lean -j3 -DwarningAsError=true -o StreamIdentity.olean StreamIdentity.lean
+Completed StreamIdentity.lean in 12.0 seconds
+Running lean -j3 -DwarningAsError=true -o StreamBound.olean StreamBound.lean
+Completed ResetJensen.lean in 12.3 seconds
+Completed StreamBound.lean in 11.3 seconds
+Running lean -j3 -DwarningAsError=true -o StreamBlock.olean StreamBlock.lean
+Completed StreamBlock.lean in 13.4 seconds
+Running lean -j3 -DwarningAsError=true -o BlockApplication.olean BlockApplication.lean
+Running lean -j3 -DwarningAsError=true -o ScalarInnovation.olean ScalarInnovation.lean
+Running lean -j3 -DwarningAsError=true -o SpreadTransition.olean SpreadTransition.lean
+Running lean -j3 -DwarningAsError=true -o TerminalProfile.olean TerminalProfile.lean
+Completed ScalarInnovation.lean in 13.0 seconds
+'Irregular.posterior_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.splice_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.integrate_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed BlockApplication.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o FilterData.olean FilterData.lean
+Running lean -j3 -DwarningAsError=true -o HistoryTransfer.olean HistoryTransfer.lean
+Completed SpreadTransition.lean in 13.2 seconds
+Completed TerminalProfile.lean in 13.4 seconds
+Completed HistoryTransfer.lean in 13.3 seconds
+Completed FilterData.lean in 13.6 seconds
+Running lean -j3 -DwarningAsError=true -o BudgetEnergy.olean BudgetEnergy.lean
+Running lean -j3 -DwarningAsError=true -o ClassSum.olean ClassSum.lean
+Running lean -j3 -DwarningAsError=true -o FilterMeasurable.olean FilterMeasurable.lean
+Running lean -j3 -DwarningAsError=true -o IntegrateSquare.olean IntegrateSquare.lean
+Running lean -j3 -DwarningAsError=true -o LetterTilt.olean LetterTilt.lean
+Running lean -j3 -DwarningAsError=true -o PairRefresh.olean PairRefresh.lean
+Running lean -j3 -DwarningAsError=true -o Reading.olean Reading.lean
+Completed PairRefresh.lean in 12.5 seconds
+Completed LetterTilt.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o LatentTilt.olean LatentTilt.lean
+Running lean -j3 -DwarningAsError=true -o ProductChannel.olean ProductChannel.lean
+Completed IntegrateSquare.lean in 13.1 seconds
+Completed Reading.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o MassChange.olean MassChange.lean
+Completed BudgetEnergy.lean in 13.4 seconds
+Completed ClassSum.lean in 13.7 seconds
+Completed FilterMeasurable.lean in 22.1 seconds
+Running lean -j3 -DwarningAsError=true -o FilterPath.olean FilterPath.lean
+Completed LatentTilt.lean in 12.8 seconds
+Completed ProductChannel.lean in 13.2 seconds
+Completed MassChange.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o BoundResponse.olean BoundResponse.lean
+Completed FilterPath.lean in 12.8 seconds
+Running lean -j3 -DwarningAsError=true -o FilterAdvance.olean FilterAdvance.lean
+Completed BoundResponse.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o ReportAverage.olean ReportAverage.lean
+Running lean -j3 -DwarningAsError=true -o SpreadTest.olean SpreadTest.lean
+Completed FilterAdvance.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o FilterIteration.olean FilterIteration.lean
+Completed ReportAverage.lean in 12.6 seconds
+Completed SpreadTest.lean in 13.5 seconds
+Running lean -j3 -DwarningAsError=true -o ResetIdentity.olean ResetIdentity.lean
+Completed FilterIteration.lean in 12.9 seconds
+Running lean -j3 -DwarningAsError=true -o FilterChain.olean FilterChain.lean
+Completed ResetIdentity.lean in 12.6 seconds
+Running lean -j3 -DwarningAsError=true -o FiberUpdate.olean FiberUpdate.lean
+Completed FilterChain.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o BlockPartition.olean BlockPartition.lean
+Running lean -j3 -DwarningAsError=true -o Overhead.olean Overhead.lean
+Running lean -j3 -DwarningAsError=true -o ProfileCover.olean ProfileCover.lean
+Completed FiberUpdate.lean in 13.0 seconds
+Running lean -j3 -DwarningAsError=true -o FiberSum.olean FiberSum.lean
+Completed BlockPartition.lean in 12.3 seconds
+Completed ProfileCover.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o TotalEnergy.olean TotalEnergy.lean
+Completed Overhead.lean in 13.3 seconds
+Completed FiberSum.lean in 12.1 seconds
+Completed TotalEnergy.lean in 13.4 seconds
+Running lean -j3 -DwarningAsError=true -o EnergyDecay.olean EnergyDecay.lean
+Running lean -j3 -DwarningAsError=true -o TotalProfile.olean TotalProfile.lean
+Completed TotalProfile.lean in 12.9 seconds
+Running lean -j3 -DwarningAsError=true -o RawSteps.olean RawSteps.lean
+Running lean -j3 -DwarningAsError=true -o SectionEnergy.olean SectionEnergy.lean
+Running lean -j3 -DwarningAsError=true -o SplitWords.olean SplitWords.lean
+Completed EnergyDecay.lean in 14.1 seconds
+Completed SplitWords.lean in 12.4 seconds
+Completed SectionEnergy.lean in 12.5 seconds
+Running lean -j3 -DwarningAsError=true -o ChainInnovation.olean ChainInnovation.lean
+Completed RawSteps.lean in 12.6 seconds
+Running lean -j3 -DwarningAsError=true -o TotalTransition.olean TotalTransition.lean
+Completed ChainInnovation.lean in 12.8 seconds
+Completed TotalTransition.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o ChainTail.olean ChainTail.lean
+Running lean -j3 -DwarningAsError=true -o RawIntegral.olean RawIntegral.lean
+Completed ChainTail.lean in 13.3 seconds
+Running lean -j3 -DwarningAsError=true -o FirstCost.olean FirstCost.lean
+Running lean -j3 -DwarningAsError=true -o ReadingUnit.olean ReadingUnit.lean
+Completed RawIntegral.lean in 19.1 seconds
+Completed ReadingUnit.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o MatchedMass.olean MatchedMass.lean
+Running lean -j3 -DwarningAsError=true -o ProfileMass.olean ProfileMass.lean
+Completed FirstCost.lean in 13.8 seconds
+Running lean -j3 -DwarningAsError=true -o Startup.olean Startup.lean
+Completed ProfileMass.lean in 13.3 seconds
+Completed Startup.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o FirstDelta.olean FirstDelta.lean
+Completed MatchedMass.lean in 20.9 seconds
+Running lean -j3 -DwarningAsError=true -o MatchedBound.olean MatchedBound.lean
+Running lean -j3 -DwarningAsError=true -o RetentionStep.olean RetentionStep.lean
+Completed FirstDelta.lean in 12.8 seconds
+Completed RetentionStep.lean in 12.1 seconds
+Completed MatchedBound.lean in 13.3 seconds
+Running lean -j3 -DwarningAsError=true -o UniformChain.olean UniformChain.lean
+Completed UniformChain.lean in 11.6 seconds
+Running lean -j3 -DwarningAsError=true -o RetentionRecursion.olean RetentionRecursion.lean
+Completed RetentionRecursion.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o OpeningBound.olean OpeningBound.lean
+Running lean -j3 -DwarningAsError=true -o RecordBound.olean RecordBound.lean
+Completed OpeningBound.lean in 13.0 seconds
+Completed RecordBound.lean in 13.2 seconds
+Running lean -j3 -DwarningAsError=true -o ObservableComparison.olean ObservableComparison.lean
+Completed ObservableComparison.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o PairValue.olean PairValue.lean
+Completed PairValue.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o ChainGate.olean ChainGate.lean
+Running lean -j3 -DwarningAsError=true -o PairReset.olean PairReset.lean
+Running lean -j3 -DwarningAsError=true -o SeedTilt.olean SeedTilt.lean
+Completed SeedTilt.lean in 12.2 seconds
+Completed PairReset.lean in 12.4 seconds
+Running lean -j3 -DwarningAsError=true -o ReportSystem.olean ReportSystem.lean
+Running lean -j3 -DwarningAsError=true -o SeedReset.olean SeedReset.lean
+Completed ChainGate.lean in 12.6 seconds
+Running lean -j3 -DwarningAsError=true -o TrueGate.olean TrueGate.lean
+Completed TrueGate.lean in 11.6 seconds
+Completed ReportSystem.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o ReportsStep.olean ReportsStep.lean
+Completed SeedReset.lean in 17.7 seconds
+Completed ReportsStep.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o HistoryLaw.olean HistoryLaw.lean
+Completed HistoryLaw.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o LiveRecord.olean LiveRecord.lean
+Running lean -j3 -DwarningAsError=true -o TraceEvent.olean TraceEvent.lean
+Completed LiveRecord.lean in 12.3 seconds
+Running lean -j3 -DwarningAsError=true -o ChainSignal.olean ChainSignal.lean
+Running lean -j3 -DwarningAsError=true -o LiveMeasurable.olean LiveMeasurable.lean
+Running lean -j3 -DwarningAsError=true -o LivePrefixUse.olean LivePrefixUse.lean
+Running lean -j3 -DwarningAsError=true -o TraceSum.olean TraceSum.lean
+Completed TraceEvent.lean in 12.7 seconds
+Completed LiveMeasurable.lean in 11.7 seconds
+Completed TraceSum.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o RetainedIdentity.olean RetainedIdentity.lean
+Completed ChainSignal.lean in 12.2 seconds
+Completed LivePrefixUse.lean in 12.3 seconds
+Completed RetainedIdentity.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o SeedIdentity.olean SeedIdentity.lean
+Completed SeedIdentity.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o ChainExperiment.olean ChainExperiment.lean
+Completed ChainExperiment.lean in 11.9 seconds
+Running lean -j3 -DwarningAsError=true -o ExperimentBound.olean ExperimentBound.lean
+Completed ExperimentBound.lean in 11.7 seconds
+Running lean -j3 -DwarningAsError=true -o ObservableSuffix.olean ObservableSuffix.lean
+Running lean -j3 -DwarningAsError=true -o SeedOpening.olean SeedOpening.lean
+Completed SeedOpening.lean in 12.6 seconds
+Completed ObservableSuffix.lean in 12.9 seconds
+Running lean -j3 -DwarningAsError=true -o ChainAC.olean ChainAC.lean
+Completed ChainAC.lean in 12.7 seconds
+Running lean -j3 -DwarningAsError=true -o Audit.olean Audit.lean
+'Irregular.intervalWave_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.averaged_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.continuous_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.tile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.band_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.single_bin_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.total_bin_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.bin_density_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.total_bin_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.posterior_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.splice_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.integrate_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.block_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.block_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.block_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.block_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.read_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scalar_response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.budgetWeighted_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.budget_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.capped_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.chain_absolute_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.live_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.entering_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.gate_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.gate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.selected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.outgoing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.outgoing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.innovation_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.innovation_refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.innovation_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.signal_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.signal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.signal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.letters_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.signal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Budget.signal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.innovation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.innovation_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.channel_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.periodic_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.channel_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.intervalWave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.intervalWave_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.intervalWave_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.centered_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.capped_class_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_cut_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.start_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.delta_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_index_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.sum_classOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.class_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.classWords_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.classWords_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.classWords_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.clipped_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.completed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.conditional_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.conditional_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.through_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.survived_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_spread_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cut_final_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.decay_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.weight_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.periodic_dilation_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.periodic_dilation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.response_L2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.direct_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.kernel_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.direct_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.total_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.innovation_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.rejected_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.rejected_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fiber_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fiber_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.result_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.result_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.advance_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Incoming.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Incoming.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.frozen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.advance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.truncation_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.filter_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.measurable_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterBlock.result_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.first_delta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fresh_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fresh_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fresh_square_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fresh_letter_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.finite_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.fresh_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.harmonic_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.harmonic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.channel_fresh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.history_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.coord_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.traced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.traced_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.traced_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.history_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.history_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.innovation_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.innovation_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.innovation_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.integrate_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.refresh_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.finiteSideEvent_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.finiteSideEvent_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.joint_cylinder_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.joint_suffix_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.joint_filter_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.measurable_sideDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.measurable_jointSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.jointSat_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.jointSat_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.square_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.kernel_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.intervalWave_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.partition_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.label_likelihood_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.label_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.latent_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.latent_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.letter_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.letter_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.letter_cancel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.letter_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.linear_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.linear_block_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.linear_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.jointLive_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.jointLive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.logDensity_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.logDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.logDensity_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_bin_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_bins_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_bins_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_input_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.measurableSet_finiteChangeSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.measurable_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.legal_sat_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.finiteChangeSat_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.cylinder_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.masked_suffix_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.change_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.cost_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.delta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.mass_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scaled_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.mode_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.observable_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.letter_one_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.one_copy_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.online_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.online_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.online_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.output_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.ClassPath.level_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.opening_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.opening_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.swap_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.pair_refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BTest.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.pair_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reroll_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reroll_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FiniteMass.section_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.pair_product_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.pair_value_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.BTest.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.periodic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_signal_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.resample_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.resample_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.prefix_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.product_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.channel_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.channel_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.log_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.test_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.test_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.covers_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.profile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.profile_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.profile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.terminal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.random_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.incoming_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.letter_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.read_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.read_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reading_nonnull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reading_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.centered_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.real_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.report_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.report_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.outgoing_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.selected_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.gate_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.pull_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.mul_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reset_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reset_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.reset_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.unit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.unit_phase_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.unit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.wave_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.wave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.wave_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.wave_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.residual_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.unit_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.residual_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.active_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.integer_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.unit_L2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.response_fatou' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.retained_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.index_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.index_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.retained_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.retention_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.phase_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.modulated_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.sampled_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scalarResponse_dummy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scalar_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scalar_innovation_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.scalar_innovation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.section_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Seed.start_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.eventLift_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.seed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Seed.opening_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Report.kernel_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.seed_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.seed_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.seed_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.seed_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.shifted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.split_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.extend_snoc' depends on axioms: [propext]
+'Irregular.spread_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_change_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.spread_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.startup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.step_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.step_fourier_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.step_fourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.step_fourier_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.stream_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.stream_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.stream_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.completed_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.tail_trivial_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.masked_tail_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.terminal_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.terminal_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.historyTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.weightedTotal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.historyTerm_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.costEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.historyTerm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.raw_spread_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.extend_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.total_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.pair_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.retained_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.Reports.history_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.selected_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.safe_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.traced_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.traced_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.double_refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.refresh_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.triple_refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.gate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.gate_zero_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.gate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.budget_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.budget_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.FilterChain.restart_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.oscillatory_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.wave_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.response_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed Audit.lean in 12.8 seconds
+Axiom checks passed for 343 public theorems.
+Running leanchecker -v Audit
+Running leanchecker -v AveragedKernel
+Running leanchecker -v BandEnergy
+Running leanchecker -v BinEnergy
+Running leanchecker -v BinMass
+Running leanchecker -v BlockApplication
+Running leanchecker -v BlockPartition
+Running leanchecker -v BlockSquare
+replaying BlockSquare
+Completed BlockSquare in 26.3 seconds
+Running leanchecker -v BoundResponse
+replaying AveragedKernel
+Completed AveragedKernel in 26.9 seconds
+Running leanchecker -v BudgetEnergy
+replaying BandEnergy
+Completed BandEnergy in 27.0 seconds
+Running leanchecker -v CappedInnovation
+replaying BinEnergy
+Completed BinEnergy in 27.0 seconds
+Running leanchecker -v ChainAC
+replaying BlockApplication
+Completed BlockApplication in 27.0 seconds
+Running leanchecker -v ChainExperiment
+replaying BinMass
+Completed BinMass in 27.0 seconds
+Running leanchecker -v ChainGate
+replaying BlockPartition
+Completed BlockPartition in 27.0 seconds
+Running leanchecker -v ChainInnovation
+replaying Audit
+Completed Audit in 27.4 seconds
+Running leanchecker -v ChainSignal
+replaying BoundResponse
+Completed BoundResponse in 28.7 seconds
+Running leanchecker -v ChainTail
+replaying BudgetEnergy
+Completed BudgetEnergy in 28.9 seconds
+Running leanchecker -v ChannelKernel
+replaying ChainGate
+Completed ChainGate in 28.8 seconds
+Running leanchecker -v ChannelOscillation
+replaying ChainAC
+Completed ChainAC in 28.9 seconds
+Running leanchecker -v ChannelStep
+replaying ChainExperiment
+Completed ChainExperiment in 29.0 seconds
+Running leanchecker -v ClassBounds
+replaying ChainInnovation
+Completed ChainInnovation in 28.9 seconds
+Running leanchecker -v ClassCancel
+replaying CappedInnovation
+Completed CappedInnovation in 29.0 seconds
+Running leanchecker -v ClassHistory
+replaying ChainSignal
+Completed ChainSignal in 28.8 seconds
+Running leanchecker -v ClassMajorant
+replaying ChainTail
+Completed ChainTail in 29.0 seconds
+Running leanchecker -v ClassRange
+replaying ChannelStep
+Completed ChannelStep in 29.6 seconds
+Running leanchecker -v ClassSpread
+replaying ChannelOscillation
+Completed ChannelOscillation in 29.7 seconds
+Running leanchecker -v ClassSum
+replaying ClassBounds
+Completed ClassBounds in 29.6 seconds
+Running leanchecker -v ClippedKernel
+replaying ChannelKernel
+Completed ChannelKernel in 29.9 seconds
+Running leanchecker -v CompleteClass
+replaying ClassCancel
+Completed ClassCancel in 29.8 seconds
+Running leanchecker -v ConditionalOutcome
+replaying ClassMajorant
+Completed ClassMajorant in 29.7 seconds
+Running leanchecker -v CutEnergy
+replaying ClassHistory
+Completed ClassHistory in 30.0 seconds
+Running leanchecker -v CutPast
+replaying ClassRange
+Completed ClassRange in 27.1 seconds
+Running leanchecker -v CutSpread
+replaying ConditionalOutcome
+Completed ConditionalOutcome in 27.1 seconds
+Running leanchecker -v CutUpdate
+replaying ClassSum
+Completed ClassSum in 27.4 seconds
+Running leanchecker -v DecayEstimate
+replaying ClassSpread
+Completed ClassSpread in 27.4 seconds
+Running leanchecker -v DecayWeight
+replaying CutEnergy
+Completed CutEnergy in 27.1 seconds
+Running leanchecker -v Dilation
+replaying ClippedKernel
+Completed ClippedKernel in 27.4 seconds
+Running leanchecker -v DirectKernel
+replaying CompleteClass
+Completed CompleteClass in 27.3 seconds
+Running leanchecker -v DirectResponse
+replaying CutPast
+Completed CutPast in 27.3 seconds
+Running leanchecker -v EnergyDecay
+replaying CutSpread
+Completed CutSpread in 26.6 seconds
+Running leanchecker -v ExperimentBound
+replaying DecayWeight
+Completed DecayWeight in 26.8 seconds
+Running leanchecker -v FiberSum
+replaying CutUpdate
+Completed CutUpdate in 27.6 seconds
+Running leanchecker -v FiberUpdate
+replaying Dilation
+Completed Dilation in 27.6 seconds
+Running leanchecker -v FilterAdvance
+replaying DecayEstimate
+Completed DecayEstimate in 27.7 seconds
+Running leanchecker -v FilterChain
+replaying DirectResponse
+Completed DirectResponse in 27.7 seconds
+Running leanchecker -v FilterData
+replaying DirectKernel
+Completed DirectKernel in 27.8 seconds
+Running leanchecker -v FilterIteration
+replaying EnergyDecay
+Completed EnergyDecay in 27.7 seconds
+Running leanchecker -v FilterLimit
+replaying ExperimentBound
+Completed ExperimentBound in 26.4 seconds
+Running leanchecker -v FilterMeasurable
+replaying FiberSum
+Completed FiberSum in 27.1 seconds
+Running leanchecker -v FilterPath
+replaying FilterChain
+Completed FilterChain in 27.1 seconds
+Running leanchecker -v FirstCost
+replaying FilterAdvance
+Completed FilterAdvance in 27.2 seconds
+Running leanchecker -v FirstDelta
+replaying FiberUpdate
+Completed FiberUpdate in 27.2 seconds
+Running leanchecker -v FreshCost
+replaying FilterIteration
+Completed FilterIteration in 27.2 seconds
+Running leanchecker -v FreshLetter
+replaying FilterLimit
+Completed FilterLimit in 27.0 seconds
+Running leanchecker -v FreshReadout
+replaying FilterData
+Completed FilterData in 27.4 seconds
+Running leanchecker -v HarmonicEnergy
+replaying FilterMeasurable
+Completed FilterMeasurable in 24.9 seconds
+Running leanchecker -v HistoryEnergy
+replaying FilterPath
+Completed FilterPath in 25.9 seconds
+Running leanchecker -v HistoryLaw
+replaying FirstDelta
+Completed FirstDelta in 26.1 seconds
+Running leanchecker -v HistoryTransfer
+replaying FreshCost
+replaying HarmonicEnergy
+Completed FreshCost in 26.1 seconds
+Completed HarmonicEnergy in 25.8 seconds
+Running leanchecker -v InnovationTail
+Running leanchecker -v IntegrateSquare
+replaying FreshLetter
+Completed FreshLetter in 26.0 seconds
+Running leanchecker -v JointCylinder
+replaying FirstCost
+Completed FirstCost in 26.2 seconds
+Running leanchecker -v JointFilter
+replaying FreshReadout
+Completed FreshReadout in 26.1 seconds
+Running leanchecker -v JointSaturation
+replaying HistoryEnergy
+Completed HistoryEnergy in 25.9 seconds
+Running leanchecker -v KernelEnergy
+replaying HistoryLaw
+Completed HistoryLaw in 26.9 seconds
+Running leanchecker -v LabelPartition
+replaying HistoryTransfer
+Completed HistoryTransfer in 27.2 seconds
+Running leanchecker -v LatentTilt
+replaying JointCylinder
+Completed JointCylinder in 27.2 seconds
+Running leanchecker -v LetterCancel
+replaying JointSaturation
+Completed JointSaturation in 27.0 seconds
+Running leanchecker -v LetterTilt
+replaying JointFilter
+Completed JointFilter in 27.2 seconds
+Running leanchecker -v LinearBlock
+replaying InnovationTail
+Completed InnovationTail in 27.2 seconds
+Running leanchecker -v LinearClass
+replaying IntegrateSquare
+Completed IntegrateSquare in 27.5 seconds
+Running leanchecker -v LiveMeasurable
+replaying KernelEnergy
+Completed KernelEnergy in 25.3 seconds
+Running leanchecker -v LivePrefixUse
+replaying LabelPartition
+Completed LabelPartition in 26.0 seconds
+Running leanchecker -v LiveRecord
+replaying LetterCancel
+replaying LinearBlock
+replaying LatentTilt
+Completed LatentTilt in 25.7 seconds
+Completed LinearBlock in 25.6 seconds
+Completed LetterCancel in 25.6 seconds
+Running leanchecker -v LogBins
+Running leanchecker -v LogInput
+Running leanchecker -v LogOscillation
+replaying LetterTilt
+Completed LetterTilt in 25.8 seconds
+Running leanchecker -v MaskedAC
+replaying LinearClass
+Completed LinearClass in 25.8 seconds
+Running leanchecker -v MassChange
+replaying LiveMeasurable
+Completed LiveMeasurable in 25.7 seconds
+Running leanchecker -v MatchedBound
+replaying LivePrefixUse
+Completed LivePrefixUse in 23.7 seconds
+Running leanchecker -v MatchedMass
+replaying LiveRecord
+Completed LiveRecord in 25.2 seconds
+Running leanchecker -v ModeEnergy
+replaying LogBins
+Completed LogBins in 25.2 seconds
+Running leanchecker -v ObservableComparison
+replaying LogOscillation
+Completed LogOscillation in 25.6 seconds
+Running leanchecker -v ObservableSuffix
+replaying MaskedAC
+Completed MaskedAC in 25.4 seconds
+Running leanchecker -v OneCopy
+replaying LogInput
+Completed LogInput in 25.7 seconds
+Running leanchecker -v OnlinePath
+replaying MassChange
+Completed MassChange in 25.5 seconds
+Running leanchecker -v OpeningBound
+replaying MatchedBound
+Completed MatchedBound in 25.5 seconds
+Running leanchecker -v Overhead
+replaying MatchedMass
+Completed MatchedMass in 24.9 seconds
+Running leanchecker -v PairRefresh
+replaying ModeEnergy
+Completed ModeEnergy in 24.8 seconds
+Running leanchecker -v PairReset
+replaying ObservableComparison
+Completed ObservableComparison in 25.2 seconds
+Running leanchecker -v PairValue
+replaying OpeningBound
+replaying OnlinePath
+Completed OnlinePath in 25.0 seconds
+Completed OpeningBound in 25.0 seconds
+Running leanchecker -v PeriodicEnergy
+Running leanchecker -v PrefixCancel
+replaying OneCopy
+Completed OneCopy in 25.2 seconds
+Running leanchecker -v ProductBlock
+replaying ObservableSuffix
+Completed ObservableSuffix in 25.2 seconds
+Running leanchecker -v ProductChannel
+replaying Overhead
+Completed Overhead in 25.0 seconds
+Running leanchecker -v ProductLikelihood
+replaying PairRefresh
+Completed PairRefresh in 23.1 seconds
+Running leanchecker -v ProfileCover
+replaying PairReset
+Completed PairReset in 24.5 seconds
+Running leanchecker -v ProfileMass
+replaying PairValue
+Completed PairValue in 25.0 seconds
+Running leanchecker -v RandomSpread
+replaying PeriodicEnergy
+Completed PeriodicEnergy in 24.8 seconds
+Running leanchecker -v RawIntegral
+replaying ProductLikelihood
+Completed ProductLikelihood in 24.8 seconds
+Running leanchecker -v RawSteps
+replaying PrefixCancel
+Completed PrefixCancel in 24.9 seconds
+Running leanchecker -v Reading
+replaying ProductChannel
+Completed ProductChannel in 25.0 seconds
+Running leanchecker -v ReadingUnit
+replaying ProductBlock
+Completed ProductBlock in 25.3 seconds
+Running leanchecker -v RealInnovation
+replaying ProfileCover
+Completed ProfileCover in 23.3 seconds
+Running leanchecker -v RecordBound
+replaying ProfileMass
+Completed ProfileMass in 24.2 seconds
+Running leanchecker -v ReportAverage
+replaying RandomSpread
+Completed RandomSpread in 24.8 seconds
+Running leanchecker -v ReportSystem
+replaying RawIntegral
+Completed RawIntegral in 24.7 seconds
+Running leanchecker -v ReportsStep
+replaying ReadingUnit
+replaying Reading
+Completed ReadingUnit in 24.7 seconds
+Completed Reading in 24.8 seconds
+Running leanchecker -v ResetEnergy
+Running leanchecker -v ResetIdentity
+replaying RawSteps
+Completed RawSteps in 24.8 seconds
+Running leanchecker -v ResetJensen
+replaying RealInnovation
+Completed RealInnovation in 24.7 seconds
+Running leanchecker -v ResidualCoeff
+replaying RecordBound
+Completed RecordBound in 23.1 seconds
+Running leanchecker -v ResidualEnergy
+replaying ReportAverage
+Completed ReportAverage in 24.1 seconds
+Running leanchecker -v ResponseFatou
+replaying ResetEnergy
+Completed ResetEnergy in 24.6 seconds
+Running leanchecker -v RetainedIdentity
+replaying ReportSystem
+Completed ReportSystem in 25.0 seconds
+Running leanchecker -v RetentionRecursion
+replaying ReportsStep
+Completed ReportsStep in 24.9 seconds
+Running leanchecker -v RetentionStep
+replaying ResetIdentity
+Completed ResetIdentity in 24.9 seconds
+Running leanchecker -v SampledEnergy
+replaying ResidualCoeff
+Completed ResidualCoeff in 24.6 seconds
+Running leanchecker -v ScalarInnovation
+replaying ResetJensen
+Completed ResetJensen in 25.0 seconds
+Running leanchecker -v SectionEnergy
+replaying ResidualEnergy
+Completed ResidualEnergy in 23.8 seconds
+Running leanchecker -v SeedIdentity
+replaying ResponseFatou
+Completed ResponseFatou in 24.1 seconds
+Running leanchecker -v SeedOpening
+replaying RetainedIdentity
+Completed RetainedIdentity in 24.8 seconds
+Running leanchecker -v SeedReset
+replaying RetentionStep
+Completed RetentionStep in 24.6 seconds
+Running leanchecker -v SeedTilt
+replaying RetentionRecursion
+replaying SampledEnergy
+Completed SampledEnergy in 24.5 seconds
+Completed RetentionRecursion in 24.7 seconds
+Running leanchecker -v ShiftedEnergy
+Running leanchecker -v SplitWords
+replaying SectionEnergy
+Completed SectionEnergy in 24.5 seconds
+Running leanchecker -v SpreadTest
+replaying ScalarInnovation
+Completed ScalarInnovation in 24.7 seconds
+Running leanchecker -v SpreadTransition
+replaying SeedIdentity
+Completed SeedIdentity in 23.1 seconds
+Running leanchecker -v SpreadUpdate
+replaying SeedOpening
+Completed SeedOpening in 24.6 seconds
+Running leanchecker -v StartBound
+replaying ShiftedEnergy
+Completed ShiftedEnergy in 25.7 seconds
+Running leanchecker -v Startup
+replaying SplitWords
+Completed SplitWords in 25.8 seconds
+Running leanchecker -v StepFourier
+replaying SeedReset
+Completed SeedReset in 25.8 seconds
+Running leanchecker -v StreamBlock
+replaying SpreadTest
+Completed SpreadTest in 25.8 seconds
+Running leanchecker -v StreamBound
+replaying SpreadTransition
+Completed SpreadTransition in 25.7 seconds
+Running leanchecker -v StreamIdentity
+replaying SeedTilt
+Completed SeedTilt in 26.2 seconds
+Running leanchecker -v TailLaw
+replaying SpreadUpdate
+Completed SpreadUpdate in 24.5 seconds
+Running leanchecker -v TerminalProfile
+replaying StartBound
+Completed StartBound in 24.9 seconds
+Running leanchecker -v TotalEnergy
+replaying Startup
+Completed Startup in 25.9 seconds
+Running leanchecker -v TotalProfile
+replaying StepFourier
+Completed StepFourier in 25.8 seconds
+Running leanchecker -v TotalTransition
+replaying StreamBound
+Completed StreamBound in 25.7 seconds
+Running leanchecker -v TraceEvent
+replaying StreamIdentity
+Completed StreamIdentity in 25.7 seconds
+Running leanchecker -v TraceSum
+replaying StreamBlock
+Completed StreamBlock in 25.9 seconds
+Running leanchecker -v TripleRefresh
+replaying TailLaw
+Completed TailLaw in 25.7 seconds
+Running leanchecker -v TrueGate
+replaying TerminalProfile
+Completed TerminalProfile in 24.5 seconds
+Running leanchecker -v UniformChain
+replaying TotalEnergy
+Completed TotalEnergy in 24.9 seconds
+Running leanchecker -v WaveLimit
+replaying TripleRefresh
+Completed TripleRefresh in 26.1 seconds
+Running leanchecker -v WaveResponse
+replaying TrueGate
+replaying TotalProfile
+replaying TraceEvent
+Completed TraceEvent in 26.3 seconds
+Completed TotalProfile in 26.3 seconds
+Completed TrueGate in 26.0 seconds
+replaying TraceSum
+Completed TraceSum in 26.3 seconds
+replaying TotalTransition
+Completed TotalTransition in 26.4 seconds
+replaying UniformChain
+Completed UniformChain in 24.9 seconds
+replaying WaveLimit
+Completed WaveLimit in 19.8 seconds
+replaying WaveResponse
+Completed WaveResponse in 17.8 seconds
+Checked 147 modules individually.
+Kernel replay passed.

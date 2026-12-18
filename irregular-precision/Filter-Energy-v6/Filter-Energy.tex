@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Energy estimates for irregular precision},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Filter estimates}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}Energy estimates for irregular precision\\[3pt]{\large A Lean addendum on filters and conditional absolute continuity}}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Analytic addendum $\cdot$ Version 6}\end{center}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\noindent\textbf{Scope.}
+We verify ingredients of the absolute continuity argument in \emph{Information recovery with irregular precision in random lacunary codings} [1]. We treat a fixed input density, a finite block under independent reference letters, and an oscillatory integral in both the linear and log coordinates. Sections 8 and 9 prove a linear block bound for adapted inputs. Sections 11--15 extend the estimate across blocks and identify the resulting mass changes under explicit channel and reset hypotheses. Sections 16--27 connect the Gaussian series in [3] to the physical channel. Sections 28--30 construct the filters and uniform bounds. A joint coupling remains an input. All statement numbers are local.
+
+\section*{1\quad Conditioning on a bin and convolving}
+\begin{theorem}[Weighted bin energy]
+Let $0\le f\le M$ almost everywhere, with $f$ integrable against $\mu$. For measurable $B$ put $p_B=\int_B f\,d\mu$ and let $K_B=\ind_B f/p_B$, taking zero in null bins. Then $K_B$ is square integrable, has integral one if $p_B>0$, and
+\[
+ p_B\int K_B^2\,d\mu\le M.
+\]
+For any finite family of at most $c\,\e^g$ bins the sum is at most $cM\,\e^g$.
+\end{theorem}
+Indeed $(\ind_B f)^2\le M\ind_B f$. Integrate first and divide only when $p_B>0$. The finite sum needs no disjointness. Its interpretation as an expectation uses a partition and a normalized input. This gives uniform control even with arbitrarily small nonzero bin probabilities.
+
+\begin{theorem}[Reset convolution]
+For any probability measure $K$ on $\R$ and measurable $f\in L^2(\R)$,
+\[
+ \int_{\R}\left(\int_{\R} f(z-u)\,dK(u)\right)^2 dz\le\int_{\R} f(z)^2\,dz
+\]
+for real-valued $f$.
+\end{theorem}
+Translation preserves Lebesgue measure. Hence the translated square is integrable under the product measure. For almost every $z$, nonnegativity of the variance gives the pointwise square bound. Integrate over $z$ and reverse the order. The conclusions are \code{total_bin_energy} and \code{reset_contraction}.
+
+\newpage
+\section*{2\quad A retained likelihood in a fixed block}
+Let $P=\bigotimes_i p_i$ on a countable letter alphabet. Let $\mu$ be a sigma-finite measure on a latent coordinate space, and $f\ge0$ a measurable input with finite square integral $E_f$. Given $u$, take nonnegative one-letter factors $L_i(u,x_i)$, measurable jointly in coordinate and letter, integrable with $p_i$-mean at most one. The input and factors are fixed before the current reference letters are sampled. A missing date may use $L_i=1$.
+
+For dates $s\le j\le t$ and deterministic barrier $b$, define
+\[
+ P_j(u,x)=\prod_{i=s}^j L_i(u,x_i),\qquad
+ H_t(u,x)=f(u)P_t(u,x)\ind_{\{P_j\le\e^{b(j)}\text{ for all }s\le j\le t\}}.
+\]
+\begin{theorem}[One-copy bound]
+The retained density is jointly square integrable and satisfies
+\[
+ \mathcal E_t:=\int\!\!\int H_t(u,x)^2\,d\mu(u)\,dP(x)
+ \le \e^{b(t)} E_f .
+\]
+\end{theorem}
+\paragraph{Proof.}
+Bound one factor of $H_t$ by $f\e^{b(t)}$ and the other by $f P_t$. For each fixed coordinate, the uncut product has integral at most one by independence of the selected dates. Thus the integral of the square in the letter variable is bounded by $\e^{b(t)}f(u)^2$. This integrable majorant permits the exchange of order and proves the claim. The product definition avoids assigning a finite logarithmic score to zero likelihoods.
+
+\paragraph{The two caps.}
+Let $V$ be the visible scale, $G$ the successor cost, $B$ the incoming accumulated charge, and $r$ a fixed class parameter. Set
+\[
+ b(j)=\min\{V(j)-B-j^{1/3},\ r+(V(j)-G)_+\}.
+\]
+On positive products the two tests are exactly
+\[
+ B+\log P_j-V(j)\le-j^{1/3},\qquad
+ \log P_j-(V(j)-G)_+\le r
+\]
+at every prefix. Theorem 3 gives both
+\begin{align*}
+ \e^{-(V(t)-G)_+}\mathcal E_t &\le \e^r E_f,\\
+ \e^{-V(t)}\mathcal E_t &\le \e^{-B-t^{1/3}} E_f .
+\end{align*}
+These estimates hold for either sign of $r$. Fixing the barrier before integrating avoids conditioning the reference letters on their future maximum. To obtain the actual cap alone, take $b(j)=V(j)-B-j^{1/3}$ directly in Theorem 3. See \code{cut_energy}, \code{cap_iff} and \code{capped_class_bounds}.
+
+\newpage
+\section*{3\quad Oscillation in the transformed coordinate}
+Let $R>0$, $F\in L^2((0,R];\mathbb C)$ and $E=\int_0^R |F(y)|^2\,dy$. Write
+\[
+ e(u)=\exp(2\pi\mathrm i u),\qquad
+ T(w)=\int_0^R e(wy) F(y)\,dy .
+\]
+\begin{theorem}[Finite frequency bands]
+For any $a\le b$ and any $c\ne0$,
+\[
+ \int_a^b |T(cx)|^2\,dx\le |c|^{-1} E.
+\]
+\end{theorem}
+\paragraph{Proof.}
+For fixed $w$, the Fourier coefficient of $e(wy)F(y)$ at index $-n$ on $(0,R]$ equals $T(w+n/R)/R$. Parseval on this interval yields
+\[
+ \sum_{n=0}^{N-1}|T(w+n/R)|^2\le R E .
+\]
+The transform is continuous by dominated convergence. Integrating over $[a,a+1/R]$ tiles $[a,a+N/R]$ and yields a bound $E$. Increase $N$ to cover the desired band. A change of variables handles the dilation and reverses orientation for negative $c$. See \code{sampled_energy}, \code{tile_bound} and \code{scaled_band}.
+
+\paragraph{Finite mode sums.}
+Fix a measurable density $0\le\rho\le M$ almost everywhere on $(a,b]$, with $M\ge0$. For real $s$, define
+\[
+ \mathcal R_h(x)=\int_0^R h(\e^s x y) F(y)\,dy .
+\]
+For $h(u)=\sum_{k\in S}d_k e(ku)$ with $S$ a finite set of nonzero integers, choose $w_k\ge0$ satisfying $|d_k|^2\le |k|w_k^2$. Then
+\[
+ \int_a^b \rho(x)|\mathcal R_h(x)|^2\,dx
+ \le \left(\sum_{k\in S}w_k\right)^2 M\e^{-s}E.
+\]
+Indeed the integral defining $\mathcal R_h$ is a finite sum of $d_k T(k\e^s x)$. By Cauchy--Schwarz the squared modulus is at most
+\[
+ \left(\sum_{k\in S}w_k\right)
+ \sum_{k\in S}|k|w_k\,|T(k\e^s x)|^2 .
+\]
+Theorem 4 cancels the factor $|k|$ in every summand. No cancellation between modes is needed. In particular the zero mode must be excluded. The Lean statements are \code{mode_energy}, \code{harmonic_energy} and \code{wave_response}.
+
+\newpage
+\section*{4\quad Passing to periodic data in mean square}
+The finite mode argument applies to ordinary Fourier sums. No common pointwise bound on these sums is needed.
+
+\begin{theorem}[Periodic energy]
+Assume $0<a\le b$ and the hypotheses of Section 3. Suppose $h$ has period one, belongs to $L^2((0,1])$, has zero mean, and its Fourier coefficients satisfy $|d_k|\le D/|k|$ for $k\ne0$. Put
+\[
+ C(D,M)=M\left(D\sum_{k\in\mathbb Z\setminus\{0\}} |k|^{-3/2}\right)^2.
+\]
+The function $\rho|\mathcal R_h|^2$ is integrable on $(a,b]$, and
+\[
+ \int_a^b\rho(x)|\mathcal R_h(x)|^2\,dx\le C(D,M)\e^{-s}E .
+\]
+\end{theorem}
+\paragraph{The residual.}
+Take $S_n=\{-n,\ldots,n\}\setminus\{0\}$ and $h_n(u)=\sum_{k\in S_n}d_k e(ku)$. Orthogonality gives zero Fourier coefficients for $h_n-h$ on $S_n$ and $-d_k$ elsewhere. Thus Parseval gives
+\[
+ \int_0^1 |h_n-h|^2=\int_0^1|h|^2-\sum_{k\in S_n}|d_k|^2\longrightarrow0.
+\]
+Omitting zero uses exactly the zero-mean hypothesis. This calculation is \code{unit_L2_limit}.
+
+\paragraph{Dilation.}
+Fix $x>0$ and put $d=\e^s x$. For an integer $N\ge dR$, the function $g=h_n-h$ satisfies
+\[
+ \int_0^R |g(d\cdot y)|^2\,dy\le \frac{N}{d}\int_0^1|g(v)|^2\,dv .
+\]
+The inequality follows by covering $(0,dR]$ by $N$ unit intervals. Cauchy--Schwarz bounds the response difference by the square root of this upper bound times $\sqrt E$. Thus for each $x>0$ the responses converge. The factor $N/d$ need not be uniform as $x$ approaches zero.
+
+\paragraph{Integration over multipliers.}
+Use $w_k=D|k|^{-3/2}$ at nonzero indices. The finite bound in Section 3 is uniform in $n$. Fatou's lemma applied to the squared responses gives the stated bound and integrability. This proof via \code{response_L2_limit} and \code{response_fatou} differs from the argument using Fejér means in [1]. The earlier bounded approximation theorem is retained in \code{decay_estimate}.
+
+\newpage
+\section*{5\quad The actual channel and the log coordinate}
+Let the intervals $[l_i,r_i)$ partition $[0,1)$. The partition is finite. The label map $\lambda$ must select the unique interval at every phase, including each endpoint. Split any interval that crosses zero and use the same channel row for the two pieces. Fix one output letter with row probabilities $W_i$ and positive reference mass $p=\sum_i(r_i-l_i)W_i$. Set
+\[
+ c_i=W_i/p-1,\qquad h(v)=c_{\lambda(\{v\})},\qquad
+ D=\sum_i |c_i|/\pi,\qquad H=\sum_i|c_i|.
+\]
+\paragraph{Checking the hypotheses.}
+The label representation implies $\sum_i(r_i-l_i)=1$, so the mean of $h$ is zero. The finite step function is square integrable over one period and $|h|\le H$. A nonzero Fourier mode integrated over a single interval has modulus at most $1/(\pi |k|)$ by the endpoint formula. Summing gives $|d_k|\le D/|k|$. For integration, each half-open interval may be replaced by the opposite half-open convention since the endpoints form a null set. The pointwise label identity uses the original endpoints. See \code{intervalWave_label}, \code{step_fourier_estimate} and \code{label_oscillation}.
+
+\begin{theorem}[Log-coordinate estimate]
+For a measurable $F_0\in L^2(\R;\mathbb C)$ vanishing outside $[-L,L]$ and the centered channel above, define
+\[
+ J(x)=\int_{\R} h(\e^{s+u}x)F_0(u)\,du .
+\]
+This inner integral exists for each $x>0$. Under Section 4's multiplier assumptions,
+\[
+ \int_a^b \rho(x)|J(x)|^2\,dx\le C(D,M)\e^L\e^{-s}\|F_0\|_2^2 .
+\]
+\end{theorem}
+\paragraph{Proof.}
+Take $R=\e^L$ and $F(y)=F_0(\log y)/y$ on $(0,R]$. The substitution $y=\e^u$ gives
+\[
+ \mathcal R_h(x)=J(x),\qquad
+ E=\int_{-\infty}^L \e^{-u}|F_0(u)|^2\,du\le \e^L\|F_0\|_2^2 .
+\]
+The dilated periodic function is square integrable for each positive multiplier, so the inner product is integrable by Cauchy--Schwarz. Apply Theorem 5. Taking $L=C_0\log(2j)$ gives the polynomial support cost in [1].
+
+\paragraph{Control.}
+Two copies of $[0,1/2)$ have total length one. With $W_1=1,W_2=0$ the two centered indicators cancel. This illustrates why a length identity alone cannot represent an arbitrary channel. The assumption \code{LabelPartition} excludes this case.
+
+\newpage
+\section*{6\quad Averaging over the next reset kernel}
+Let $\rho$ and $\psi$ be measurable probability densities on $\R$, everywhere nonnegative and bounded by $M$ and $N$, respectively. Take $0<a\le b$ and let $\psi$ vanish outside $[a,b]$. The fresh multiplier is integrated over $(a,b]$ against $\rho$. For the next reset take a finite disjoint family of measurable bins $B_i$ of cardinality at most $c\e^G$. Set
+\[
+ g(u)=\e^u\psi(\e^u),\qquad q_i=\int_{B_i}\psi,\qquad
+ K_i(u)=\ind_{\{\e^u\in B_i\}}g(u)/q_i ,
+\]
+using zero when $q_i=0$. Changing variables preserves the bin masses, $g\le bN$, and Theorem 1 gives $\sum_i q_i\|K_i\|_2^2\le cbN\e^G$.
+
+\begin{theorem}[Clipped kernel estimate]
+With $F_0$ and $h$ from Section 5 put
+\[
+ \Delta_i(z,x)=\int_{\R}K_i(z-u)h(\e^{s+u}x)F_0(u)\,du,
+ \qquad U=\max\{C(D,M)cbN\e^L,H^2\}.
+\]
+Then
+\[
+ \sum_i q_i\int_a^b\rho(x)\int_{\R}|\Delta_i(z,x)|^2\,dz\,dx
+ \le U\e^{-(s-G)_+}\|F_0\|_2^2.
+\]
+\end{theorem}
+\paragraph{Oscillatory estimate.}
+The translated product $F_0(u)K_i(z-u)$ is square integrable in $u$ for almost every $z$. Integrating its squared norm over $z$ gives exactly $\|F_0\|_2^2\|K_i\|_2^2$ by translation invariance and Fubini. Apply Theorem 6 at fixed $z$, justify exchange of the finite energy integrals and average over the bins. The result costs $C(D,M)cbN\e^L\e^{G-s}$ times the incoming energy.
+
+\paragraph{Direct estimate.}
+The kernel is nonnegative and has mass at most one. Thus
+\[
+ |\Delta_i(z,x)|^2\le H^2\int K_i(z-u)|F_0(u)|^2\,du .
+\]
+Integrate the right side over $z$. The total multiplier mass on $(a,b]$ and the sum of the bin masses are each at most one. This yields the bound with $H^2$. Use the direct estimate for $s\le G$ and the oscillatory one otherwise. The statements are \code{shifted_energy}, \code{kernel_energy}, \code{direct_kernel}, \code{clipped_kernel} and \code{channel_kernel}.
+
+\newpage
+\section*{7\quad One innovation after a random prefix}
+Write $\mathcal J(F_0,s)$ for the left side of Theorem 7, fixing the fresh multiplier law, the bins, the channel letter and the density of the next reset. The integrated variables in $\mathcal J$ use the product weights of Section 6.
+
+\begin{theorem}[One capped innovation]
+Take the prefix model and both barriers of Section 2. Suppose the coordinate space is $\R$ with Lebesgue measure and $f$ vanishes outside $[-L,L]$. For each prefix word $x$, take $F_x(u)=H_t(u,x)$ as the new input and set the scale parameter to $V(t)$. The cost is integrable in the word and
+\[
+ \int \mathcal J(F_x,V(t))\,dP(x)\le U\e^r E_f .
+\]
+\end{theorem}
+\paragraph{Proof.}
+Theorem 3 supplies square integrability on the product space and hence for almost every prefix. The support is inherited from $f$. The estimate of Theorem 7 uses $\e^{-(V(t)-G)_+}$, the precise weight on the first energy bound in Section 2. Multiplying and integrating gives the result. The estimate is uniform in the scale at the last prefix. In Lean, \code{channel_fresh_bound} gives the deterministic hypotheses and \code{capped_innovation} carries out the substitution.
+
+\paragraph{Random incoming data.}
+Use the product of a sigma-finite history measure $\mu$ and the reference letter law $P$. Allow $f,B,V$ and the functions $L_j$ to depend measurably on $\omega$, with the hypotheses above for each history and
+\[
+ E_0=\int\!\!\int f_\omega(u)^2\,du\,d\mu(\omega)<\infty.
+\]
+Keep the class threshold fixed. The bound for $\mathcal J$ now holds jointly in the history and the prefix with $E_0$ replacing $E_f$. Indeed the cut profile is jointly measurable by the finite product and the prefix inequalities. Apply the preceding argument for almost every history and use the nonnegative integrable bound to justify the product integral. See \code{class_cut_measurable} and \code{class_history}.
+
+\paragraph{Averaging the fresh letter.}
+For a finite output alphabet take weights $w_y\ge0$ of sum one. For each letter $y$, write $W_y(v)$ for its likelihood ratio at phase $v$, and use the corresponding centered function $W_y-1$ in Section 6. Denote the resulting cost and constant by $\mathcal J_y$ and $U_y$. The real convolution of $F_x$ against $K_i$ with factor $W_y(\e^{V(t)+u}a')-1$ at multiplier $a'$ has square equal to the complex squared modulus in that calculation. Hence
+\[
+ \sum_y w_y\int\!\!\int\mathcal J_y(F_{\omega,x},V_\omega(t))
+ \,dP(x)\,d\mu(\omega)\le \bar U\e^r E_0,
+ \qquad \bar U=\sum_y w_yU_y.
+\]
+This is the iterated integral in \code{fresh_letter_average}. Each letter's bound can use its own constant. Section 9 identifies this integral inside a joint product experiment.
+
+\newpage
+\section*{8\quad A linear estimate for one completed class}
+Use a block $[s,n]$ and the two caps of Section 2. The integer for the masked model in [1] is
+\[
+ R=\left\lceil\max_{s\le j\le n}
+ \bigl(\log P_j-(V(j)-G)_+\bigr)\right\rceil .
+\]
+Let $T$ be the terminal density using only the first cap, restricted to any measurable subset of $\{R=r\}$. A path with a zero factor has zero terminal density and may be assigned any integer. Write $H_j$ for the density using both caps at the fixed integer $r$. For a nonnegative kernel $K$ put
+\[
+ U_j=K*H_j,\qquad Z_j=K*\bigl[H_j(L_{j+1}-1)\bigr],\qquad Y=K*T .
+\]
+Here $L_i$ uses the realized letter. Indices of $Z_j$ run from $s$ to $n-1$.
+
+\begin{theorem}[Linear block cost]
+Use the independent history and reference stream of Section 7. Take $K=K_\omega$ measurable, nonnegative, square integrable and of mass at most one for each history. Assume $0\le L_i\le D_0$ throughout the block, with reference means at most one. Assume joint measurability of the displayed profiles and convolutions. In the product measure $\nu$ of history, Lebesgue coordinate $z$ and reference stream, suppose $\int Z_j^2\,d\nu\le J$ for each $j$. Then the squares are integrable and
+\[
+ \boxed{\displaystyle\int Y^2\,d\nu\le D_0^2 E_0+(n-s)J .}
+\]
+\end{theorem}
+\paragraph{Proof.}
+Every positive path selected at completion meets the online second cap at every prefix. Therefore $0\le T\le H_n$. Rejection is permanent, so $H_{j+1}\le H_j L_{j+1}$. Positivity of convolution gives
+\[
+ 0\le Y\le U_n,\qquad 0\le U_{j+1}\le U_j+Z_j.
+\]
+The first letter gives $U_s\le D_0(K*f)$. Contraction also holds for kernels of mass at most one by the same square inequality as in Section 6. Thus $\int U_s^2\,d\nu\le D_0^2 E_0$. The crude bound $|Z_j|\le (D_0+1)D_0^{j-s+1}(K*f)$ proves integrability of its square before the estimate by $J$ is used.
+
+Resample just letter $j+1$. This preserves the product law and leaves $H_j$ unchanged. At fixed history, $z$ and earlier letters, integration in that letter gives $Z_j$ mean at most zero by Fubini and the reference mean bound. Thus $\int U_j Z_j\,d\nu\le0$ since $U_j\ge0$. The cross term is integrable by Cauchy--Schwarz at each induction step. Squaring the update and integrating now costs at most $J$ per step. The terminal restriction is used only after this iteration. \hfill$\square$
+
+\paragraph{Formal statements.}
+In Lean, the theorem \code{product_block} combines the cross term estimate in \code{class_cancel} with the induction in \code{linear_block}. Without a sign on the cross term, \code{completed_class} gives the weaker bound $(n-s+1)^2\max\{C,J\}$ for a common measure and a supplied bound $C$ on the initial squared integral.
+
+\newpage
+\section*{9\quad An adapted block on two independent streams}
+Let $(A_i)$ be independent real multipliers and $(X_i)$ independent reference letters, the streams independent of each other. Use the multiplier stream as the history variable of Section 8. Say that a function uses the stream through $j$ if two sequences agreeing through $j$ give the same value. We use pointwise versions on the full sequence space.
+
+\begin{theorem}[Adapted class estimate]
+Assume the input, support, kernel, reference mean, boundedness and measurability hypotheses of Sections 7 and 8. Use the following additional structure.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The incoming profile $f$ and charge $B$ use the multipliers through $s$. The scale $V(j)$ and likelihood field $L_j(\cdot,\cdot)$ use them through $j$. The fee $G$ and integer $r$ are fixed.
+\item For $s\le j<n$, the multiplier $A_{j+1}$ has law $\rho_j(x)\ind_{(a,b]}(x)\,dx$. The reference law of $X_{j+1}$ is supported on a finite alphabet with weights $w_{j,y}$. The likelihood is
+\[
+ L_{j+1}(u,y)=W_{j,y}\bigl(\e^{V(j)+u}A_{j+1}\bigr).
+\]
+\item The kernel is $K_{g(A_{n+1})}$ of Section 6. The readout $g$ has measurable fibers, lies in the listed bins almost surely and takes each index $i$ with probability $q_i$.
+\item For all supported letters, the fresh estimate of Theorem 7 holds at every fixed scale for all admissible profiles, with multiplier density $\rho_j$, centered function $W_{j,y}-1$ and constant $U_{j,y}$. Assume $\sum_y w_{j,y}U_{j,y}\le M_*$.
+\end{itemize}
+Then for the terminal restriction of Section 8,
+\[
+ \boxed{\displaystyle\E\|K*T\|_2^2
+ \le \bigl(D_0^2+(n-s)M_*\e^r\bigr)\E\|f\|_2^2 .}
+\]
+\end{theorem}
+\paragraph{Proof.}
+The initial contraction and the crude majorant of Section 8 give square integrability independently of the value sought. Refresh three coordinates by independent copies of their own laws, namely $X_{j+1}$, $A_{j+1}$ and $A_{n+1}$. The multiplier indices differ. On cylinder sets, replacing one coordinate integrates its marginal once and leaves the other factors unchanged. Thus each refresh preserves the product measure. Fubini permits integration over the copies with the original streams fixed.
+
+The hypotheses on the past leave $H_j$ and $V(j)$ unchanged under these replacements. Integrating the refreshed square first in $z$, then in the two multipliers and the letter, gives the weighted fresh integral in Section 7. In particular
+\[
+ \int Z_j^2\,d\nu
+ =\sum_y w_{j,y}\E\,\mathcal J_{j,y}(H_j,V(j))
+ \le M_*\e^r E_0 .
+\]
+Apply Theorem 9. This also covers $s=n$ with no innovation. The formal steps are \code{triple_refresh}, \code{cut_past}, \code{fresh_readout}, \code{stream_identity}, \code{stream_bound} and \code{stream_block}. The local hypothesis is supplied for the interval channel by \code{channel_fresh_bound}. \hfill$\square$
+
+\newpage
+\section*{10\quad Sharpness and a nonzero channel example}
+\paragraph{A sharp control for the recurrence.}
+With uniform measure on $(0,1]$, take
+\[
+ U_k(x)=(k+1)\ind_{\{x\le1/(k+1)\}},\qquad Z_k=U_{k+1}-U_k,\qquad k\ge0 .
+\]
+Then $\E U_k=1$, $\E U_k^2=k+1$ and $\E U_kU_{k+1}=k+1$ by nesting. Consequently
+\[
+ \E U_k Z_k=0,\qquad \E Z_k^2=1,\qquad
+ \E U_m^2=\E U_0^2+\sum_{k=0}^{m-1}\E Z_k^2=1+m.
+\]
+This attains the linear bound in the abstract square recurrence at every horizon. The example is \code{linear_block_sharp}. It leaves open the best constant and growth rate for a fixed coding channel.
+
+\paragraph{Two genuine classes.}
+The following hand calculation checks that the hypotheses of Theorem 10 allow a noisy channel, a moving phase and distinct nonzero terminal classes. Take $s=1$, $n=2$, $G=3$, $B=0$, $\ell=\log 2$ and $f=\ind_{[0,\ell]}$. Use $L_1=1$, $V(1)=2$ and, on the support of a uniform $A_2$ in $[1,2]$, take $V(2)=2+\log A_2$. One may clamp the argument of the logarithm to $[1,2]$ elsewhere. At the next reset give $A_3$ density $1/(x\ell)$ on $[1,2]$ and use one bin covering the support. Then $K=f/\ell$ up to endpoints.
+
+Take a fair reference bit. On the first half of the unit period assign output probabilities $(3/4,1/4)$ and on the second half swap them. Thus $L_2$ at phase $\e^{2+u}A_2$ takes values $3/2$ and $1/2$. Each has conditional probability $1/2$ at every coordinate $u$ when the multipliers are fixed. The original budget constraint is slack at both dates since $2-2^{1/3}>\log(3/2)$. Both clipped scale costs vanish. The first score is zero, so the maximum rounds to $1$ at high likelihood and to $0$ at low likelihood.
+
+\paragraph{Quantitative check.}
+Write $T_1,T_0$ for the full two restrictions. Pointwise in $u$ their means are $3f/4$ and $f/4$. The convolution $K*f$ is a triangle of base $2\ell$ and height one, with squared norm $2\ell/3$. Jensen's inequality gives lower bounds using the two means. Contraction gives upper bounds from $\E\|T_i\|_2^2$. In particular
+\[
+ \frac{3\ell}{8}\le \E\|K*T_1\|_2^2\le\frac{9\ell}{8},
+ \qquad
+ \frac{\ell}{24}\le \E\|K*T_0\|_2^2\le\frac{\ell}{8}.
+\]
+\paragraph{An exact symmetry.}
+Flipping the bit exchanges the high and low regions simultaneously at every coordinate. For the same multiplier, $T_1(u,y)=3T_0(u,1-y)$. Fairness therefore gives the additional identity
+\[
+ \E\|K*T_1\|_2^2=9\,\E\|K*T_0\|_2^2.
+\]
+Using the same bit across the whole profile matters here. The companion script integrates the piecewise linear convolutions segment by segment and averages over $8{,}192$ multiplier midpoints. It gives approximately $0.26029506$ and $0.02892167$, respectively. These numerical values serve as checks. The identities above follow from the analytic calculation. The example concerns a single block.
+
+\newpage
+\section*{11\quad From the block to the manuscript}
+\small
+\paragraph{How the charge enters.}
+The estimate of Theorem 10 is at most $\bigl(D_0^2+(n-s)M_*\bigr)\e^{r_+}E_0$ for $M_*\ge0$. This gives the positive part after rounding used in the masked argument of [1]. The older full-observation argument subtracts $V(j)$ in its integer and adds the reset fee later. These are different rules. The linear factor concerns accumulation of individual innovations. The support constant in $M_*$ can depend on the horizon.
+
+\paragraph{Identifying a posterior kernel.}
+The readout law in Theorem 10 specifies bin probabilities. Equal-mass bins can be interchanged without changing that law. To identify the actual posterior, suppose in addition that $A_{n+1}$ has density $\psi$ on $[a,b]$ and that $g^{-1}(i)=B_i$ up to this law's null sets. For a bounded Borel test $\phi$, substitution gives
+\[
+ \E[\ind_{\{g(A_{n+1})=i\}}\phi(\log A_{n+1})]
+ =\int_{B_i}\phi(\log x)\psi(x)\,dx
+ =q_i\int\phi(u)K_i(u)\,du .
+\]
+The application lemma \code{posterior_bin} proves the second equality, including integrability and the case $q_i=0$. With actual fibers and a density for the multiplier law, \code{report_average} also identifies the conditional integral used below.
+
+\paragraph{Earlier letters.}
+An incoming class in [1] can use reference letters preceding $s$. For each fixed earlier word $w$, one can apply Theorem 10 to the corresponding functions of the multiplier stream, provided the hypotheses hold for that word. For two independent reference streams $w,y$, splice the letters of $w$ before $s$ to those of $y$ from $s$ on. Each cylinder probability factors into its two disjoint index sets. Hence the spliced word has the original law. The lemmas \code{splice_preserves} and \code{integrate_history} justify this step and the integration of a measurable nonnegative cost with integrable conditional bounds. This requires the incoming and terminal functions to represent the same class histories before and after freezing $w$. A version defined by checking the validity of any future multiplier can violate the past dependence even if it differs only on a null set. Guards on a prefix may use only that prefix.
+
+\paragraph{The chain.}
+Index consecutive nonempty blocks $[s_i,n_i]$ by $i\ge0$ with $s_{i+1}=n_i+1$. Use Theorem 10 on the same two independent streams for every block, allowing the input to use letters strictly before $s_i$. The alphabet is countable with measurable singletons. The initial input has finite expected energy $E_*$. Each incoming profile is jointly measurable, nonnegative and square integrable in the hidden coordinate, with support in $[-R_i,R_i]$. If the next kernel has support in $[-c_i,c_i]$, take $R_{i+1}=R_i+c_i$. Use the stated support and past dependence pointwise, including on sequences of probability zero.
+
+For an integer word $w=(r_0,\ldots,r_{i-1})$, put
+\[
+ B_w=\sum_{j<i}(r_j)_+,\qquad
+ P_j=D_{0,j}^2+(n_j-s_j)M_{*,j}.
+\]
+Starting from the common input, form $f_{wr}$ by taking the retained terminal restriction of $f_w$ in block $i$ at integer $r$ and convolving it with the next kernel. This preserves measurability, support and the required dependence on earlier observations. In particular the last letter of a completed block is in the past at the next start. The files \code{FilterAdvance} and \code{FilterIteration} implement this recursion and apply the splice argument at each stage.
+
+\newpage\normalsize
+\section*{12\quad Cancellation over complete histories}
+Let $S_j$ be a finite set containing every possible signed terminal integer of block $j$. This is a deterministic cover. Bounded log likelihoods on nonzero letters, the formal convention $\log 0=0$ on killed paths, and a uniform bound on the visible scale give such sets by bounding each prefix sum before rounding. A cover on the entire sequence space requires suitable versions of these functions off the support of the law.
+
+Write $F_{w,t}$ for the density from $f_w$ at $s_i\le t\le n_i$ after imposing the budget constraints up to $t$, without a terminal integer constraint for block $i$. In detail the product through every $v\in[s_i,t]$ must be at most $\exp(V(v)-B_w-v^{1/3})$. Let $F_t=\sum_w F_{w,t}$. Histories outside $\prod_{j<i}S_j$ give zero by induction. Put $N_i=\prod_{j<i}|S_j|$.
+
+\begin{theorem}[Energy of the sum]
+Under the chain hypotheses of Section 11,
+\[
+ \E\|f_w\|_2^2\le \e^{B_w} E_*\prod_{j<i}P_j,\qquad
+ \E\!\left[\e^{-V(t)}\|F_t\|_2^2\right]
+ \le N_i^2\e^{-t^{1/3}} E_*\prod_{j<i}P_j .
+\]
+\end{theorem}
+\begin{proof}
+For a fixed extension $wr$, the spliced version of Theorem 10 gives the factor $P_i\e^{r_+}$. Induction proves the first inequality. In the current block bound one copy of the likelihood product by the last budget cap, and integrate the other under the uncut reference law with the earlier word fixed. Since each reference mean is at most one,
+\[
+ \E\!\left[\e^{-V(t)}\|F_{w,t}\|_2^2\right]
+ \le \e^{-B_w-t^{1/3}}\E\|f_w\|_2^2
+ \le \e^{-t^{1/3}}E_*\prod_{j<i}P_j .
+\]
+Cauchy--Schwarz costs a factor $N_i$ and summing the bounds costs another. This allows complete overlap after convolution. The formal statements are \code{profile_bound} and \code{total_bound}.
+\end{proof}
+
+\paragraph{A common envelope.}
+Put $\lambda_t=\log(2+t)$. Suppose $i\le K\lambda_t$ and both $|S_j|$ and $P_j$ are bounded by $\exp(K\lambda_t)$ for $j<i$, with $K\ge0$. Then
+\[
+ \E[\e^{-V(t)}\|F_t\|_2^2]
+ \le E_*\exp\!\left(-t^{1/3}+3K^2\lambda_t^2\right).
+\]
+This is \code{total_decay}. The envelope applies to completed blocks. In particular the possibly remote end of the current block does not enter its history count.
+
+\newpage
+\section*{13\quad Identifying the change before rejection}
+Write $f=F_t$, $s=V(t)$, $x=A_{t+1}$, $y=X_{t+1}$. Set
+\[
+ R_y(v)=\int f(u)\bigl[W_y(\e^{s+u}v)-1\bigr]\,du .
+\]
+Assume a jointly measurable likelihood with $|W_y-1|\le B$. The fresh multiplier has a density on $(a,b]$, $a>0$. For almost every fresh letter assume the oscillatory bound of Section 5 in its log-coordinate form
+\[
+ \E_v |R_y(v)|^2\le D_t\e^{R_i}\e^{-s}\|f\|_2^2
+\]
+for every admissible fixed input and scale. The formal hypothesis \code{OscillationBound} includes the corresponding integrability requirements. Use a fresh independent pair $(x,y)$.
+
+\begin{theorem}[Matched mass change]
+For $t<n_i$ use the likelihood of Theorem 10. At $t=n_i$ let the readout be a finite measurable partition of the multiplier space. Use the conditional log density $K_{g(x)}$ on the actual fiber, with zero kernel in null bins, and require the next block's first likelihood at $z$ to equal $W_y(\e^{s+z})$. Let $\Delta_t$ be the mass after this transition and likelihood but before the new cap, less $\int f$. Almost surely,
+\[
+ \Delta_t=\begin{cases}
+ R_y(x),& t<n_i,\\
+ \E_v[R_y(v)\mid g(v)=g(x)],&t=n_i .
+ \end{cases}
+ \qquad
+ \E\Delta_t^2\le D_t\e^{R_i}\E[\e^{-s}\|f\|_2^2].
+\]
+\end{theorem}
+\begin{proof}
+The compact support and square estimate give integrable profiles almost surely. The interior identity follows by linearity. In a bin of positive probability, put $K=K_{g(x)}$. The conditional response is
+\[
+ \iint f(u)\bigl[W_y(\e^{s+u+v})-1\bigr]K(v)\,du\,dv
+ =\int(K*f)(z)\bigl[W_y(\e^{s+z})-1\bigr]\,dz.
+\]
+The absolute integral is at most $B\|f\|_1\|K\|_1$. The change of variables $z=u+v$ and $\int K=1$ give the claim. At a null bin the centered integral vanishes but the literal mass difference can be $-\int f$. Finitely many such bins are avoided almost surely.
+
+The raw density and visible scale use coordinates only through $t$. Refreshing the next pair therefore preserves them and the law of the record. Conditional averaging over the bin contracts the square integral by Jensen. Integrate the fresh estimate over the past. See \code{reset_identity}, \code{innovation_square} and \code{mass_identification}.
+\end{proof}
+
+\paragraph{Why matching matters.}
+A test with $W_y\equiv1$ gives zero for every input. It cannot certify the mass change of a different likelihood. The predicate \code{Matches} ties the tested response to the actual functions of the chain at the update being estimated.
+
+\paragraph{One fiber without division.}
+For an actual fiber $E$, multiplier law $m$, the corresponding kernel $K_E$, integrable $f$ and bounded measurable $H$, \code{fiber_update} proves
+\[
+ \int_E\!\int f(u)H(u+\log v)\,du\,dm(v)
+ =m(E)\int (K_E*f)(z)H(z)\,dz .
+\]
+This identity includes null fibers and arbitrary bounded tests. Sections 16 and 17 identify tests that allow iteration.
+
+\newpage
+\section*{14\quad A bound uniform over suffixes}
+Assume the common envelope in Section 12 and
+\[
+ 3K^2\le C,\qquad D_t\e^{R_i} E_*\le C^2\e^{C\lambda_t^2}.
+\]
+The two estimates and Cauchy--Schwarz imply
+\[
+ \E|\Delta_t|\le b_C(t):=C\exp(-t^{1/3}/2+C\lambda_t^2).
+\]
+The series converges by comparison with an inverse square. When indexing by the date of the new letter one can use $b_C(t)\le b_{\e C}(t+1)$ since $(t+1)^{1/3}\le t^{1/3}+1$. See \code{delta_bound}.
+
+\begin{corollary}[Uniform restarts]
+For chains with start dates $k_m\to\infty$, assume the preceding hypotheses with the same $C$ at every restart. If the first update has expected absolute change $\alpha_m\to0$, then
+\[
+ \alpha_m+\sum_{j\ge0}\E|\Delta^{(m)}_{k_m+j}|\longrightarrow0 .
+\]
+\end{corollary}
+This follows by the tail bound $\sum_{t\ge k_m} b_C(t)$, as formalized in \code{restart_limit}. Separate summability for each $m$ would allow a unit mass concentrated at $k_m$.
+
+\paragraph{First observation at a retained reset.}
+Take a pre-reset density $f$ of mass one and support $[-R,R]$, a past scale $s$, and an independent new multiplier and letter. With $D$ the fresh constant and $B$ the bound on $|W_y-1|$, write $\Delta_{\rm in}$ for the mass of the convolved profile multiplied by the first likelihood, less one. For any real $L$,
+\[
+ \E|\Delta_{\rm in}|
+ \le \e^{-L/2}(1+D\e^R\E\|f\|_2^2)+B\Prb(s<L).
+\]
+Indeed on $s\ge L$ put $e_0=\e^{-L/2}$. Apply $e_0|z|\le e_0^2+z^2$ to the change and integrate conditionally using the fresh bound. On $s<L$ use $|\Delta_{\rm in}|\le B$ almost surely. This is \code{first_delta_bound}. Taking $L$ proportional to the start date suffices when the prefactor grows polynomially, $B$ is uniform and the exceptional probability tends to zero. The input here precedes the reset. The input to Section 11 already includes its convolution. The lemma \code{opening_bound} transfers this estimate to the chain if replacing the first multiplier and letter by any fresh pair gives exactly the convolution of the fixed pre-reset profile with that pair's log kernel and the stated first likelihood. These identities are hypotheses. To prove the transfer, refresh the pair and use preservation of the reference law.
+
+\paragraph{Scope of the conclusion.}
+The estimate concerns the mass of the profile sum. The argument takes the absolute value after adding the histories. All statements concern the specified reference probability and local hypotheses. Constructing those data for the original observation law requires additional work.
+
+\newpage
+\section*{15\quad Comparison on the reference space}
+Let $P$ be the law of the two independent streams, $k=s_0$ the first date, and $H_0=1$. For $j\ge0$, let $H_{j+1}=\int F_{k+j}$, $Z_{j+1}=\Delta_{k+j}$ and put
+\[
+ Z_0=\int f_{\varnothing}(u)L_k(u,X_k)\,du-1 .
+\]
+Here $f_{\varnothing}$ includes the first reset. Suppose the matched update hypotheses and common envelope hold, and $Z_0$ is integrable under $P$. This is the setting of \code{Budget} with an integrable opening change.
+
+\begin{theorem}[Retained event comparison]
+Let $\mu$ be a probability on a possibly different space, with observation $W$, and let $R$ be the corresponding observation on the reference space. Fix an event $E$, horizon $N$, survival set $S$ and exceptional event $D$ containing $S^c$. Assume the retained law identity for this event,
+\[
+ \mu(W^{-1}E\cap S)=\int_{R^{-1}E} H_N\,dP .
+\]
+Then
+\[
+ \mu(W^{-1}E)\le P(R^{-1}E)+\mu(D)
+       +\E_P|Z_0|+\sum_{t\ge k} b_C(t).
+\]
+\end{theorem}
+\begin{proof}
+At a completion every extended word has a unique parent and last integer. For each parent exactly one last integer selects any given coordinate. Sum the selected densities before convolving, using integrability of each kernel product. This gives the pointwise identity
+\[
+ \sum_{w'\in\prod_{j\le i}S_j} f_{w'}(z)
+ = (K_{i+1}*F_{n_i})(z),
+\]
+where $K_{i+1}$ denotes the kernel entering block $i+1$. This step is \code{total_transition}. At a reset the first cap can only reduce the resulting density times the next likelihood. At an interior date the earlier caps are nested. Integration gives $0\le H_j$ and $H_{j+1}\le H_j+Z_j$ at all dates, including the first. The formal recursion uses the unique block containing each date.
+
+The upper bound $H_{j+1}\le H_j+|Z_j|$ gives integrability by induction. Integrate it on $R^{-1}E$, sum and use Section 14. The discarded part contributes at most $\mu(D)$. See \code{retained_recursion}, \code{record_bound} and \code{observable_comparison}.
+\end{proof}
+
+The proof needs the retained law identity for the event being tested. It permits hidden coordinates on the reference space and avoids constructing observable versions of the individual changes $Z_j$.
+
+\newpage
+\section*{16\quad A probability law for the filter}
+We now derive the retained identity in Section 15 for a class of experiments. Write $x$ for the multiplier stream with product law $P_X$ and $y$ for the letter stream with reference law $P_Y=\bigotimes_j q_j$. Keep the chain, cover and matched estimates of Sections 11--15. Impose these additional conditions.
+
+\paragraph{Seed and channel.}
+The initial profile is $g(x,u)$, independent of $y$, with mass at most one everywhere and mass one for $P_X$-almost every $x$. It has the support, energy and past dependence of Section 11. For every block $i$ and date $j$ in that block assume
+\[
+ \int L_i(x,v,j,a)\,dq_j(a)=1\qquad\text{for all }x,v.
+\]
+This equality strengthens the earlier one-sided condition. Given $x$, draw $u$ with density $g(x,\cdot)$ and put
+\[
+ u_0=u,\qquad u_{i+1}=u_i+\log x_{n_i+1}.
+\]
+Conditional on $(x,u)$ draw independent letters with laws $L_i(x,u_i,j,\cdot)\,q_j$ inside the blocks and $q_j$ before $s_0$. This defines a probability $\mathcal P$ on $((x,u),y)$. Measurability of the product kernel follows by testing cylinders. Its multiplier marginal is $P_X$, since the conditional letter law has total mass one and the seed has unit mass almost surely.
+
+\paragraph{Reports.}
+At reset $n_i+1$ use a finite measurable readout $\rho_i$ with the multiplier density and log kernel on its actual fibers as in Section 13. A null report gives zero density. At fixed hidden argument, changing that multiplier within its fiber must leave all later $V_j$ and $L_j$ unchanged. The argument itself can change through the recursion for $u_j$. A measurable side variable $f(x)$ must also be invariant under each such replacement.
+
+\paragraph{A one-step identity.}
+Let $F(x,y,u)$ be a nonnegative profile before a reset, independent of the fresh multiplier $v$ at that date, with uniformly bounded mass. A bounded measurable test $H(x,y,z)$ may use the report but must be invariant under changes of $v$ within each fiber. With $P=P_X\otimes P_Y$ and $K$ the selected kernel,
+\[
+ \E_P\int(K*F)(z)H(x,y,z)\,dz
+ =\E_P\int F(u)H(x,y,u+\log v)\,du .
+\]
+Refresh $v$, partition its law by the readout, and apply the fiber formula of Section 13 on each piece. The test is fixed on that piece at fixed $z$. The mass bound and bounded test justify Fubini. This proves \code{pair_reset}. In a fixed finite class history the one-letter bounds supply the required mass bound. Pulling a test back by a later translation preserves its invariance at earlier reset coordinates.
+
+\newpage
+\section*{17\quad Identification of the retained law}
+Put $\ell_{i,j}=\log L_i(x,u_i,j,y_j)$ and $A_i(t)=\sum_{j=s_i}^t\ell_{i,j}$. Along the translated trajectory define
+\[
+ r_i=\left\lceil\max_{s_i\le t\le n_i}
+ \{A_i(t)-(V_i(x,t)-G_i)_+\}\right\rceil,
+ \qquad B_i=\sum_{j<i}(r_j)_+ .
+\]
+For $s_i\le t\le n_i$, let $S_t$ require
+\[
+ B_j + A_j(v)-V_j(x,v)\le -v^{1/3}
+\]
+at all prefixes $v$ of all completed blocks $j<i$ and up to $t$ in block $i$. Write $D_t$ for the product of the actual likelihoods from $s_0$ through $t$.
+
+\begin{theorem}[Retained marginal]
+For every measurable event $E$ of $(f(x),y_{s_0},\ldots,y_t)$,
+\[
+ \mathcal P(E\cap S_t)
+  =\E_P\left[\ind_E\int g(x,u)D_t\ind_{S_t}\,du\right]
+  =\E_P\left[\ind_E\int F_t(z)\,dz\right].
+\]
+Here $F_t$ is the sum of the recursive profiles of Section 12.
+\end{theorem}
+\begin{proof}
+First fix $(x,u)$. Integrating out unused letter coordinates reduces the product kernel to a finite product. Multiplication by its likelihood gives the first equality, including dates with zero reference masses. The current test uses no later letters.
+
+For the second equality fix a history of completed integers. Move its last convolution onto the test using Section 16. The event and future factors are invariant on the relevant fiber when the hidden argument is held fixed. Repeat in reverse order. Each step restores the actual translation in a likelihood, class selection or prefix constraint. The resulting integrand is the product through $t$ with the fixed history's indicators, times the seed density.
+
+At each $(x,u,y)$ exactly one completed word selects the realized integers, and the cover contains it. Sum over the finite word set. On positive products the prefix product conditions are precisely the logarithmic inequalities above. If a likelihood is zero the weighted contribution is zero. This last argument is essential because Lean assigns the value zero to the logarithm of zero. We obtain the identity of integrals without asserting equality of the two unweighted survival events on those paths.
+\end{proof}
+
+The formal proof goes through \code{retained_identity}, \code{seed_identity} and \code{live_event}. It uses finite-dimensional likelihoods throughout. The construction requires no density of the infinite conditional letter product relative to $P_Y$.
+
+\newpage
+\section*{18\quad Restarting a hidden trajectory}
+Use a family indexed by $m\ge0$. Chain $m$ starts at $s_m$ of chain zero and uses blocks $m+i$ with the same dates, visible scales, likelihoods and fees. It has its own reports satisfying Section 16. All chains have matched bounds with a common $C$. Write $\mathcal P_m$ for their probabilities. Assume the seeds satisfy the uncut recursion
+\[
+ g_{m+1}(x,\cdot)=K_{m+1}(x,\cdot)*g_m(x,\cdot),
+\]
+where $K_{m+1}$ is the original kernel at $n_m+1$. No likelihood or survival indicator appears here. The equality includes the specified versions on null reports.
+
+\begin{theorem}[Transport through hidden resets]
+Suppose $H$ is a measurable event of $((x,v),y)$, independent of letters before $s_m$ in the sense of pointwise invariance. For each skipped reset $j<m$ assume it is invariant under changes of $x_{n_j+1}$ within the original fiber at fixed $(v,y)$. Then
+\[
+ \mathcal P_m(H)=\mathcal P_0\{((x,u_m),y)\in H\}.
+\]
+\end{theorem}
+\begin{proof}
+For each $(x,v)$ integrate the event under the conditional letter product of chain $m$. This defines a measurable test in $[0,1]$. It is invariant on earlier fibers because later likelihoods at fixed arguments and all subsequent translations have this property. Apply Section 16 successively to the $m$ uncut convolutions. This replaces the restarted argument by $u_m$. From that argument onward the coordinates of both trajectories agree. So do the one-letter laws from $s_m$ onward. Equality on cylinders gives equality of the suffix products. Every measurable event invariant under prefix replacements is a suffix preimage, as one sees by filling in a fixed prefix. The assertion follows even for tests of infinitely many letters.
+\end{proof}
+
+\paragraph{Two uses.}
+The result applies to any event of the side variable and the suffix if the side condition holds for all chains. It also applies to rejection at any time in chain $m$. Removing the skipped charges can only decrease each subsequent $B_i$, while each local maximum defining $r_i$ is preserved. Thus
+\[
+ \mathcal P_m(\text{ever rejected})
+ \le \mathcal P_0(\text{some full-history block }j\ge m
+                     \text{ fails a prefix constraint}).
+\]
+The right side tends to zero if almost surely all sufficiently late blocks pass every prefix constraint. This uses continuity from above. See \code{event_shift}, \code{projected_shift}, \code{move_rejected_subset} and \code{loss_limit}.
+
+\paragraph{Control.}
+For a single bin take independent $u,\log x$ uniform on $[0,1]$. The event $v\le\log x$ has probability zero for $v=u+\log x$ and $1/6$ after replacing the hidden increment in $v$ by an independent copy. This test reads the exact hidden value and violates fiber invariance.
+
+\newpage
+\section*{19\quad Absolute continuity under eventual safety}
+Let $f$ satisfy the side condition of Section 16, with law $\nu$ under $P_X$. Let $Q$ be a Markov kernel for letters given that side variable and $T=\nu\otimes Q$. Write $d_k$ for deletion of the first $k$ letters, keeping the side unchanged. For a fixed $n$ assume
+\[
+ (d_n)_*T=(d_n)_*\LL_{\mathcal P_0}(f(x),y),\qquad
+ T\{\forall j,\ q_j(\{y_j\})>0\}=1 .
+\]
+The equality concerns the joint law. Matching the two marginals separately would permit arbitrary dependence.
+
+\begin{theorem}[One projected suffix]
+Under Sections 16--18 assume all sufficiently late original blocks pass every prefix constraint $\mathcal P_0$-almost surely, and $V_m(x,n_m)\ge n_m^{1/3}$ eventually $P_X$-almost surely. At each original endpoint $n_m$, require a matched test as in Section 13 with a common bound $B$ on $|W_y-1|$ and
+\[
+ D_{n_m}\exp(R^{(m)}_0)\,E_*
+     \le C^2\exp(C\log^2(2+n_m)).
+\]
+Here $D_{n_m}$ is the oscillation constant, $R^{(m)}_0$ the support radius of $g_m$, and $E_*$ the initial energy of $g_0$. Then $T\ll\nu\otimes P_Y$. For $\nu$-almost every $b$, $Q_b\ll P_Y$ and the completed letter tail under $Q_b$ is trivial.
+\end{theorem}
+\begin{proof}
+Uncut seed convolution contracts the expected square norm, so the energy of each $g_m$ is at most $E_*$. Apply the opening estimate of Section 14 at $n_m+1$ with $L=n_m^{1/3}$. The first term is bounded by
+\[
+ \exp(-n_m^{1/3}/2)\big[1+C^2\exp(C\log^2(2+n_m))\big]\longrightarrow0 .
+\]
+The second term tends to zero by eventual growth. Null reports are harmless since the seed mass bound holds everywhere and normalization holds almost surely. Thus $\alpha_m\to0$. Combine Sections 15, 17 and 18. At every sufficiently late $m$, for each event $E$ of the side and finitely many letters,
+\[
+ (d_{s_m})_*T(E)\le (d_{s_m})_*(\nu\otimes P_Y)(E)
+ +\mathcal P_m(\text{ever rejected})+\alpha_m+\sum_{t\ge s_m}b_C(t).
+\]
+The error vanishes uniformly. Approximation in the sum of the two measures extends this inequality to all measurable tests at each such $m$.
+
+Intersect a reference-null event with the legal-letter set and saturate it under finite changes of letters. The saturation stays null by countability and positivity of the replaced legal prefixes. It is measurable from the side and each suffix. The estimate gives it zero $T$-mass. This proves joint domination. Disintegrate and apply the independent tail law to a common tail representative obtained by taking a limsup of the completed representatives. See \code{suffix_absolute_continuity}.
+\end{proof}
+
+\newpage
+\section*{20\quad From the Gaussian series to the filter}
+The companion project [3] uses a reset schedule $r$ with start dates $s_i^r$, fees $g(j)$ and threshold parameter $\delta$. Put $N_i^r=s_{i+1}^r-1$. On a coupling space let
+\[
+ F(t)=\sum_{1\le j\le t,\ j\in O}L_j,\qquad S(t)=\sum_{1\le j\le t} U_j .
+\]
+Here $L_j$ is information on the observed dates $O$ and $U_j$ a log multiplier. To distinguish notation, the channel likelihood with four arguments is still written $L_i(x,u,j,a)$.
+
+\begin{theorem}[Conditional Gaussian implication]
+Assume the experiment, side, matched bounds and single suffix hypotheses of Section 19. Replace its eventual safety and scale growth assumptions by the following data.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Use the independent standard Gaussian array and the two endpoint couplings of [3] for copies $L',U'$ with respective parameters $(I,\sqrt v)$ on $O$ and $(\chi,\sigma)$ on all dates, $\sigma>0$. Outside events of summable probabilities, $L_j=L'_j$ and $|U_j-U'_j|\le j^{-2}$ for $j\ge1$.
+\item For $M,\gamma\ge0$, let $L_j\le M$ on observed positive dates almost surely, $g(j)\le\gamma j$, $\gamma<\chi$ and $4\delta(1+\chi+M)<\chi-\gamma$. Assume the series of Gaussian test probabilities \code{maskedMass} in [3] is summable.
+\item On that space realize the entire original experiment with law $\mathcal P_0$. For some fixed $o\ge0$, block $i$ has dates $[s_{o+i}^r,N_{o+i}^r]$ and fee $g(N_{o+i}^r+1)$. Almost surely at every such prefix $t$,
+\[
+ A_i(t)=F(t)-F(s_{o+i}^r-1),\quad V_i(x,t)=V(t),
+ \qquad |V(t)-S(t)|\le D\log(2+t)
+\]
+with one finite random $D\ge0$ and the last bound for all dates.
+\end{itemize}
+Then the conclusions of Section 19 hold.
+\end{theorem}
+\begin{proof}
+By \code{copied_filter_and_tickets} of [3], the full calendar with visible scale $V$ eventually passes the rounded prefix tests. The rounded gain at $o+i$ agrees exactly with $(r_i)_+$ by the score and fee identities. The omitted initial charges are nonnegative. This proves eventual safety after the offset. By \code{visible_copy_scale} and the logarithmic error, $V(t)/t\to\chi>0$, giving the required growth. The terminal visible scales use only $x$, whose marginal is $P_X$. Transfer both almost sure assertions through the realization and apply Section 19. The Lean theorem is \code{gaussian_absolute_continuity}.
+\end{proof}
+
+\newpage
+\section*{21\quad A version on the thinned calendar}
+Let $J$ be the range of the retained starts produced by \code{sparseResets} in [3]. This is a specific thinning, distinct from merely dropping an initial segment. Its Gaussian series is a reindexing of the original series and for a deterministic $K$,
+\[
+ |J\cap[1,t]|\le K\log(2+t).
+\]
+For a bound $H\ge0$ use the following version on the entire multiplier space:
+\[
+ V(x,t)=\sum_{\substack{1\le j\le t\\ j\notin J}}
+ \max\{-H,\min\{H,\log x_j\}\}.
+\]
+It uses only revealed coordinates through $t$. Its magnitude is at most $Ht$. If the log likelihoods have magnitude at most $L$ with the killed-path convention and the fees are nonnegative, a deterministic class cover is $[-N_i,N_i]\cap\mathbb Z$ with
+\[
+ N_i=\left\lceil(n_i+1)L+n_i H\right\rceil .
+\]
+Its size is bounded by $(2L+2H+3)(2+n_i)$. Without the extension, even dummy letters and a single arbitrarily large earlier log multiplier could force a terminal integer arbitrarily far below zero. The raw fresh multiplier still appears in the interior formula of Section 13.
+
+\begin{corollary}[Local score assumptions]
+Use Section 20 with the original summability test and the chain indexed by the thinned starts after a fixed offset. Use their corresponding fees and the visible function above. Suppose $|U_j|\le H$ and $\log x_j=U_j$ at revealed dates, with the bound on $U_j$ holding also at hidden dates. Require the true log likelihood to equal $L_j$ at retained observed letters and zero at masked letters, almost surely throughout the chain. Then the conclusions of Section 19 follow.
+\end{corollary}
+\begin{proof}
+The omitted terms give $|V(x,t)-S(t)|\le HK\log(2+t)$. Summing the letter identities gives the exact prefix increments. Apply \code{thinning_iff} and Section 20. See \code{thinned_absolute_continuity}. The separate cover results are \code{cover_visible}, \code{range_linear} and \code{range_polynomial}.
+\end{proof}
+
+\newpage
+\section*{22\quad Smoothing a possibly atomic initial law}
+\small\setlength{\parskip}{2pt}
+At the first retained date $s$ let $X_s$ have the multiplier distribution of Section 16, supported on $[a,b]$ with $0<a\le b$ and bounded density $\psi$. Use the actual finite readout with every value assigned to an indexed fiber, including values outside the support. Let $\mu$ be any probability carried by $[-R,R]$. It can be the distribution of an initial log point, including a point mass. For each $x$ put
+\[
+ g(x,z)=\int K_{\rho(x_s)}(z-u)\,d\mu(u),\qquad
+ c=\max\{|\log a|,|\log b|\}.
+\]
+Here $K_i$ is the conditional log density on the fiber $i$, with the zero convention at null reports.
+
+\begin{proposition}[First incoming profile]
+The function $g$ is jointly measurable, nonnegative and supported in the hidden coordinate on $[-R-c,R+c]$. Its mass is at most one everywhere and one almost surely. Used independently of the letters, it defines an incoming profile at date $s$ of finite expected energy.
+\end{proposition}
+\begin{proof}
+The finite sum over fibers gives a measurable selected kernel. Composing with subtraction and integrating over the initial law proves joint measurability. A shift by any $u\in[-R,R]$ preserves the asserted support bound. Translation invariance and Fubini show that the total mass of $g(x,\cdot)$ is the mass of the selected kernel, and a report of zero probability is almost surely avoided.
+
+If $\psi\le M$ pointwise then the unconditional log density is bounded by $bM$. Apply Section 1 to each fiber. Each squared norm is finite, even though no uniform positive lower bound for the nonzero bin probabilities was assumed. At this one date their finite sum is an upper bound on the energy of any selected kernel. Convolution against $\mu$ contracts the square integral, so
+\[
+  \int g(x,z)^2\,dz\ \le\ \|K_{\rho(x_s)}\|_2^2
+  \ \le\ \sum_i\|K_i\|_2^2<\infty.
+\]
+Integrate over the multiplier and reference letter laws. Dependence only on $x_s$ gives the required past dependence. See \code{smooth_mass}, \code{smooth_finite} and \code{first_seed} in the seed application.
+\end{proof}
+For a bounded measurable test $h$, fiber $E=\{\rho=i\}$ and multiplier law $m$, the lemma \code{first_fiber} gives the unnormalized identity
+\[
+ \int_E\!\int h(u+\log v)\,d\mu(u)\,dm(v)
+ =m(E)\int h(z)\,(K_i*\mu)(z)\,dz .
+\]
+Indeed apply Section 11 to $w\mapsto\int h(u+w)\,d\mu(u)$ and use Fubini. This also covers null fibers. It requires the product law of the initial point and reset.
+
+
+\paragraph{Index convention.}
+The multiplier at $s$ enters this initial density. Its report must not be treated as a new kernel at the end of block zero. The next convolution uses $x_{n_0+1}$. The physical application starts this construction at the first retained reset. A later start needs a separate treatment of the earlier hidden increments and their reports.
+
+\newpage\normalsize
+\section*{23\quad Transfer from an independent initial point}
+Write $s=s_0$. There are two ways to sample the initial coordinate. In the smoothed experiment $\mathcal P_0$, first draw $x$ and then sample a coordinate with the conditional density $g(x,\cdot)$ of Section 22. In the direct experiment $\mathcal R$, draw $x\sim P_X$ and $w\sim\mu$ independently, and take the initial coordinate $u=w+\log x_s$. In both cases use the same conditional letter product from Section 16. Before $s$ it uses reference letters.
+
+Assume that replacing $x_s$ by another value with the same first report leaves all block likelihoods and visible scales unchanged at fixed hidden argument. Impose the same invariance on $f$. As in Section 18 these conditions are pointwise. They specify what the observer can read at a fixed state, while the state in the direct sampling rule still contains the actual first increment.
+
+\begin{theorem}[First report]
+If the measurable event $E$ of $((x,u),y)$ is invariant under the same replacements at fixed $(u,y)$, then
+\[
+ \mathcal P_0(E)=\mathcal R(E).
+\]
+In particular the two projected laws of $(f(x),y)$ agree. Eventual safety has the same probability in the two experiments.
+\end{theorem}
+\begin{proof}
+For fixed $(x,u)$ integrate $\ind_E$ against the entire conditional letter product to obtain a measurable test $H(x,u)$ bounded by one. All subsequent translations use multiplier dates strictly greater than $s$. Within a first fiber, the likelihood assumption therefore gives identical conditional letter products at each fixed $u$. The test is constant on that fiber at fixed $u$.
+
+Refresh $x_s$ by its independent law. For each value of the other multipliers, split the integral over the finitely many fibers. On each nonempty fiber fix one representative and apply \code{first_fiber} to the corresponding test. The two integrals agree there, including when the fiber has zero mass. Summation and integration over the other coordinates prove the first assertion.
+
+Events of the projected variables have the required invariance. For eventual safety, at fixed $(u,y)$ both the translated coordinates and the block data are invariant. All the realized charges and every prefix comparison agree. The resulting countable combinations of measurable events are measurable. See \code{first_event}, \code{first_project}, \code{first_ae} and \code{first_safe}.
+\end{proof}
+The example of Section 18 prevents extending this equality to arbitrary events of the full latent record. In particular it would be incorrect to identify the conditional laws at fixed exact $x_s$.
+
+\newpage
+\section*{24\quad Direct comparison and finite changes}
+\begin{theorem}[Direct experiment on the thinned schedule]
+Use the hypotheses of Section 21 with the initial seed and invariances of Sections 22--23. Take the coupling realization to have law $\mathcal R$. The target is now the projection $T=\LL_{\mathcal R}(f(x),y)$ itself. No target kernel, legal-support condition or projected suffix identity is required as additional input. Then
+\[
+ T\ll \nu\otimes P_Y,\qquad T=\nu\otimes Q
+\]
+for a conditional probability kernel $Q$. For $\nu$-almost every $b$, $Q_b\ll P_Y$, the completed tail is trivial and
+\[
+ \sup_{E}\left|Q_b\{y_{\ge n}\in E\}-P_Y\{y_{\ge n}\in E\}\right|
+ \longrightarrow 0 ,
+\]
+with the supremum over measurable events of the suffix.
+\end{theorem}
+\begin{proof}
+The score and scale calculation of Sections 20--21 now takes place under $\mathcal R$. Section 23 transfers eventual safety. The visible growth condition follows from the identical multiplier marginals. The letter space is standard Borel since it is a countable product of nonempty countable discrete spaces. Disintegrate $T$ with its actual first marginal $\nu$ and invoke the projected equality in Section 23. Each tilted letter measure is absolutely continuous with respect to its reference measure. Countability then gives legal support simultaneously at all dates. Apply Section 19 and the suffix variation theorem of [3]. This is \code{raw_thinned_ac}.
+\end{proof}
+
+\paragraph{Restoring earlier observations.}
+On a common probability space let $Y'$ agree with $Y$ eventually almost surely. Require $q_j(\{Y'_j\})>0$ for all $j$ almost surely. If $(F,Y)$ has law dominated by $\nu\otimes P_Y$, so does $(F,Y')$. Indeed intersect each reference-null event with the legal records and saturate under finite changes as in Section 19. Membership by the edited record implies membership by the original record in this null saturation. This allows changes at a random finite set of dates. The lemmas \code{restore_legal} and \code{restore_conditional} also allow projecting the side variable to a coarser report.
+
+\newpage
+\section*{25\quad A channel defined by its probability rows}
+Let $A$ be a finite nonempty alphabet and $[a_i,b_i)$ a finite half-open partition of $[0,1)$ into nonempty intervals. Write $\lambda$ for the label map and $W_i$ for a probability law on $A$. Require
+\[
+ p_y=\sum_i(b_i-a_i)W_i\{y\}>0\qquad (y\in A).
+\]
+Individual rows may have zeros. At dates $j\in O$ let $q_j\{y\}=p_y$. At the other dates take any fixed reference probabilities $q_j$. For the deterministic mask in [1] we can choose a fixed existing letter $y_*$ and use $q_j=\delta_{y_*}$ there, including date zero. The observation schedule is known, so those coordinates carry no information. This convention needs no extra letter of zero mixture mass.
+
+Let $w\sim\mu$ be the logarithm of the independent positive starting point, and let $x\sim P_X$ be the independent multiplier stream. For every positive date assume $x_j>0$ and $|\log x_j|\le H$ almost surely. Put
+\[
+ P_j=\exp(w)\prod_{\ell=1}^j x_\ell,\qquad
+ D_j(v,y)=
+ \begin{cases}
+ W_{\lambda(\{v\})}\{y\}/p_y,&j\in O,\\
+ 1,&j\notin O.
+ \end{cases}
+\]
+Here $\{v\}$ denotes the fractional part. In the physical experiment $\mathcal E$ draw the letters independently conditional on $(x,w)$, with law $W_{\lambda(\{P_j\})}$ at observed dates and $q_j$ elsewhere. This prescription includes every observed letter before the first retained reset.
+
+\begin{lemma}[Reference weights]
+The conditional product is a measurable probability kernel. Almost surely under $\mathcal E$, simultaneously for every $j$,
+\[
+ q_j\{y_j\}>0,\qquad D_j(P_j,y_j)>0 .
+\]
+\end{lemma}
+\begin{proof}
+The half-open partition gives measurable indicators with the specified values at endpoints. At an observed date the reference weight times $D_j$ is the selected row mass. At a masked date it is $q_j\{y\}$. In particular the conditional mean of the factor under $q_j$ is one. The product-kernel construction applies. At fixed latent input a letter violating either inequality has zero conditional mass. Integrate, then take the countable union of exceptions. See \code{Rows.law_tilt}, \code{Rows.legal_output} and \code{Rows.positive_output}.
+\end{proof}
+
+\newpage
+\section*{26\quad Recovering the physical phase}
+Use the thinned schedule of Section 21 with offset zero. Write $J=\{s_i:i\ge0\}$ and $n_i=s_{i+1}-1$. For the globally clipped sum $V$ of that section define
+\[
+ \Phi(x,u,j)=
+ \begin{cases}
+ \exp(V(x,j)+u),& j\in J,\\
+ \exp(V(x,j-1)+u)\,x_j,& j\notin J.
+ \end{cases}
+\]
+The second line uses the raw fresh multiplier. This gives the precise interior response required by the filter, even when the multiplier is zero off support. Every restart retains the \emph{same} set $J$, including the earlier hidden dates. Making a previous hidden date visible again would include its multiplier both in the visible product and in the translated state.
+
+\begin{lemma}[Phase and suffix identification]
+Suppose the chain has the specified dates, fees $g(n_i+1)$, visible sum $V$ and likelihood $D_j(\Phi(x,u,j),y)$ as functions on the entire input space. For $s_i\le j\le n_i$ put
+\[
+ u_i=w+\sum_{\ell=0}^{i}\log x_{s_\ell}.
+\]
+Then $\Phi(x,u_i,j)=P_j$ on every admissible path. Under the seed and side hypotheses of Section 23, the laws of $(f(x),y_{\ge s_0})$ agree in $\mathcal E$ and $\mathcal P_0$. Eventual safety transfers from $\mathcal E$ to $\mathcal P_0$.
+\end{lemma}
+\begin{proof}
+The visible increment vanishes at a retained reset. Elsewhere it equals the true log increment on admissible paths. Induction, including blocks of length one, gives $V(x,j)+u_i=w+\sum_{\ell=1}^j\log x_\ell$. Exponentiate and use the two formulas for $\Phi$. At fixed $u$, changing any hidden coordinate leaves $\Phi$ and $V$ unchanged on every input.
+
+Enter the direct experiment of Section 23 with $u_0=w+\log x_{s_0}$. The phase identity matches the conditional laws of all letters from $s_0$ onward at fixed admissible input. Equality of their products transfers any measurable event using only this suffix and the entered latent variables. This applies to safety because each comparison starts at a retained date. Now use Section 23 for the projected suffix and the safety event. See \code{location_physical}, \code{MatchesRows.identity} and \code{MatchesRows.transfer_safe}.
+\end{proof}
+The full projected laws need not agree before the suffix. Section 19 handles that prefix using the legal support proved in Section 25.
+\newpage
+\section*{27\quad Convergence for the physical law}
+The following statement concerns the law of the actual observations, with independent input point and multipliers. Sections 28--30 construct the required family of filters with uniform estimates. The simultaneous coupling is specified below.
+
+\begin{theorem}[Physical convergence under explicit inputs]
+Assume Sections 25--26. Supply the restart family, calibrated data and bounds of Section 19, with the initial density given by the first smoothing of Section 22. Let $f$ have law $\nu$ and respect the first readout and every subsequent report for every restart. Require the pointwise dates, fees, scales and likelihoods of Section 26.
+
+Realize $\mathcal E$ on the coupling space of Section 20. Write $U_j=\log x_j$ and, on positive observed dates, put $L_j=\log D_j(P_j,y_j)$. Assume the two endpoint couplings there and outside events of summable probabilities require
+\[
+ |U_j-U'_j|\le j^{-2}\quad (j\ge1),\qquad
+ L_j=L'_j\quad(j\ge1,\ j\in O).
+\]
+Take $M\ge0$ with $\log(1/p_y)\le M$ for all letters. Impose the fee and drift inequalities of Section 20. If the original Gaussian series is summable, the law of $(f(x),y)$ under $\mathcal E$ is absolutely continuous with respect to $\nu\otimes P_Y$. For $\nu$-almost every report the conditional distribution satisfies all three conclusions of Section 24.
+\end{theorem}
+\begin{proof}
+Fill the unused masked scores by $L'_j$ so the comparison outside the exceptional events holds everywhere it is required. These added values do not enter any masked sum. For observed dates each row mass is at most one, whence $L_j\le M$ on the event of Section 25. The phase identity makes every local score equal to the appropriate physical score, and the masked log factors vanish. The visible error is at most $H|J\cap[1,t]|$. Thus the Gaussian comparison and thinning argument of Sections 20--21 give eventual safety and visible growth in the physical experiment.
+
+Transfer safety by Section 26. The scale marginal remains $P_X$. Disintegrate the projected physical law over its first marginal $\nu$ and apply Section 19 to the joint suffix identity and legal support already proved. No change of the physical prefix is needed. The Lean proof is \code{MatchesRows.convergence}.
+\end{proof}
+
+\paragraph{What an endpoint coupling requires.}
+For $(Y,O',m,a,z)$ take $(L',O,I,\sqrt v,0)$ or $(U',\N,\chi,\sigma,1)$. Each $Y$ is an independent sequence of measurable variables in a common bounded interval, of mean $m$. Let $N(t)=|O'\cap[1,t]|$ and write
+\[
+ D(t)=\sum_{j\in O'\cap[1,t]}(Y_j-m)-a\sum_{0\le i<N(t)}X_{2i+z}
+\]
+using one array of independent standard normal variables. For $\ell\ge0$, divide $[2^\ell,2^{\ell+1}]$ from the left into pieces of length $\lceil2^{17\ell/20}\rceil$. For each full piece $[s,t]$, require $|D(t)-D(s)|$ integrable with expectation at most $K(\ell+1)2^{17\ell/80}$ for a fixed $K\ge2$. Independence of $Y$ from its approximating array is not assumed.
+
+\paragraph{Scope of the conditioning.}
+The result concerns almost every value of $f$. An exact observation of a hidden multiplier generally fails the required invariance. The argument does not establish a conclusion uniform over every individual reported sequence.
+\newpage
+\section*{28\quad Constructing the blocks and their tests}
+We next specialize the filter data to independent multipliers with a common density $\rho$ supported on $[a,d]$, $a>0$. Use a measurable representative between $0$ and $M_\rho$ everywhere and zero outside that interval. Take $H=\max(|\log a|,|\log d|)$. Each retained date $s_j$ has a readout with measurable fibers, defined on the whole line, taking at most $c\exp(g(s_j))$ values. Extend it outside the support by a fixed valid label and use the same extension in the side variable. Null fibers are allowed.
+
+\begin{proposition}[Local construction]
+At each offset $k$, give the chain an admissible incoming density of finite energy at $s_k$ and use radii $R_i=B+(k+i)H$. There is a calibrated filter chain with the dates, scales and likelihoods of Section 26. Its reset reports are the prescribed ones. Both the revealed and reset transitions admit matched tests. A common bound for their centered responses is
+\[
+ 1+\sum_{y\in A}p_y^{-1}.
+\]
+If fees are nonnegative, the class cover of Section 21 applies.
+\end{proposition}
+\begin{proof}
+Use the bin kernel of the following reset at each block end. Its pointwise mass is at most one and its support lies in $[-H,H]$. Its square is integrable for each selected bin. The measurable fibers give the kernel's joint measurability. At a fixed incoming coordinate, all hidden substitutions leave the visible sum and likelihood unchanged.
+
+For each observed letter $y$ use the column $W_i\{y\}$ and mean $p_y$ in the interval estimates. At a masked date use the constant column and mean one. Its centering vanishes since the interval lengths sum to one. Taking a finite sum of absolute constants over the two cases and all letters supplies a common oscillation bound. The fresh estimate of Section 7 supplies the block bound. At a revealed step the test uses the raw multiplier. At a reset, $V(x,n_i+1)=V(x,n_i)$ identically and the test uses the same bin as the reset kernel. This verifies the transition identities. The finitely many row ratios have bounded absolute logarithms under the convention of Section 21. See \code{Rows.block}, \code{RowModel.Input.matches} and \code{RowModel.Input.cover}.
+\end{proof}
+
+\newpage
+\section*{29\quad A common bound for all restarts}
+\begin{lemma}[Starting densities]
+In Section 28 suppose $B\ge0$ and the independent log point is supported on $[-(B-H),B-H]$. Then there exist incoming densities $g_k$ with support in $[-B-kH,B+kH]$, mass one almost surely, and a finite constant $E$ such that
+\[
+ \int g_k(x,u)^2\,du\le E\qquad\text{for all }k,x.
+\]
+They depend only on scales through $s_k$ and satisfy the restart recursion of Section 18.
+\end{lemma}
+\begin{proof}
+Take the first smoothing in Section 22. The first readout is fixed and finite. Sum the finitely many squared kernel norms, using zero for a null fiber, to obtain an upper bound $E$ for each one. Averaging the translates against the independent prior contracts this bound. It may depend on the first partition. We never take a supremum over the kernels of future partitions.
+
+Convolve recursively with the next selected log kernel. Each kernel has mass at most one and support in $[-H,H]$. The subprobability estimate \code{spread_square_bound} contracts the squared norm even on exceptional paths. Normalization holds almost surely by the readout law at the new date. The support increments by at most $H$. The densities are jointly measurable and use no later coordinates. Integrating the pointwise bound against both reference streams gives the required mean energy. See \code{OpeningLaw.start}, \code{OpeningLaw.advance} and \code{OpeningLaw.energy_bound}.
+\end{proof}
+
+\paragraph{Uniform estimates.}
+If $s_{k+i}\le t$, the date count gives $k+i\le K_0\log(2+t)$. Hence
+\[
+ \exp R_i\le \exp B\,(2+t)^{K_0H}.
+\]
+The fresh constant for a letter is of the form $\max(A\exp R_i,D^2)$ with $A,D$ independent of the block for each letter and mask case. For $R_i\ge0$ this is at most $\exp R_i\max(A,D^2)$. Thus the price of a completed block by date $t$ is bounded by a constant plus a constant times $t(2+t)^{K_0H}$. The class counts have the bound of Section 21. Enlarge a single $K$ to dominate these quantities by $\exp(K\log(2+t))$ and the index by $K\log(2+t)$. Since $\log(2+t)\ge\log 2$, one $C\ge3K^2$ then gives the required $C^2\exp(C\log^2(2+t))$ bound on the oscillation constant times $\exp R_i E$, including the opening tests. See \code{RowModel.allowance} and \code{Allowance.budget}.
+
+\newpage
+\section*{30\quad The filter construction is internal}
+\begin{theorem}[Physical series implication]
+Take the independent scale law, finite rows, independent log point and letter experiment of Sections 25 and 28--29. Use the thinned schedule of Section 21 and the readout cardinality bound of Section 28, with nonnegative fees. Let $f$ be measurable with law $\nu$ and unchanged by each single replacement of a retained scale by another value in its report fiber. Use the same extensions to the full real line as in the filters.
+
+Assume the physical realization, endpoint couplings, summable copy errors, numerical inequalities and summable Gaussian series of Section 27. Then
+\[
+ \LL_{\mathcal E}(f(x),y)\ll\nu\otimes P_Y .
+\]
+For $\nu$-almost every report the conditional letter law is absolutely continuous with respect to $P_Y$, has trivial completed tail, and approaches $P_Y$ in total variation on suffixes.
+\end{theorem}
+\begin{proof}
+Use Section 29 at every offset and form the chains of Section 28. Their likelihoods and scale functions use the global set $J$. They agree pointwise after shifting the block indices, as do their dates and fees. The seeds are related by exactly the reported convolution. The opening test at the end of block $i$ uses the same response as the matched reset test, with restarted radius $B+iH$. The estimate in Section 29 applies at that date.
+
+This constructs the family of Section 27 with all the required bounds. A report at local block end $i$ of restart $k$ uses the readout at $s_{k+i+1}$. The single replacement hypothesis therefore gives every side condition, including that of the first smoothing. Apply Section 27. See \code{RowModel.construct} and \code{RowModel.convergence}.
+\end{proof}
+
+\paragraph{What has been eliminated.}
+The statement no longer assumes existence of a calibrated chain, a retained-event identity, a class cover, summable innovation bounds, an opening estimate or an equality of suffix laws. The construction uses the given finite readouts. A specific reporting scheme must still provide those maps, their cardinality bound and the stated invariance of the side variable.
+
+\newpage
+\section*{31\quad An estimate toward the copy coupling}
+Here is a separate estimate for the comparison of a fresh bin and phase label in [1]. Fix the common multiplier law $m$ of Section 28. Let $\lambda$ be the half-open label map of Section 25, $p$ the length of one of its intervals, and $i$ its label. Write
+\[
+ h(v)=\ind_{\{\lambda(\{v\})=i\}}-p,\qquad
+ F_D(u)=\ind_D(\exp u)\exp(u)\rho(\exp u).
+\]
+For a finite disjoint family of measurable scale bins $D_j$, $j\in T$, set
+\[
+ d_j(s,x)=\left|\int h(\exp(s+u)x)F_{D_j}(u)\,du\right|.
+\]
+\begin{proposition}[Averaged discrepancy]
+There is a finite $K\ge0$, independent of the bins and $s$, such that
+\[
+ \left(\int\sum_{j\in T}d_j(s,x)\,dm(x)\right)^2
+ \le |T| K\exp(-s).
+\]
+\end{proposition}
+\begin{proof}
+The squared norm of $F_D$ is at most $dM_\rho\,m(D)$ by the log change of variables. Its support lies in $[-H,H]$. Apply Section 5 with column $W_k=\ind_{\{k=i\}}+1-p$ and mean one. The centered response is exactly $h$. This gives
+\[
+ \int d_j(s,x)^2\,dm(x)
+ \le C\exp(H-s)dM_\rho\,m(D_j).
+\]
+Use the second moment bound for each first moment, then Cauchy--Schwarz on the finite sum. The disjoint bin masses sum to at most one. This is \code{BandLaw.label_discrepancy} in the separate bin application.
+\end{proof}
+For $|T|\le cj^2$ and $s\ge c'j$ with $c,c'>0$, the first moment is at most $\sqrt{cK}\,j\exp(-c'j/2)$. The estimate averages over the preceding independent scale $x$. It does not justify fixing that scale adversarially.
+
+\small
+\paragraph{Remaining work.}
+The simultaneous coupling in Section 27 remains unconstructed. In particular the formal theorem takes the independent Gaussian array, bounded independent copy sequences, endpoint error estimates and their comparison with the physical variables as inputs. The divergent branch and recovery statements of [1] still require separate proofs.
+
+\paragraph{Verification and disclosure.}
+The core has 146 proof modules and 343 public theorem and lemma declarations. Seven applications add 185 statements, including helpers. The separate bin application adds five distinct statements. Two restoration lemmas and an optional implication are checked separately. The README describes reproduction. OpenAI tools assisted with proof development, programming, review and writing.
+
+\par\noindent [1] R. Gounder and S. Schmidt. \emph{Information recovery with irregular precision in random lacunary codings}. Research draft, 18 December 2026.
+\par\noindent [2] L. de Moura and S. Ullrich. \emph{\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 Theorem Prover and Programming Language}}. CADE 28, 2021, pp.\ 625--635.
+\par\noindent [3] R. Gounder and S. Schmidt. \emph{Gaussian score tests for irregular precision}. Lean companion project, version 8, 18 December 2026.
+\end{document}

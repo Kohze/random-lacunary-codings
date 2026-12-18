@@ -1,0 +1,449 @@
+name = "irregular_energy"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "AveragedKernel"
+
+[[lean_lib]]
+name = "BandEnergy"
+
+[[lean_lib]]
+name = "BinEnergy"
+
+[[lean_lib]]
+name = "BinMass"
+
+[[lean_lib]]
+name = "BlockApplication"
+
+[[lean_lib]]
+name = "BlockPartition"
+
+[[lean_lib]]
+name = "BlockSquare"
+
+[[lean_lib]]
+name = "BoundResponse"
+
+[[lean_lib]]
+name = "BudgetEnergy"
+
+[[lean_lib]]
+name = "CappedInnovation"
+
+[[lean_lib]]
+name = "ChainAC"
+
+[[lean_lib]]
+name = "ChainExperiment"
+
+[[lean_lib]]
+name = "ChainGate"
+
+[[lean_lib]]
+name = "ChainInnovation"
+
+[[lean_lib]]
+name = "ChainSignal"
+
+[[lean_lib]]
+name = "ChainTail"
+
+[[lean_lib]]
+name = "ChannelKernel"
+
+[[lean_lib]]
+name = "ChannelOscillation"
+
+[[lean_lib]]
+name = "ChannelStep"
+
+[[lean_lib]]
+name = "ClassBounds"
+
+[[lean_lib]]
+name = "ClassCancel"
+
+[[lean_lib]]
+name = "ClassHistory"
+
+[[lean_lib]]
+name = "ClassMajorant"
+
+[[lean_lib]]
+name = "ClassRange"
+
+[[lean_lib]]
+name = "ClassSpread"
+
+[[lean_lib]]
+name = "ClassSum"
+
+[[lean_lib]]
+name = "ClippedKernel"
+
+[[lean_lib]]
+name = "CompleteClass"
+
+[[lean_lib]]
+name = "ConditionalOutcome"
+
+[[lean_lib]]
+name = "CutEnergy"
+
+[[lean_lib]]
+name = "CutPast"
+
+[[lean_lib]]
+name = "CutSpread"
+
+[[lean_lib]]
+name = "CutUpdate"
+
+[[lean_lib]]
+name = "DecayEstimate"
+
+[[lean_lib]]
+name = "DecayWeight"
+
+[[lean_lib]]
+name = "Dilation"
+
+[[lean_lib]]
+name = "DirectKernel"
+
+[[lean_lib]]
+name = "DirectResponse"
+
+[[lean_lib]]
+name = "EnergyDecay"
+
+[[lean_lib]]
+name = "ExperimentBound"
+
+[[lean_lib]]
+name = "FiberSum"
+
+[[lean_lib]]
+name = "FiberUpdate"
+
+[[lean_lib]]
+name = "FilterAdvance"
+
+[[lean_lib]]
+name = "FilterChain"
+
+[[lean_lib]]
+name = "FilterData"
+
+[[lean_lib]]
+name = "FilterIteration"
+
+[[lean_lib]]
+name = "FilterLimit"
+
+[[lean_lib]]
+name = "FilterMeasurable"
+
+[[lean_lib]]
+name = "FilterPath"
+
+[[lean_lib]]
+name = "FirstCost"
+
+[[lean_lib]]
+name = "FirstDelta"
+
+[[lean_lib]]
+name = "FreshCost"
+
+[[lean_lib]]
+name = "FreshLetter"
+
+[[lean_lib]]
+name = "FreshReadout"
+
+[[lean_lib]]
+name = "HarmonicEnergy"
+
+[[lean_lib]]
+name = "HistoryEnergy"
+
+[[lean_lib]]
+name = "HistoryLaw"
+
+[[lean_lib]]
+name = "HistoryTransfer"
+
+[[lean_lib]]
+name = "InnovationTail"
+
+[[lean_lib]]
+name = "IntegrateSquare"
+
+[[lean_lib]]
+name = "JointCylinder"
+
+[[lean_lib]]
+name = "JointFilter"
+
+[[lean_lib]]
+name = "JointSaturation"
+
+[[lean_lib]]
+name = "KernelEnergy"
+
+[[lean_lib]]
+name = "LabelPartition"
+
+[[lean_lib]]
+name = "LatentTilt"
+
+[[lean_lib]]
+name = "LetterCancel"
+
+[[lean_lib]]
+name = "LetterTilt"
+
+[[lean_lib]]
+name = "LinearBlock"
+
+[[lean_lib]]
+name = "LinearClass"
+
+[[lean_lib]]
+name = "LiveMeasurable"
+
+[[lean_lib]]
+name = "LivePrefixUse"
+
+[[lean_lib]]
+name = "LiveRecord"
+
+[[lean_lib]]
+name = "LogBins"
+
+[[lean_lib]]
+name = "LogInput"
+
+[[lean_lib]]
+name = "LogOscillation"
+
+[[lean_lib]]
+name = "MaskedAC"
+
+[[lean_lib]]
+name = "MassChange"
+
+[[lean_lib]]
+name = "MatchedBound"
+
+[[lean_lib]]
+name = "MatchedMass"
+
+[[lean_lib]]
+name = "ModeEnergy"
+
+[[lean_lib]]
+name = "ObservableComparison"
+
+[[lean_lib]]
+name = "ObservableSuffix"
+
+[[lean_lib]]
+name = "OneCopy"
+
+[[lean_lib]]
+name = "OnlinePath"
+
+[[lean_lib]]
+name = "OpeningBound"
+
+[[lean_lib]]
+name = "Overhead"
+
+[[lean_lib]]
+name = "PairRefresh"
+
+[[lean_lib]]
+name = "PairReset"
+
+[[lean_lib]]
+name = "PairValue"
+
+[[lean_lib]]
+name = "PeriodicEnergy"
+
+[[lean_lib]]
+name = "PrefixCancel"
+
+[[lean_lib]]
+name = "ProductBlock"
+
+[[lean_lib]]
+name = "ProductChannel"
+
+[[lean_lib]]
+name = "ProductLikelihood"
+
+[[lean_lib]]
+name = "ProfileCover"
+
+[[lean_lib]]
+name = "ProfileMass"
+
+[[lean_lib]]
+name = "RandomSpread"
+
+[[lean_lib]]
+name = "RawIntegral"
+
+[[lean_lib]]
+name = "RawSteps"
+
+[[lean_lib]]
+name = "Reading"
+
+[[lean_lib]]
+name = "ReadingUnit"
+
+[[lean_lib]]
+name = "RealInnovation"
+
+[[lean_lib]]
+name = "RecordBound"
+
+[[lean_lib]]
+name = "ReportAverage"
+
+[[lean_lib]]
+name = "ReportsStep"
+
+[[lean_lib]]
+name = "ReportSystem"
+
+[[lean_lib]]
+name = "ResetEnergy"
+
+[[lean_lib]]
+name = "ResetIdentity"
+
+[[lean_lib]]
+name = "ResetJensen"
+
+[[lean_lib]]
+name = "ResidualCoeff"
+
+[[lean_lib]]
+name = "ResidualEnergy"
+
+[[lean_lib]]
+name = "ResponseFatou"
+
+[[lean_lib]]
+name = "RetainedIdentity"
+
+[[lean_lib]]
+name = "RetentionRecursion"
+
+[[lean_lib]]
+name = "RetentionStep"
+
+[[lean_lib]]
+name = "SampledEnergy"
+
+[[lean_lib]]
+name = "ScalarInnovation"
+
+[[lean_lib]]
+name = "SectionEnergy"
+
+[[lean_lib]]
+name = "SeedIdentity"
+
+[[lean_lib]]
+name = "SeedOpening"
+
+[[lean_lib]]
+name = "SeedReset"
+
+[[lean_lib]]
+name = "SeedTilt"
+
+[[lean_lib]]
+name = "ShiftedEnergy"
+
+[[lean_lib]]
+name = "SplitWords"
+
+[[lean_lib]]
+name = "SpreadTest"
+
+[[lean_lib]]
+name = "SpreadTransition"
+
+[[lean_lib]]
+name = "SpreadUpdate"
+
+[[lean_lib]]
+name = "StartBound"
+
+[[lean_lib]]
+name = "Startup"
+
+[[lean_lib]]
+name = "StepFourier"
+
+[[lean_lib]]
+name = "StreamBlock"
+
+[[lean_lib]]
+name = "StreamBound"
+
+[[lean_lib]]
+name = "StreamIdentity"
+
+[[lean_lib]]
+name = "TailLaw"
+
+[[lean_lib]]
+name = "TerminalProfile"
+
+[[lean_lib]]
+name = "TotalEnergy"
+
+[[lean_lib]]
+name = "TotalProfile"
+
+[[lean_lib]]
+name = "TotalTransition"
+
+[[lean_lib]]
+name = "TraceEvent"
+
+[[lean_lib]]
+name = "TraceSum"
+
+[[lean_lib]]
+name = "TripleRefresh"
+
+[[lean_lib]]
+name = "TrueGate"
+
+[[lean_lib]]
+name = "UniformChain"
+
+[[lean_lib]]
+name = "WaveLimit"
+
+[[lean_lib]]
+name = "WaveResponse"
+
+[[lean_lib]]
+name = "Audit"

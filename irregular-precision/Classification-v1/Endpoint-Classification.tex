@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Endpoint tests and conditional classification for irregular precision},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Endpoint tests}\fancyhead[R]{\small Research draft \enspace 18 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}Endpoint tests and conditional classification\\[2pt]for irregular precision}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{18 December 2026}
+\begin{document}\maketitle
+\begin{center}\small\textsc{Formalization supplement $\cdot$ Version 1}\end{center}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\begin{abstract}
+We connect a test over dyadic windows to the two endpoint series for iid random lacunary codings. The critical case reduces to a scalar Gaussian tail. Above criticality the endpoint probabilities retain the dependence of the scale walk across reset blocks. We give a proof by comparison on a common Gaussian space and account for the loss from clipping the completed scores. The accompanying Lean development combines these reductions with the conditional output and recovery theorems. One conditional law serves all conclusions.
+\end{abstract}
+\noindent\textbf{Keywords.} Conditional laws, Gaussian walks, tail sigma-fields, irregular precision, formal verification.
+\section{The two records}
+Write $R_t=\prod_{j=1}^t A_j$, with iid multipliers of bounded density supported on $[a,b]\subset(0,\infty)$. Put $\chi=\E\log A_1>0$ and $\tau^2=\Var\log A_1>0$. The initial position $x$ is independent, with bounded $\log x$. At each observed positive date the fractional part of $R_tx$ selects an interval in a finite half-open partition of $[0,1)$. Its index $i$ selects a channel row $W_i$ on a finite alphabet. Outputs are conditionally independent given the position and multipliers. With interval lengths $p_i$, discard unused letters and put
+\[
+ r_y=\sum_i p_iW_i(y),\qquad \xi=\log\frac{W_i(y)}{r_y}
+ \quad\text{with probability }p_iW_i(y),\qquad I=\E\xi,\quad v=\Var\xi.
+\]
+Ignore pairs of zero probability. Either observe every output or fix a deterministic set of dates and place a fixed dummy at the others. Let $P$ be the product law using $r$ at observed dates and the dummy elsewhere.
+
+A second record $\mathcal C$ reports each multiplier through a countable measurable partition. At an infinite sequence of strictly increasing positive reset dates $s$, the number of reports is at most $C\e^{g_s}$ and the diameters are at most $C\e^{-g_s}$. At other positive dates $j$ assume diameters at most $C\e^{-\Gamma j}$. Diameters are measured on the supporting interval. Here $C>0$, $\Gamma>\chi$, and $g_s$ is nonnegative, nondecreasing at resets and bounded by $\gamma s$, with $0\le\gamma<\chi$.
+
+Write $[s_i,n_i]$ for the blocks ending immediately before the next reset, $m_i=n_i-s_i+1$ and $G_i=g_{n_i+1}$. Call a block long if $m_i\ge\delta n_i$, where
+\[
+  0<\delta<1/4,\qquad 4\delta(1+\chi+I+\max_y\log(1/r_y))<\chi-\gamma .
+\]
+In what follows, block sums include only long blocks. The end $n_i$ is always taken before discarding the short blocks.
+\newpage
+\section{A single conditional classification}
+For full observation declare convergence if $I<\chi$. At $I=\chi$ use the series
+\[
+ h_i=\chi(s_i-1)-\sum_{j<i}(G_j-\chi(s_j-1))_+,\qquad
+ \sum_i\bp\!\left(\frac{h_i}{\sqrt{(v+\tau^2)m_i}}\right),
+\]
+where $\bp$ is the standard normal upper tail. At $I>\chi$ let $B,H$ be independent standard Gaussian walks starting at zero. Use the series
+\[
+ X_i=I m_i-\chi n_i+\sqrt v\,[B(n_i)-B(s_i-1)]-\tau H(n_i),\qquad
+ \sum_i \Prb\!\left\{\sum_{j<i}(G_j+X_j)_+ + X_i>0\right\}.
+\]
+The same $H$ is used throughout. In particular $\operatorname{Cov}(H(n_i),H(n_j))=\min(n_i,n_j)$. For a deterministic mask use the window series of Section~3.
+
+\begin{theorem}[Iid classification]
+For each fixed observation set there is a conditional law $K_w$ of the physical variables given the reports $w$. Write $Q_w$ for its output marginal, $\mathcal T_w$ for the intersection of the completed output suffix fields and $d_n$ for deletion of the first $n$ letters. The following assertions hold for almost every $w$.
+\begin{enumerate}
+\item Under convergence, $Q_w\ll P$, the field $\mathcal T_w$ is trivial and
+\[
+ \|(d_n)_* Q_w-(d_n)_*P\|_{\rm TV}\longrightarrow0 .
+\]
+\item Under divergence, $(d_n)_*Q_w\perp(d_n)_*P$ for every $n\ge0$. If $\sum_s\e^{-2g_s}<\infty$ over resets, then with $c_j(w)=\E[\log A_j\mid\mathcal C_j=w_j]$ the limit
+\[
+ Z=x\exp\!\left(\sum_{j\ge1}(\log A_j-c_j(w))\right)
+\]
+exists $K_w$-almost surely, has a density and generates $\mathcal T_w$ modulo null sets.
+\item If $\sum_s\e^{-2g_s}=\infty$, then $\mathcal T_w$ is trivial for either outcome of the test.
+\end{enumerate}
+\end{theorem}
+
+Equality of fields is on the conditional physical space after pulling back output events. It means that each completed tail event agrees almost surely with a Borel test on $Z$, and each Borel test on $Z$ agrees almost surely with a measurable output tail event. The quantifier over events is inside the almost-every-report statement.
+
+The two series comparisons below provide the missing link from the full-observation formulas to the masked result. The last section describes the assembly of the conditional statements, including the convention at index zero.
+
+\newpage
+\section{The window series and the endpoint lower bound}
+Put $N(t)=\#(\mathcal O\cap[1,t])$ for the observed set $\mathcal O$ and set
+\[
+ F_t=I N(t)+\sqrt v B(N(t)),\quad S_t=\chi t+\tau H(t),\quad
+ V_i(t)=F_t-F_{s_i-1}-S_t .
+\]
+For each long block define its completed profit and the eligible dates in epoch $\ell\ge0$ by
+\[
+ U_i=\max_{s_i\le t\le n_i}\big(F_t-F_{s_i-1}-(S_t-G_i)_+\big)_+,
+\quad
+ J_{\ell i}=\{t\in[s_i,n_i]\cap[2^\ell,2^{\ell+1}):t+1-s_i\ge\delta t\}.
+\]
+Use integer dates only. For each nonempty window $u=(\ell,i)$ set
+\[
+ M_u=\sum_{j<i}U_j+\max_{t\in J_{\ell i}}V_i(t),\qquad
+ b_u=2^{9\ell/20},\qquad \mathcal D=\sum_u\Prb\{M_u>0\}.
+\]
+No short block can contain an eligible date. Each long end belongs to exactly one window $u(i)$, and the map $i\mapsto u(i)$ is injective.
+
+\paragraph{Two inputs from the window test.}
+The masked Gaussian alternative in the coupling supplement gives, under divergence of $\mathcal D$, almost sure occurrence of $M_u>2b_u$ on infinitely many windows. Also
+\[
+ \sum_u\Prb\{|M_u|\le2b_u\}<\infty.
+\]
+For the second assertion, a fresh Gaussian increment of $H$ before the first tested date translates the entire window score. Its standard deviation in the score is bounded below by a positive constant times $2^{\ell/2}$ at all late epochs. The bounded number of windows per epoch gives summability. This is the argument of \code{strip}. Thus convergence implies summability even at threshold $-2b_u$.
+
+\begin{lemma}[One-sided comparison]
+With full observation put $X_i=V_i(n_i)$ and $T_i=\sum_{j<i}(G_j+X_j)_++X_i$. For any $I$, convergence of $\mathcal D$ implies $\sum_i\Prb\{T_i>0\}<\infty$.
+\end{lemma}
+\begin{proof}
+At an earlier end the loss caused by clipping is at most $(G_j-S_{n_j})_+$. Number all blocks from zero, retaining their original indices even in restricted sums. With $c=\chi-\gamma>0$ and $D=2(\tau^2+1)/c$, the exponential moment at $2c/(\tau^2+1)$ gives
+\[
+ \Prb\{G_j-S_{n_j}>\gamma+D\log(2+i)\}\le(2+i)^{-4}.
+\]
+Indeed $G_j\le\gamma(n_j+1)$, and the variance of the centered term is $\tau^2 n_j$. A union bound over $j<i$ costs at most $i(2+i)^{-4}$. The number of earlier long blocks is at most $(2/\delta)\log(2+s_i)$ by telescoping log reset dates. Outside the exceptional event their total loss is at most $2b_{u(i)}$ eventually. Hence $T_i>0$ forces $M_{u(i)}\ge-2b_{u(i)}$ there. Sum over distinct windows.
+\end{proof}
+\newpage
+\section{From the endpoints back to the windows}
+For $I<\chi$, the drift bound for the window test gives convergence directly. Indeed each past profit at the deterministic path is bounded by the information earned there, and the total deterministic score at date $t$ is at most $(I-\chi)t$.
+
+\paragraph{Positive drift of the difference.}
+Suppose $I>\chi$. Almost surely there are finite $C_0,D_0\ge0$ such that
+\[
+ V_i(t)\le X_i+C_0+D_0\log(2+t)\qquad(s_i\le t\le n_i).
+\]
+For a fixed $t$ the block end is deterministic. The reversed difference has mean $-(I-\chi)(n_i-t)$ and variance $(v+\tau^2)(n_i-t)$. A small positive exponential parameter cancels the length dependence in an upper tail bound. Choosing $D_0$ large makes the bound at most $(2+t)^{-2}$. Sum over dates and absorb the finite exceptions into $C_0$.
+
+Since $U_j\le(G_j+\max_t V_j(t))_+$, summing these inequalities up to any tested date costs $O(\log^2(2+t))$. Thus $M_u\le T_i+2b_u$ outside finitely many windows almost surely. If $\sum_i\Prb\{T_i>0\}$ converges, almost surely only finitely many blocks have $T_i>0$. Each block has finitely many windows. The divergence alternative for $\mathcal D$ is therefore impossible. There is no need to assume a uniform bound on the number of windows in a block.
+
+\paragraph{Zero drift of the difference.}
+Suppose $I=\chi$. Write $W_t=\sqrt v B(t)-\tau H(t)$, $b_i'=s_i-1$, and let $k_i$ count the earlier long blocks. Choose $L\ge\max(\chi,2\sqrt v+\tau)$ and put $e_i=(k_i+1)Ls_i^{3/5}$. Call a path calm through $d$ if both walks $B,H$ stay within $d^{3/5}$ in absolute value through date $d$. The failure probabilities are summable over all $d$ by a Gaussian union bound. In particular we can use the horizons $s_i$ and $n_i$ separately.
+On paths calm through $s_i$ we have
+\begin{align*}
+ M_u>0&\ \Longrightarrow\ \max_{s_i\le t\le n_i}W_t>h_i-e_i,\\
+ T_i&\ge W_{n_i}-h_i-e_i,\qquad |W_{b_i'}|\le e_i .
+\end{align*}
+Indeed the deterministic value of $V_j(t)$ is $-\chi(s_j-1)$. On earlier blocks its fluctuation is bounded by $(2\sqrt v+\tau)s_i^{3/5}$ uniformly. Removing the clipping gives the needed upper bound for each past profit, while the endpoint positive part gives the lower bound for $T_i$. In the current block the remaining initial information fluctuation costs at most $\sqrt v\,s_i^{3/5}$.
+
+The next estimate compares the two probabilities without a bound on the ratio $n_i/s_i$.
+
+\newpage
+\begin{lemma}[Critical interval estimate]
+For the full observation model at $I=\chi$,
+\[
+ \sum_i \Prb\{|W_{n_i}-h_i|\le e_i\}<\infty .
+\]
+\end{lemma}
+\begin{proof}
+For each earlier long block,
+\[
+ (G_j-\chi(s_j-1))_+\le \gamma m_j+\gamma .
+\]
+Summing the disjoint lengths gives $(\chi-\gamma)s_i\le h_i+e_i$. The logarithmic bound for $k_i$ implies $e_i\le s_i^{2/3}$ eventually. Thus $h_i-e_i\ge(\chi-\gamma)s_i/2$ eventually. On paths calm through $n_i$ the displayed interval event requires
+\[
+ (\chi-\gamma)s_i/2\le W_{n_i}\le(\sqrt v+\tau)n_i^{3/5}.
+\]
+Consequently $e_i\le s_i^{2/3}\le C_1 n_i^{2/5}\le n_i^{9/20}$ eventually. The probability of the resulting deterministic interval is $O(n_i^{-1/20})$ by the Gaussian density bound, since $\tau>0$. The ends of the long blocks grow at least geometrically. Adding back the summable probability of failure of calmness proves the assertion.
+\end{proof}
+
+\paragraph{Closing the critical case.}
+Let $A_i=\{W_{n_i}-W_{b_i'}>h_i\}$, with probability precisely the critical summand. Let $E_i$ be the union of the interval event in the lemma and failure of calmness through $s_i$. Off $E_i$, the event $A_i$ forces $W_{n_i}>h_i+e_i$, hence $T_i>0$. This proves summability of the critical series under convergence of $\mathcal D$ by the one-sided comparison.
+
+Conversely, after the first crossing of $h_i-e_i$ the remaining centered Gaussian increment is nonnegative with probability at least $1/2$, including a crossing at the last date. Therefore
+\[
+ \Prb\!\left\{\max_{s_i\le t\le n_i}W_t>h_i-e_i\right\}
+ \le 2\Prb\{W_{n_i}>h_i-e_i\}
+ \le 2\Prb(A_i)+2\Prb(E_i).
+\]
+Under convergence of the critical series only finitely many blocks cross almost surely. The bounds on page 4 rule out infinitely many positive windows, contradicting the divergence alternative if $\mathcal D$ were infinite. This proof uses neither independence of the crossing events nor a positive channel variance.
+
+\paragraph{What is being compared.}
+The equivalences concern convergence of series. Individual window and endpoint probabilities generally differ. The proofs cover finite or empty long-block lists. At a threshold equal to zero the tested inequality remains strict.
+\subsection*{Companion materials}
+\noindent R. Gounder and S. Schmidt. \emph{A Gaussian series test for irregularly observed random products}. Coupling supplement, version 9. See the masked Gaussian alternative and the physical convergence and divergence theorems.
+
+\noindent R. Gounder and S. Schmidt. \emph{Recovery of limiting log positions from irregular observations}. Recovery supplement, version 6, Theorems 9 and 10. Both supplements are distributed with the Lean sources.
+
+\noindent L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. \emph{CADE 28}, 2021, pp.~625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\newpage
+\section{From the Gaussian calculation to one conditional law}
+Let $P_{\rm phys}$ be the joint law of scales, initial log position and letters. Write $\nu$ for the law of the reports and $F$ for the report map on this space. The construction chooses a Markov kernel satisfying
+\[
+ \nu(\dd w) K_w(\dd z)=(F,\mathrm{id})_*P_{\rm phys}.
+\]
+Each projection or other disintegration used in a branch of the argument is identified with the appropriate law under $K_w$ by almost-everywhere uniqueness. This step permits one kernel in the theorem. All assertions concern a fixed deterministic observation set.
+
+\paragraph{Convergence.}
+The retained dates of the thinned schedule are actual resets. Use their finite bin ranges as the readouts of the filter construction. A replacement which preserves the readout at one such date leaves the complete report sequence unchanged. This verifies the side-information hypothesis in the coupling supplement. Its conditional absolute continuity, tail triviality and suffix variation conclusions transfer to the output marginal of $K_w$.
+
+\paragraph{Divergence.}
+The report diameter estimates yield singularity at every deletion by the conditional comparison in the coupling supplement. Information is nonnegative by the finite row entropy inequality. If it vanishes, the negative drift test forces convergence even with missing outputs. Hence divergence implies positive information and the channel rows cannot all coincide. In the square-summable regime the recovery supplement now gives the conditional density, the centered series and both event inclusions for $\log Z$. Exponentiation and its Borel inverse on $(0,\infty)$ give the stated equality for $Z$. When the squared widths are nonsummable the bound $C\e^{g_s}$ on the number of bins at each reset implies the cubic criterion of that supplement, proving the last assertion independently of the window test.
+
+\paragraph{Reading the Lean statements.}
+Use namespace \code{Irregular.FullClock}. The main entry points are
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Scope\\\midrule
+\code{positive_classification} & Full observation from date one\\
+\code{masked_classification} & Arbitrary fixed deterministic observation set\\
+\code{classified}, \code{identifies} & Conditional conclusions and both event inclusions\\
+\code{passes_iff} & Three regimes compared to the window series\\
+\code{critical_iff}, \code{supercritical_iff} & The two nontrivial endpoint comparisons\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a constant report at date zero and a fixed dummy letter with point-mass reference at zero and erased dates. The initial law is that of $\log x$. Extend $g$ by zero off the resets, assigning off-support multiplier values to an existing bin. In the physical theorem the parameter written $\sigma$ in Lean denotes $\tau$. The critical variance is $(v+\tau^2)m_i$.
+
+\smallskip\noindent\textbf{Scope and assistance.} This supplement covers the iid classification. The hidden Markov extension and the additional spacing examples require separate work. OpenAI tools assisted with proof development, review, Lean formalization and writing. The accompanying archive records the source, dependencies and replay procedure.
+\end{document}

@@ -1,0 +1,49 @@
+import FilterBridge
+
+open Filter MeasureTheory ProbabilityTheory Real Finset
+open scoped Topology
+noncomputable section
+namespace Irregular
+
+/-- The finite-experiment filter estimates and a coupled score law suffice.
+    The conclusion concerns conditional laws for almost every report. -/
+theorem copied_conditional_comparison {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ}
+    (hm : ∀ k, Measurable (X k)) (hi : iIndepFun X μ)
+    (hl : ∀ k, HasLaw (X k) (gaussianReal 0 1) μ)
+    (q : Resets) (O : Set ℕ) (I v χ : ℝ) {τ : ℝ} (hτ : 0 < τ)
+    (L L' A A' : ℕ → Ω → ℝ) (E : ℕ → Set Ω)
+    (hs : Summable fun j => μ.real (E j))
+    (hL : ∀ j : ℕ, 1 ≤ j → ∀ ω ∉ E j, L j ω = L' j ω)
+    (hA : ∀ j : ℕ, 1 ≤ j → ∀ ω ∉ E j, |A j ω - A' j ω| ≤ 1/(j:ℝ)^2)
+    (hf : EndpointCoupling μ X L' O 0 I (√v))
+    (hg : EndpointCoupling μ X A' Set.univ 1 χ τ)
+    {γ M : ℝ} (hγ : 0 ≤ γ) (hM : 0 ≤ M)
+    (hd : 4*q.δ*(1+χ+M) < χ-γ) (hx : γ < χ) (hq : ∀ j : ℕ, q.g j ≤ γ*j)
+    (hp : ∀ᵐ ω ∂μ, ∀ j : ℕ, 1 ≤ j → j ∈ O → L j ω ≤ M)
+    (hLm : ∀ j, Measurable (L j)) (V : Ω → ℕ → ℝ)
+    (hv : ∀ t, Measurable fun ω => V ω t)
+    (hscale : ∀ᵐ ω ∂μ, ∃ D : ℝ, 0 ≤ D ∧
+      ∀ t, |V ω t-maskedSum A Set.univ ω t| ≤ D*log (2+(t:ℝ)))
+    {Y B : Type*} [MeasurableSpace B] [MeasurableSpace Y]
+    [Countable Y] [MeasurableSingletonClass Y]
+    (ν : Measure B) [IsProbabilityMeasure ν] (p : ℕ → Measure Y)
+    [∀ i, IsProbabilityMeasure (p i)] (Q : Kernel B (ℕ → Y)) [IsMarkovKernel Q]
+    (hlegal : ∀ᵐ z ∂(ν ⊗ₘ Q), z.2 ∈ legal p)
+    {C : ℝ} (hc : 0 ≤ C) (first : ℕ → ℝ)
+    (h₀ : ∀ m, 0 ≤ first m) (h₁ : Tendsto first atTop (𝓝 0))
+    (hfilter : ∀ᶠ m in atTop, ∀ U, finiteSideEvent U →
+      finiteFilter ((ν.prod (Measure.infinitePi p)).map (sideDrop (q.s m)))
+        ((ν ⊗ₘ Q).map (sideDrop (q.s m))) U
+        (μ.real (discarded q (maskedSum L O) V m)) (first m) C (q.s m))
+    (hsum : Summable (maskedMass q O I v χ τ)) :
+    ∀ᵐ b ∂ν, conditionalConclusion p (Q b) := by
+  have h := copied_filter_and_tickets hm hi hl q O I v χ hτ L L' A A' E hs hL hA hf hg
+    hγ hM hd hx hq hp
+  refine filter_from_prefixes μ q _ V ?_ hv ?_ ν p Q hlegal hc first h₀ h₁ hfilter
+  · intro t
+    exact Finset.measurable_fun_sum _ (fun j _ => hLm j)
+  filter_upwards [h,hscale] with ω hh hV
+  exact hh.1 hsum (V ω) hV
+
+end Irregular

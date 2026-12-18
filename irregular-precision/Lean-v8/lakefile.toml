@@ -1,0 +1,548 @@
+name = "irregular_precision"
+version = "0.1.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "AllPrefixes"
+
+[[lean_lib]]
+name = "BalancedDensity"
+
+[[lean_lib]]
+name = "BalancedMask"
+
+[[lean_lib]]
+name = "BarrierError"
+
+[[lean_lib]]
+name = "BlockCells"
+
+[[lean_lib]]
+name = "BlockGaussian"
+
+[[lean_lib]]
+name = "BlockIndep"
+
+[[lean_lib]]
+name = "BlockSup"
+
+[[lean_lib]]
+name = "BlockTargets"
+
+[[lean_lib]]
+name = "BoundarySeries"
+
+[[lean_lib]]
+name = "BoundedPaths"
+
+[[lean_lib]]
+name = "BoundedTail"
+
+[[lean_lib]]
+name = "BrownianPair"
+
+[[lean_lib]]
+name = "CanonicalWalk"
+
+[[lean_lib]]
+name = "CapTransient"
+
+[[lean_lib]]
+name = "CellJoint"
+
+[[lean_lib]]
+name = "CellLower"
+
+[[lean_lib]]
+name = "CellMoment"
+
+[[lean_lib]]
+name = "CellPairTail"
+
+[[lean_lib]]
+name = "CellRows"
+
+[[lean_lib]]
+name = "Cells"
+
+[[lean_lib]]
+name = "CellUpper"
+
+[[lean_lib]]
+name = "ClockCells"
+
+[[lean_lib]]
+name = "ClockCount"
+
+[[lean_lib]]
+name = "ClockDrift"
+
+[[lean_lib]]
+name = "Clocks"
+
+[[lean_lib]]
+name = "ClockSummable"
+
+[[lean_lib]]
+name = "ClockTest"
+
+[[lean_lib]]
+name = "ClockVariance"
+
+[[lean_lib]]
+name = "CodingReduction"
+
+[[lean_lib]]
+name = "CofiniteIndex"
+
+[[lean_lib]]
+name = "ConditionalComparison"
+
+[[lean_lib]]
+name = "ConditionalOutcome"
+
+[[lean_lib]]
+name = "CopyError"
+
+[[lean_lib]]
+name = "CopyTransfer"
+
+[[lean_lib]]
+name = "Cube"
+
+[[lean_lib]]
+name = "DensityTail"
+
+[[lean_lib]]
+name = "DiscardTail"
+
+[[lean_lib]]
+name = "Drawdown"
+
+[[lean_lib]]
+name = "DriftBudget"
+
+[[lean_lib]]
+name = "DriftControl"
+
+[[lean_lib]]
+name = "DriftTest"
+
+[[lean_lib]]
+name = "DyadicAccumulation"
+
+[[lean_lib]]
+name = "DyadicScore"
+
+[[lean_lib]]
+name = "EarlyCrossing"
+
+[[lean_lib]]
+name = "EarlyRough"
+
+[[lean_lib]]
+name = "EndpointChance"
+
+[[lean_lib]]
+name = "EndpointTest"
+
+[[lean_lib]]
+name = "EnergyCov"
+
+[[lean_lib]]
+name = "EpochCount"
+
+[[lean_lib]]
+name = "EpochStability"
+
+[[lean_lib]]
+name = "EpochSum"
+
+[[lean_lib]]
+name = "EqualTotals"
+
+[[lean_lib]]
+name = "Events"
+
+[[lean_lib]]
+name = "FilterBridge"
+
+[[lean_lib]]
+name = "FilterCap"
+
+[[lean_lib]]
+name = "FilterLimit"
+
+[[lean_lib]]
+name = "FirstCrossing"
+
+[[lean_lib]]
+name = "FixedRough"
+
+[[lean_lib]]
+name = "FreshScore"
+
+[[lean_lib]]
+name = "FullRough"
+
+[[lean_lib]]
+name = "GaussianCells"
+
+[[lean_lib]]
+name = "GaussShift"
+
+[[lean_lib]]
+name = "GeneralBridge"
+
+[[lean_lib]]
+name = "GeneralDate"
+
+[[lean_lib]]
+name = "GeneralEarly"
+
+[[lean_lib]]
+name = "GeneralEvent"
+
+[[lean_lib]]
+name = "GeneralGrowth"
+
+[[lean_lib]]
+name = "GeneralHistoryRates"
+
+[[lean_lib]]
+name = "GeneralLate"
+
+[[lean_lib]]
+name = "GeneralProfit"
+
+[[lean_lib]]
+name = "GridSeparation"
+
+[[lean_lib]]
+name = "GroupGap"
+
+[[lean_lib]]
+name = "HalfLine"
+
+[[lean_lib]]
+name = "HistoryBridge"
+
+[[lean_lib]]
+name = "HistoryNoise"
+
+[[lean_lib]]
+name = "HistoryRates"
+
+[[lean_lib]]
+name = "Increment"
+
+[[lean_lib]]
+name = "InnovationTail"
+
+[[lean_lib]]
+name = "JointCylinder"
+
+[[lean_lib]]
+name = "JointFilter"
+
+[[lean_lib]]
+name = "JointSaturation"
+
+[[lean_lib]]
+name = "JointSeries"
+
+[[lean_lib]]
+name = "KeptBlocks"
+
+[[lean_lib]]
+name = "LagPair"
+
+[[lean_lib]]
+name = "LateCriterion"
+
+[[lean_lib]]
+name = "LateWindows"
+
+[[lean_lib]]
+name = "LetterBound"
+
+[[lean_lib]]
+name = "LetterGrid"
+
+[[lean_lib]]
+name = "LinearError"
+
+[[lean_lib]]
+name = "LocalTransfer"
+
+[[lean_lib]]
+name = "LongBudget"
+
+[[lean_lib]]
+name = "MarginCost"
+
+[[lean_lib]]
+name = "Margins"
+
+[[lean_lib]]
+name = "MaskedAC"
+
+[[lean_lib]]
+name = "MaskedPiece"
+
+[[lean_lib]]
+name = "MaskedSeries"
+
+[[lean_lib]]
+name = "MaskScore"
+
+[[lean_lib]]
+name = "MeshTree"
+
+[[lean_lib]]
+name = "MixedCov"
+
+[[lean_lib]]
+name = "MixedCrossing"
+
+[[lean_lib]]
+name = "NarrowWindow"
+
+[[lean_lib]]
+name = "OccupiedCriterion"
+
+[[lean_lib]]
+name = "PairLaw"
+
+[[lean_lib]]
+name = "PathBound"
+
+[[lean_lib]]
+name = "PathFilter"
+
+[[lean_lib]]
+name = "PieceApprox"
+
+[[lean_lib]]
+name = "PieceChance"
+
+[[lean_lib]]
+name = "PieceGrid"
+
+[[lean_lib]]
+name = "PieceWalk"
+
+[[lean_lib]]
+name = "PreviousProfit"
+
+[[lean_lib]]
+name = "ProductLikelihood"
+
+[[lean_lib]]
+name = "ProjectedComparison"
+
+[[lean_lib]]
+name = "ProjectedFilter"
+
+[[lean_lib]]
+name = "QuietWindow"
+
+[[lean_lib]]
+name = "ReportGrid"
+
+[[lean_lib]]
+name = "ReportSeparation"
+
+[[lean_lib]]
+name = "ResetBlocks"
+
+[[lean_lib]]
+name = "ResetGrowth"
+
+[[lean_lib]]
+name = "ResetSchedule"
+
+[[lean_lib]]
+name = "ResetSeries"
+
+[[lean_lib]]
+name = "ResetSize"
+
+[[lean_lib]]
+name = "RevealedScale"
+
+[[lean_lib]]
+name = "ReverseMesh"
+
+[[lean_lib]]
+name = "RoughRates"
+
+[[lean_lib]]
+name = "RoughTest"
+
+[[lean_lib]]
+name = "ScalarEnergy"
+
+[[lean_lib]]
+name = "ScheduledWalk"
+
+[[lean_lib]]
+name = "ScheduleNear"
+
+[[lean_lib]]
+name = "ScoreEvent"
+
+[[lean_lib]]
+name = "ScoreSlope"
+
+[[lean_lib]]
+name = "ScoreTest"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "SharpClock"
+
+[[lean_lib]]
+name = "SharpExample"
+
+[[lean_lib]]
+name = "ShortPrefix"
+
+[[lean_lib]]
+name = "SparseCount"
+
+[[lean_lib]]
+name = "SparseGroups"
+
+[[lean_lib]]
+name = "SparseResets"
+
+[[lean_lib]]
+name = "SpikeBarrier"
+
+[[lean_lib]]
+name = "SpikeCost"
+
+[[lean_lib]]
+name = "SpikeGap"
+
+[[lean_lib]]
+name = "SpikeGeometry"
+
+[[lean_lib]]
+name = "SpikeGlobal"
+
+[[lean_lib]]
+name = "SpikeMask"
+
+[[lean_lib]]
+name = "SpikeRates"
+
+[[lean_lib]]
+name = "SpikeRealize"
+
+[[lean_lib]]
+name = "SpikeSeries"
+
+[[lean_lib]]
+name = "SpikeTarget"
+
+[[lean_lib]]
+name = "SpikeUniform"
+
+[[lean_lib]]
+name = "StreamAlternative"
+
+[[lean_lib]]
+name = "StreamConcrete"
+
+[[lean_lib]]
+name = "StreamConstructor"
+
+[[lean_lib]]
+name = "StreamCov"
+
+[[lean_lib]]
+name = "StreamLaw"
+
+[[lean_lib]]
+name = "StreamPair"
+
+[[lean_lib]]
+name = "StreamPaths"
+
+[[lean_lib]]
+name = "StreamSlope"
+
+[[lean_lib]]
+name = "StreamSplit"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "SuffixVariation"
+
+[[lean_lib]]
+name = "TailGroups"
+
+[[lean_lib]]
+name = "TailHeights"
+
+[[lean_lib]]
+name = "TailLaw"
+
+[[lean_lib]]
+name = "TargetGap"
+
+[[lean_lib]]
+name = "TargetLaw"
+
+[[lean_lib]]
+name = "Tensor"
+
+[[lean_lib]]
+name = "ThinMass"
+
+[[lean_lib]]
+name = "ThinnedComparison"
+
+[[lean_lib]]
+name = "TicketEstimate"
+
+[[lean_lib]]
+name = "TrimBudget"
+
+[[lean_lib]]
+name = "TrimCount"
+
+[[lean_lib]]
+name = "TrimSelection"
+
+[[lean_lib]]
+name = "TrimTransfer"
+
+[[lean_lib]]
+name = "UniformClock"
+
+[[lean_lib]]
+name = "WalkIncrement"
+
+[[lean_lib]]
+name = "WalkSmall"
+
+[[lean_lib]]
+name = "WindowCharge"
+
+[[lean_lib]]
+name = "WindowSchedule"
+
+[[lean_lib]]
+name = "Audit"

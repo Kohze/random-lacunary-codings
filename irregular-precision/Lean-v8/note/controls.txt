@@ -1,0 +1,18 @@
+5120 exact window/mask comparisons passed, 15360 strict threshold comparisons.
+Full mask, delta=1/8, I=3/2, chi=1
+start,first_eligible,end,score_g0,score_g3j/4
+1,1,1,1/2,1/2
+2,2,3,1/2,3/2
+4,4,7,-1/2,7/2
+8,8,15,-5/2,13/2
+16,18,31,-13/2,23/2
+32,36,63,-29/2,41/2
+64,72,127,-61/2,75/2
+128,146,255,-125/2,141/2
+256,292,511,-253/2,271/2
+512,584,1023,-509/2,529/2
+1024,1170,2047,-1021/2,1043/2
+2048,2340,4095,-2045/2,2069/2
+4096,4680,8191,-4093/2,4119/2
+With a reset at every date, exactly the first eight singleton blocks qualify.
+Alternating discrepancies have bounded prefix sums, but unbounded even-date sums.
